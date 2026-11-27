@@ -1,0 +1,35 @@
+export const meta = {
+  title: 'Paint Calculator: Gallons per Room',
+  description:
+    'Free paint calculator. Enter room size, wall height, doors, windows and coats to get the gallons of paint to buy, with an exact figure and a quart count.',
+  h1: 'Paint Calculator',
+  subhead: 'Gallons of paint for a room, with doors and windows taken out. Enter the room size, coats and your can’s coverage.',
+};
+
+export const faqs = [
+  {
+    q: 'How much paint do I need for a 12x12 room?',
+    a: "A 12 x 12 room with 8-foot walls has 384 square feet of wall. Take out one door and two windows and you're at 333 square feet. Two coats at 350 square feet per gallon is 1.9 gallons, so buy 2 gallons. Add a ceiling and you need more, usually in a flat ceiling paint.",
+  },
+  {
+    q: 'How many square feet does a gallon of paint cover?',
+    a: 'Most interior paint labels say 350 to 400 square feet per gallon for one coat on smooth, primed walls. Rough or textured walls, fresh drywall and porous surfaces soak up more, so real coverage runs lower. Use the number printed on your can, and use the low end of its range if your walls are textured.',
+  },
+  {
+    q: 'Do I need two coats of paint?',
+    a: 'Usually, yes. Two coats give even color and the durability the label promises. One coat can work when you repaint the same color over a clean wall. Going from dark to light, or painting bright reds and yellows, can take three coats, or a tinted primer first and then two coats of paint.',
+  },
+];
+
+## How it works
+
+Wall area is the room's perimeter times the wall height: two times length plus width, times height. The calculator subtracts 21 square feet for each door, a 3 x 7 foot opening, and 15 square feet for each window, a 3 x 5 foot opening. It multiplies by the number of coats, divides by your can's coverage, and rounds up to whole gallons.
+
+If the total comes in under a gallon, it shows quarts too. Price both, because a gallon often costs less than three quarts.
+
+## Tips
+
+- **Prime new drywall and patches.** Bare joint compound soaks up paint and flashes through the finish coat.
+- **Box your paint.** Pour every can of the same color into one big bucket and mix. Cans from different batches can differ slightly.
+- **Buy trim and ceiling paint separately.** They usually take a different sheen or color.
+- **Keep a little leftover** in a labeled jar for touch-ups.

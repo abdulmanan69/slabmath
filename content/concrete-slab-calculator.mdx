@@ -1,0 +1,158 @@
+export const meta = {
+  title: 'Concrete Slab Calculator — Cubic Yards, Bags & Cost',
+  description:
+    'Free concrete slab calculator. Get cubic yards, 80, 60 or 50 lb bag counts, rebar sticks, gravel base and cost for a patio, pad or driveway in seconds.',
+  h1: 'Concrete Slab Calculator',
+  subhead:
+    'Get cubic yards, bag counts, rebar sticks and material cost for any slab. The math runs in your browser, so nothing leaves your device.',
+};
+
+export const faqs = [
+  {
+    q: 'How many bags of concrete do I need for a 10x10 slab?',
+    a: 'At 4 inches thick, a 10 x 10 slab is 33.3 cubic feet. That is 56 bags of 80 lb mix with no waste, or 59 bags with 5% added. With 60 lb bags it is 75 bags, or 78 with waste. At 59 bags you are over a yard, so price a short load of ready-mix too.',
+  },
+  {
+    q: 'How many 80 lb bags of concrete make a yard?',
+    a: 'Forty-five. An 80 lb bag yields 0.60 cubic feet and a cubic yard is 27 cubic feet, so 27 divided by 0.6 is 45 bags. With 60 lb bags it takes 60, and with 50 lb bags it takes 72. That is 3,600 lb of bags to lift and mix, which is why most people switch to ready-mix past a yard.',
+  },
+  {
+    q: 'How thick should a concrete slab be?',
+    a: 'Four inches for patios, sidewalks, shed bases and AC pads. Five inches for a driveway that sees cars, and six for trucks, RVs or heavy equipment. The IRC minimum for a residential floor slab is 3.5 inches. If you are unsure, go up an inch. It adds 25% to a 4-inch slab, which costs far less than tearing out a cracked one.',
+  },
+  {
+    q: 'Is it cheaper to mix your own concrete or buy ready-mix?',
+    a: 'Per yard, ready-mix wins. A yard of 80 lb bags is 45 bags, about $290 at $6.50 a bag. Ready-mix typically runs $125 to $185 a yard. The catch is the short-load fee on small orders, which can wipe out the savings under about 2 yards. Below 1 yard, bags are almost always cheaper and easier.',
+  },
+  {
+    q: 'Do I need rebar in a 4 inch concrete slab?',
+    a: 'Not always. A 4-inch patio or walk on firm, compacted ground often goes without, or uses wire mesh or a fiber-reinforced mix. Add rebar if the slab carries vehicles, sits on clay or fill, or your local code calls for it. If you use it, set #3 or #4 bar on chairs at mid-depth, 18 to 24 inches apart.',
+  },
+  {
+    q: 'How long before you can walk or drive on new concrete?',
+    a: 'Walk on it after 24 to 48 hours. Wait 7 days before you drive a car on it, and longer for heavy trucks. Concrete reaches its design strength at about 28 days. Those times assume weather around 70°F, and cold slows curing a lot. Keep the surface damp or covered for the first week so it cures instead of drying out.',
+  },
+  {
+    q: 'Do I need gravel under a concrete slab?',
+    a: 'Usually, yes. A 4-inch compacted gravel base drains water, gives you a flat surface to measure from, and keeps the slab from settling into soft soil. The IRC calls for a 4-inch base under slab floors unless the native soil is well-drained sand or gravel. For a 10 x 10 patio, that is about 1.25 cubic yards of gravel.',
+  },
+  {
+    q: 'How many square feet does a yard of concrete cover?',
+    a: 'At 4 inches thick, one cubic yard covers 81 square feet. At 5 inches it covers 64.8, at 6 inches 54, and at 8 inches 40.5. The quick formula is 324 divided by the thickness in inches. Add waste on top of that, because a single yard will not quite finish an 81-square-foot slab on real ground.',
+  },
+];
+
+export const sources = [
+  {
+    label: 'International Code Council, International Residential Code, Section R506 (concrete floors on ground): 3.5 in minimum slab, 4 in base course, vapor retarder',
+    href: 'https://codes.iccsafe.org/',
+  },
+  { label: 'ASTM C94, Standard Specification for Ready-Mixed Concrete: 90-minute discharge limit' },
+  { label: 'QUIKRETE Concrete Mix No. 1101 published yield: 0.60 cu ft per 80 lb bag' },
+  { label: 'American Concrete Institute, ACI 306, Guide to Cold Weather Concreting: 40°F threshold' },
+  { label: 'HomeGuide, concrete delivery cost guide', href: 'https://homeguide.com/costs/concrete-delivery-cost' },
+  { label: 'HomeAdvisor, concrete delivery cost guide', href: 'https://www.homeadvisor.com/cost/outdoor-living/deliver-concrete' },
+];
+
+## How to use this
+
+1. **Pick the shape and enter the size.** Feet and inches both work, so 10 ft 6 in goes in as 10 and 6.
+2. **Tap a thickness.** Four inches covers most patios, walks and shed pads. Go thicker if a vehicle will park on it.
+3. **Leave waste at 5% unless the ground is rough.** The big orange number is what you order. Copy it or print it for the supplier.
+
+## The formula behind it
+
+Concrete is sold by the cubic yard, and a cubic yard is 27 cubic feet.
+
+1. **Area.** Length times width, in feet. For a circle, 3.1416 times the radius squared.
+2. **Volume.** Area times thickness in inches, divided by 12. That's cubic feet.
+3. **Waste.** Multiply by 1.05 for 5%.
+4. **Yards.** Cubic feet divided by 27, rounded up to the next quarter yard, because that's how plants sell it.
+5. **Bags.** Cubic feet divided by the bag yield, rounded up. An 80 lb bag makes 0.60 cubic feet, a 60 lb bag 0.45, a 50 lb bag 0.375.
+
+Worked example: a 10 x 10 ft slab at 4 inches is 33.3 cubic feet. Add 5% and you're at 35 cubic feet, or 1.30 yards. Order 1.50 yards, or buy 59 bags at 80 lb.
+
+## How much concrete does a yard cover?
+
+One cubic yard covers 81 square feet at 4 inches thick. Thickness eats yards fast. At 6 inches that same yard covers 54 square feet, so the same patio takes 50% more concrete. The quick formula is 324 divided by the thickness in inches.
+
+| Thickness | Sq ft per cubic yard | 80 lb bags per 100 sq ft |
+| --------- | -------------------: | -----------------------: |
+| 3.5 in    |                 92.6 |                       49 |
+| 4 in      |                 81.0 |                       56 |
+| 5 in      |                 64.8 |                       70 |
+| 6 in      |                 54.0 |                       84 |
+| 8 in      |                 40.5 |                      112 |
+
+That's exact math with no waste, and real ground is never that flat. If your base averages half an inch low across a 10 x 10 pad, that's another 0.15 yards you didn't plan for.
+
+<AdSlot variant="in-content" />
+
+## Bagged vs ready-mix: which one
+
+The crossover is about 1 cubic yard. Under it, buy bags. Over 2 yards, call a truck. Between 1 and 2, price both, because the short-load fee decides it.
+
+**Bags: the good.** You pour on your schedule, no minimum, no truck on the lawn. A 4 x 4 AC pad at 4 inches is about 10 bags of 80 lb mix.
+
+**Bags: the bad.** A yard is 45 bags at 80 lb. That's 3,600 lb you lift at least twice. Each batch sets on its own clock, so a big bag pour risks cold joints and uneven color.
+
+**Ready-mix: the good.** One consistent mix, usually 3,000 to 4,000 psi, delivered at once so you finish in one session. It's cheaper per yard: 45 bags at $6.50 is $292.50, while a yard of ready-mix usually runs $125 to $185.
+
+**Ready-mix: the bad.** Small orders carry a short-load fee. The truck needs a clear, solid path, and a loaded mixer can crack a sidewalk. ASTM C94 says ready-mix must be placed within 90 minutes of batching, and most plants bill standby time past a free unloading window. If the chute can't reach your forms, you're paying for a pump or running wheelbarrows.
+
+## Waste factor: why 5% and when to use 10-15%
+
+Waste covers what the tape measure misses: a base that dips, forms that bow under the weight, spills, and concrete left in the drum.
+
+**Use 5%** for a flat, compacted, formed slab you measured carefully.
+
+**Use 10%** for uneven or hand-graded ground, flexible forms like bender board on a curve, or soft soil.
+
+**Use 15%** for footings and trenches, where the walls cave as you dig, for odd shapes you approximated, and for your first pour.
+
+Running short costs more than running over. A second short load means another fee, and the first half starts setting while you wait. That seam is a cold joint, and it shows. Keep a spare form ready for stepping stones so leftover concrete isn't wasted.
+
+## Slab thickness by use
+
+| Use                     | Thickness | Notes                         |
+| ----------------------- | --------- | ----------------------------- |
+| Walkway, patio          | 4 in      | Standard residential          |
+| AC or generator pad     | 4 in      | Check the install manual      |
+| Shed base               | 4 in      | Thicken the edge on big sheds |
+| Garage floor            | 4–5 in    | IRC minimum is 3.5 in         |
+| Driveway, cars          | 5 in      | Cheap insurance over 4 in     |
+| Driveway, trucks or RVs | 6 in      | Add rebar                     |
+| Commercial or equipment | 8 in+     | Get it engineered             |
+
+The IRC minimum for a residential slab-on-ground floor is 3.5 inches. Treat that as the floor, not the target. Each inch you add to a 4-inch slab is 25% more concrete and a lot more life. Local code wins, so call your building department for anything attached to the house.
+
+## Rebar and sub-base
+
+**Rebar doesn't stop cracks.** It holds cracked pieces together so one side can't sink or heave. A 4-inch patio on firm ground often goes without, or uses wire mesh or fiber mix. Use rebar for driveways, slabs that carry vehicles, slabs over clay or fill, and wherever code requires it.
+
+A typical residential grid is #3 or #4 bar at 18 to 24 inches on center, set on chairs near mid-depth. Rebar lying in the dirt does nothing. The calculator counts 10-foot sticks with no overlap, so add a stick or two for laps.
+
+**The sub-base matters more than the steel.** Four inches of compacted gravel gives you a flat, drained surface and keeps the slab from settling. The IRC calls for a 4-inch base under slab floors unless the soil is well-drained sand or gravel. Compact it in layers with a plate compactor and order about 10% extra, because gravel packs down. Under a heated room, code also wants a 6-mil vapor retarder over the gravel.
+
+## Cost in your area
+
+Treat the defaults, $165 a yard and $6.50 a bag, as a starting point and swap in a real quote.
+
+Call two plants and ask four things: price per yard for 3,000 or 4,000 psi, the short-load fee and where it kicks in, delivery and fuel charges, and how many minutes of free unloading you get. On a 1.5-yard order, a flat short-load fee can cost more than the concrete.
+
+| Item                      | Typical US range                    | Notes                        |
+| ------------------------- | ----------------------------------- | ---------------------------- |
+| Ready-mix, per cubic yard | $125–$185                           | 3,000–4,000 psi, before fees |
+| Short-load fee            | $40–$60 per yard, or $100–$350 flat | Cutoff varies by plant       |
+| 80 lb bag, big-box store  | $5.50–$10                           | Pallet pricing runs lower    |
+
+Prices checked November 2026. Your local quote beats any national number.
+
+## Common mistakes
+
+- **Ordering exact.** Zero waste is how you end up short with the truck already gone.
+- **Trusting a 2x4 form to make a 4-inch slab.** A 2x4 is 3.5 inches tall. Dig the base lower or order for 3.5.
+- **Pouring on dirt or sod.** No compacted base means settling and cracks.
+- **Forgetting thickened edges.** Run the perimeter turndown as a footing and add it to the total.
+- **Hand-mixing a full yard.** Rent a mixer or call a truck.
+- **Pouring before a freeze.** If the forecast drops below 40°F within a day, cover it or reschedule. Concrete that freezes early loses strength for good.

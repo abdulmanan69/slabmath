@@ -1,0 +1,43 @@
+export const meta = {
+  title: 'Concrete Footing Calculator: Yards, Bags & Rebar',
+  description:
+    'Free concrete footing calculator. Enter trench length, width and depth to get cubic yards, 80 lb bag counts, continuous rebar and cost for wall footings.',
+  h1: 'Concrete Footing Calculator',
+  subhead: 'Cubic yards, bags, rebar and cost for trench and wall footings. Enter the length in feet and the width and depth in inches.',
+};
+
+export const faqs = [
+  {
+    q: 'How much concrete do I need for a footing?',
+    a: "Multiply length in feet by width and depth in inches, then divide by 144 for cubic feet. A 20-foot footing that's 12 inches wide and 12 inches deep is 20 cubic feet, or 0.74 yards. Add 15% for a dug trench and you're at 0.85 yards. Order 1 yard of ready-mix, or about 39 bags of 80 lb mix.",
+  },
+  {
+    q: 'How deep should a concrete footing be?',
+    a: 'The IRC puts the bottom of a footing at least 12 inches below undisturbed ground and below the local frost line. In cold climates that can mean 36 to 48 inches or more. Your building department sets the frost depth for your area, so call them before you dig. The footing itself is at least 6 inches thick.',
+  },
+  {
+    q: 'Can I pour the footing and the slab at the same time?',
+    a: "Yes. That's a monolithic slab, with the edge dug deeper to form a thickened footing around the perimeter. Run the perimeter here as a footing, run the slab on the slab calculator, and add the two totals. Check with your building department first, because some areas require a separate footing below frost depth.",
+  },
+];
+
+export const sources = [
+  { label: 'International Code Council, International Residential Code, Section R403 (footings)', href: 'https://codes.iccsafe.org/' },
+];
+
+## How it works
+
+Footing volume is length times width times depth. You enter length in feet and the width and depth in inches, so the calculator divides each inch number by 12 before it multiplies. Then it adds your waste factor, converts to cubic yards and rounds up to the next quarter yard.
+
+The rebar count assumes continuous bars running the full length of the footing. Pick how many bars your plans call for. The calculator counts 10-foot sticks with no overlap, so add a stick or two for laps where bars splice.
+
+## Footing size comes from code, not a calculator
+
+The IRC sets a minimum of 12 inches wide and 6 inches thick for a residential footing, with the bottom at least 12 inches below undisturbed ground and below the frost line. Bigger houses and poor soil need wider footings. Your building department has the final word.
+
+## Tips
+
+- **Use 15% waste.** Trench walls cave and widen, and the bottom is never flat.
+- **Pour on undisturbed soil.** If you over-dig, fill with concrete, not loose dirt.
+- **Keep rebar off the dirt.** Set it on chairs or concrete bricks so it ends up inside the concrete.
+- **Thickened slab edges count.** Run the perimeter turndown here and add it to the slab total.

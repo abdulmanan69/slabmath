@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Palette as RGB channels so Tailwind alpha modifiers work.
+ * Light: ink #111827, paper #FFFFFF, surface #F3F4F6, accent #C2410C,
+ * success #15803D, line #D1D5DB. line-strong #6B7280 is for input borders,
+ * which need 3:1 against the page (WCAG 1.4.11); #D1D5DB is only 1.5:1.
+ */
+:root {
+  --ink: 17 24 39;
+  --paper: 255 255 255;
+  --surface: 243 244 246;
+  --muted: 75 85 99;
+  --accent: 194 65 12;
+  --on-accent: 255 255 255;
+  --success: 21 128 61;
+  --danger: 185 28 28;
+  --line: 209 213 219;
+  --line-strong: 107 114 128;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: 243 244 246;
+    --paper: 17 24 39;
+    --surface: 31 41 55;
+    --muted: 156 163 175;
+    --accent: 251 146 60;
+    --on-accent: 17 24 39;
+    --success: 74 222 128;
+    --danger: 248 113 113;
+    --line: 55 65 81;
+    --line-strong: 156 163 175;
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper text-ink antialiased;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-bold;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  a {
+    @apply text-accent underline underline-offset-2;
+  }
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+  /* Never remove focus outlines. Thick, offset, ink-colored so it shows on paper, surface and accent. */
+  :focus-visible {
+    outline: 3px solid rgb(var(--ink));
+    outline-offset: 2px;
+  }
+  input,
+  select,
+  button,
+  textarea {
+    font: inherit;
+    font-size: max(16px, 1em); /* stops iOS zoom-on-focus */
+  }
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .field {
+    @apply block w-full rounded border-2 border-line-strong bg-paper px-3 text-ink;
+    min-height: 52px;
+  }
+  .field[aria-invalid='true'] {
+    @apply border-danger;
+  }
+  select.field {
+    appearance: none;
+    padding-right: 2.5rem;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+      linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position:
+      calc(100% - 20px) 50%,
+      calc(100% - 14px) 50%;
+    background-size:
+      6px 6px,
+      6px 6px;
+    background-repeat: no-repeat;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded border-2 px-4 font-bold no-underline;
+    min-height: 48px;
+  }
+  .btn-primary {
+    @apply btn border-accent bg-accent text-on-accent;
+  }
+  .btn-secondary {
+    @apply btn border-ink bg-paper text-ink;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .label {
+    @apply mb-1 block font-bold;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+  a {
+    color: #000;
+    text-decoration: none;
+  }
+}

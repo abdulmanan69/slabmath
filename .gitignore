@@ -1,0 +1,15 @@
+# deps
+node_modules/
+
+# next
+.next/
+out/
+next-env.d.ts
+
+# misc
+*.tsbuildinfo
+.DS_Store
+.env*.local
+npm-debug.log*
+.vercel
+lighthouse/

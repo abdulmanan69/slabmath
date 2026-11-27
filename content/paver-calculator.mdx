@@ -1,0 +1,43 @@
+export const meta = {
+  title: 'Paver Calculator: Pavers, Base Gravel and Sand',
+  description:
+    'Free paver calculator. Enter patio size and paver size to get the number of pavers to buy, plus cubic yards of base gravel and bedding sand, with cut waste.',
+  h1: 'Paver Calculator',
+  subhead: 'Pavers, base gravel and bedding sand for a patio, walk or driveway. Enter the area, the paver size and the base depth.',
+};
+
+export const faqs = [
+  {
+    q: 'How many pavers do I need per square foot?',
+    a: 'Divide 144 by the paver face in square inches. A 4 x 8 inch paver is 32 square inches, so it takes 4.5 per square foot. A 6 x 9 takes 2.67, and a 12 x 12 takes exactly 1. Then add waste for cuts: 5% for a straight lay, 10% for running bond, and 15% for herringbone or curves.',
+  },
+  {
+    q: 'How much base do I need under pavers?',
+    a: 'Four inches of compacted gravel base for patios and walks on firm soil. Driveways need more, often 6 to 8 inches or deeper on clay. On top of the base goes 1 inch of screeded bedding sand. Compact the base in 2 to 3 inch layers with a plate compactor, because a soft base is why pavers sink.',
+  },
+  {
+    q: 'How many extra pavers should I buy?',
+    a: 'Buy 5 to 15% over the area, based on the pattern. Straight layouts with few cuts need the least. Herringbone, circles and curved edges eat the most. Keep a few leftovers from the same batch, because colors shift between production runs, and a replacement paver years later should match the rest.',
+  },
+];
+
+## How it works
+
+The calculator divides the area, plus your waste factor, by the face size of one paver and rounds up. Base gravel is the area times the base depth, and bedding sand is the area times 1 inch, both converted to cubic yards and rounded up to the next quarter yard.
+
+The count doesn't subtract joint width. Joints are thin, so ignoring them makes the estimate run a hair high, which is what you want.
+
+## Common paver sizes
+
+| Paver size     | Pavers per sq ft |
+| -------------- | ---------------: |
+| 4 x 8 in       |              4.5 |
+| 6 x 6 in       |              4.0 |
+| 6 x 9 in       |             2.67 |
+| 12 x 12 in     |              1.0 |
+
+## Tips
+
+- **Dig deep enough.** Base plus 1 inch of sand plus the paver thickness. Most patio pavers are around 2.4 inches thick, so a 4-inch base means digging about 7.5 inches.
+- **Slope for drainage.** About 1/8 inch per foot away from the house.
+- **Edge restraint is not optional.** Without it, pavers creep apart.

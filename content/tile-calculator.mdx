@@ -1,0 +1,35 @@
+export const meta = {
+  title: 'Tile Calculator: Tiles and Boxes with Waste',
+  description:
+    'Free tile calculator. Enter the floor or wall size, tile size and box coverage to get the tiles and boxes to buy, with 5, 10 or 15% waste added for cuts.',
+  h1: 'Tile Calculator',
+  subhead: 'Tiles and boxes for a floor or wall, with waste for cuts. Enter the area, the tile size and the square feet per box.',
+};
+
+export const faqs = [
+  {
+    q: 'How much extra tile should I buy?',
+    a: 'Buy 10% extra for a standard straight layout, 15% for diagonal or herringbone patterns, and 5% only for big, simple rooms with few cuts. Large-format tile breaks more often during cutting, so lean toward the high end. Leftover full boxes can often be returned, but a box from a different lot may not match.',
+  },
+  {
+    q: 'How many 12x12 tiles do I need for 100 square feet?',
+    a: "A 12 x 12 tile covers exactly 1 square foot, so 100 square feet takes 100 tiles before waste. Add 10% for cuts and you need 110 tiles. If the boxes hold 10 square feet each, that's 11 boxes. With a diagonal layout at 15% you'd need 115 tiles, or 12 boxes.",
+  },
+  {
+    q: 'Should I keep extra tile after the job?',
+    a: 'Yes, keep at least a few tiles, and a full box if you can. Tile color varies between production lots, and the exact tile may be discontinued in a few years. When one cracks, a matching spare turns a messy repair into a 20-minute fix. Write the room and lot number on the box.',
+  },
+];
+
+## How it works
+
+The calculator multiplies length by width, adds your waste factor, and divides by the face size of one tile, rounding up. It does the same with the square feet printed on the box to get a box count.
+
+Grout joints aren't subtracted. They're thin, so ignoring them makes the count run a little high, which is the safe direction. For a wall, use the wall's width as length and its height as width, and run each wall separately if they differ.
+
+## Tips
+
+- **Check the lot number.** Every box you buy should share it, or shades can differ across the floor.
+- **Measure every room on its own.** Closets and hallways eat cuts. Add them up instead of using one big rectangle.
+- **Dry-lay a row.** Lay tiles out without thinset before you start to find where the cut pieces land.
+- **Buy thinset and grout to match.** The bag tells you the coverage per bag at your trowel size.
