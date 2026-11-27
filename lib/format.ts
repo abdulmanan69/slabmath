@@ -18,6 +18,23 @@ export const fmtUpTo = (n: number, maxDecimals = 2) => nf(0, maxDecimals).format
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 export const fmtMoney = (n: number) => money.format(n);
 
+const money0 = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+/** Whole dollars: $1,250 */
+export const fmtMoney0 = (n: number) => money0.format(n);
+
+/** Percent from a percent number: fmtPct(7.25) -> "7.25%" */
+export const fmtPct = (n: number, maxDecimals = 2) => `${nf(0, maxDecimals).format(n)}%`;
+
+/** Months as "3 yr 4 mo" */
+export function fmtMonths(months: number): string {
+  const m = Math.max(0, Math.round(months));
+  const y = Math.floor(m / 12);
+  const r = m % 12;
+  if (y === 0) return `${r} mo`;
+  if (r === 0) return `${y} yr`;
+  return `${y} yr ${r} mo`;
+}
+
 /** Cubic yards always show two decimals: 1.50, not 1.5. */
 export const fmtYd = (n: number) => fmt(n, 2);
 

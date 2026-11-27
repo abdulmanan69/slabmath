@@ -1,102 +1,121 @@
 /**
- * Content rules from the spec, enforced so copy edits can't silently break them.
- * Compiles each MDX file with the same remark plugins the site uses.
+ * Content rules, enforced so copy edits can't silently break them.
+ * Every live tool: title < 60, description 140-160, subhead <= 25 words,
+ * body 800-1200 words, exactly 8 FAQs of 40-70 words, no banned phrases.
+ * Data clusters also need a rule year and at least one https source.
  */
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { evaluate } from '@mdx-js/mdx';
 import * as runtime from 'react/jsx-runtime';
 import remarkGfm from 'remark-gfm';
 import { describe, expect, it } from 'vitest';
-import { TOOLS } from '../lib/site';
+import { ALL_TOOLS } from '../tools/registry';
+import { CLUSTERS } from '../clusters/registry';
 
-const DIR = join(__dirname);
+const DIR = __dirname;
 const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
+const DATA_CLUSTERS = ['solar', 'legal', 'debt', 'taxes-and-pay', 'insurance'];
+const BANNED = [
+  /\belevate/i,
+  /seamless/i,
+  /\bunlock/i,
+  /in today's/i,
+  /fast-paced world/i,
+  /whether you're a/i,
+  /click here/i,
+  /\bdelve/i,
+  /game[- ]changer/i,
+];
 
 interface Mod {
-  meta: { title: string; description: string; h1: string; subhead: string };
+  meta: { title: string; description: string; h1: string; subhead: string; dataYear?: number };
   faqs?: { q: string; a: string }[];
+  sources?: { label: string; href?: string }[];
 }
 
-async function load(slug: string): Promise<Mod> {
-  const src = readFileSync(join(DIR, `${slug}.mdx`), 'utf8');
-  const mod = await evaluate(src, { ...(runtime as never), remarkPlugins: [remarkGfm] });
-  return mod as unknown as Mod;
+async function load(file: string): Promise<Mod> {
+  const src = readFileSync(file, 'utf8');
+  return (await evaluate(src, { ...(runtime as unknown as object), remarkPlugins: [remarkGfm] } as never)) as unknown as Mod;
 }
 
-/** Body words: strip exports, JSX tags, table pipes and markdown punctuation. */
-function bodyWords(slug: string): number {
-  const src = readFileSync(join(DIR, `${slug}.mdx`), 'utf8');
+/** Body words: strip exports, JSX tags, table rules and markdown punctuation. */
+export function bodyWords(file: string): number {
+  const src = readFileSync(file, 'utf8');
   const body = src
     .replace(/^export const[\s\S]*?^\];?$/gm, '')
     .replace(/^export const[\s\S]*?^\};?$/gm, '')
     .replace(/<[^>]+>/g, ' ')
-    .replace(/^\|?\s*-{3,}.*$/gm, ' ')
+    .replace(/^\|?\s*:?-{3,}.*$/gm, ' ')
     .replace(/[|#*_`>]/g, ' ');
   return words(body);
 }
 
-const BANNED = [/elevate/i, /seamless/i, /\bunlock/i, /in today's/i, /fast-paced world/i, /whether you're a diy/i, /click here/i];
+const live = ALL_TOOLS.filter((t) => t.status !== 'stub');
 
 describe('flagship: concrete-slab-calculator', async () => {
-  const m = await load('concrete-slab-calculator');
-
-  it('title tag is the spec title and under 60 chars', () => {
+  const m = await load(join(DIR, 'concrete-slab-calculator.mdx'));
+  it('title tag is the spec title', () => {
     expect(m.meta.title).toBe('Concrete Slab Calculator — Cubic Yards, Bags & Cost');
-    expect(m.meta.title.length).toBeLessThan(60);
   });
-
-  it('meta description is 150-158 chars and says free', () => {
+  it('meta description is 150-158 chars with "free" and the outputs', () => {
     expect(m.meta.description.length).toBeGreaterThanOrEqual(150);
     expect(m.meta.description.length).toBeLessThanOrEqual(158);
     expect(m.meta.description.toLowerCase()).toContain('free');
     expect(m.meta.description).toMatch(/cubic yards/i);
   });
+});
 
-  it('subhead is 25 words max', () => {
-    expect(words(m.meta.subhead)).toBeLessThanOrEqual(25);
-  });
+describe('tool pages', () => {
+  it.each(live.map((t) => [t.slug, t] as const))('%s', async (slug, t) => {
+    const file = join(DIR, `${slug}.mdx`);
+    expect(existsSync(file), 'content file exists').toBe(true);
+    const m = await load(file);
+    const raw = readFileSync(file, 'utf8');
 
-  it('exactly 8 FAQs, each answer 40-70 words', () => {
-    expect(m.faqs).toHaveLength(8);
-    for (const f of m.faqs!) {
+    expect(m.meta.title.length, `title: ${m.meta.title}`).toBeLessThan(60);
+    expect(m.meta.description.length, `description length ${m.meta.description.length}`).toBeGreaterThanOrEqual(140);
+    expect(m.meta.description.length, `description length ${m.meta.description.length}`).toBeLessThanOrEqual(160);
+    expect(words(m.meta.subhead), 'subhead words').toBeLessThanOrEqual(25);
+
+    const body = bodyWords(file);
+    expect(body, `body has ${body} words`).toBeGreaterThanOrEqual(800);
+    expect(body, `body has ${body} words`).toBeLessThanOrEqual(1200);
+
+    expect(m.faqs?.length, 'FAQ count').toBe(8);
+    for (const f of m.faqs ?? []) {
       const n = words(f.a);
       expect(n, `"${f.q}" has ${n} words`).toBeGreaterThanOrEqual(40);
       expect(n, `"${f.q}" has ${n} words`).toBeLessThanOrEqual(70);
     }
-  });
+    for (const re of BANNED) expect(raw, `banned phrase ${re}`).not.toMatch(re);
 
-  it('body copy is 800-1200 words', () => {
-    const n = bodyWords('concrete-slab-calculator');
-    expect(n, `body has ${n} words`).toBeGreaterThanOrEqual(800);
-    expect(n, `body has ${n} words`).toBeLessThanOrEqual(1200);
+    if (DATA_CLUSTERS.includes(t.cluster)) {
+      expect(m.meta.dataYear, 'meta.dataYear (rule year) required on data-driven tools').toBeDefined();
+      const https = (m.sources ?? []).filter((s) => s.href?.startsWith('https://'));
+      expect(https.length, 'at least one https primary source').toBeGreaterThanOrEqual(1);
+    }
   });
 });
 
-describe('every content file', () => {
-  const slugs = readdirSync(DIR)
-    .filter((f) => f.endsWith('.mdx'))
-    .map((f) => f.replace(/\.mdx$/, ''));
-
-  it.each(slugs)('%s: title < 60, description 120-160, no banned phrases', async (slug) => {
-    const m = await load(slug);
-    expect(m.meta.title.length, m.meta.title).toBeLessThan(60);
-    expect(m.meta.description.length, m.meta.description).toBeGreaterThanOrEqual(120);
-    expect(m.meta.description.length, m.meta.description).toBeLessThanOrEqual(160);
-    const raw = readFileSync(join(DIR, `${slug}.mdx`), 'utf8');
-    for (const re of BANNED) expect(raw, `${slug} matches ${re}`).not.toMatch(re);
-  });
-
-  it.each(slugs)('%s: FAQ answers are 40-70 words', async (slug) => {
-    const m = await load(slug);
+describe('hub pages', () => {
+  const hubs = CLUSTERS.filter((c) => live.some((t) => t.cluster === c.slug));
+  it.each(hubs.map((c) => [c.slug] as const))('%s', async (slug) => {
+    const file = join(DIR, 'hubs', `${slug}.mdx`);
+    expect(existsSync(file), 'hub content file exists').toBe(true);
+    const m = await load(file);
+    const raw = readFileSync(file, 'utf8');
+    expect(m.meta.title.length).toBeLessThan(60);
+    expect(m.meta.description.length).toBeGreaterThanOrEqual(140);
+    expect(m.meta.description.length).toBeLessThanOrEqual(160);
+    const body = bodyWords(file);
+    expect(body, `hub body has ${body} words`).toBeGreaterThanOrEqual(800);
+    expect(body, `hub body has ${body} words`).toBeLessThanOrEqual(1400);
     for (const f of m.faqs ?? []) {
       const n = words(f.a);
-      expect(n, `${slug}: "${f.q}" has ${n} words`).toBeGreaterThanOrEqual(40);
-      expect(n, `${slug}: "${f.q}" has ${n} words`).toBeLessThanOrEqual(70);
+      expect(n, `"${f.q}" has ${n} words`).toBeGreaterThanOrEqual(40);
+      expect(n, `"${f.q}" has ${n} words`).toBeLessThanOrEqual(70);
     }
-  });
-
-  it('every phase 1 tool has a content file', () => {
-    for (const t of TOOLS.filter((x) => x.status !== 'stub')) expect(slugs).toContain(t.slug);
+    for (const re of BANNED) expect(raw, `banned phrase ${re}`).not.toMatch(re);
   });
 });

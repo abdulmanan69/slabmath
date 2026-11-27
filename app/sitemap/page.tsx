@@ -1,15 +1,13 @@
 import { Breadcrumbs } from '@/components/Breadcrumbs';
-import { PHASE1_TOOLS, STATIC_PAGES } from '@/lib/site';
+import { STATIC_PAGES, liveClusters, toolsInCluster } from '@/lib/site';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
-  title: 'Site Map | SlabMath',
+  title: 'Site Map | ToolCrate',
   description:
-    'Every SlabMath page in one list: concrete, landscape and interior material calculators, plus about, contact, privacy, terms and the disclaimer.',
+    'Every ToolCrate page in one list: home, solar, debt, pay and tax, rental, insurance, trucking and invoicing calculators, plus about and legal pages.',
   path: '/sitemap',
 });
-
-const groups = ['Concrete', 'Landscape', 'Interior'] as const;
 
 export default function SitemapPage() {
   return (
@@ -21,14 +19,14 @@ export default function SitemapPage() {
         ]}
       />
       <h1 className="mt-2 text-[1.75rem] sm:text-4xl">Site map</h1>
-      <div className="mt-6 grid gap-8 md:grid-cols-4">
-        {groups.map((g) => (
-          <section key={g} aria-labelledby={`sm-${g}`}>
-            <h2 id={`sm-${g}`} className="text-xl">
-              {g} calculators
+      <div className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {liveClusters().map((c) => (
+          <section key={c.slug} aria-labelledby={`sm-${c.slug}`}>
+            <h2 id={`sm-${c.slug}`} className="text-xl">
+              <a href={`/${c.slug}`}>{c.name}</a>
             </h2>
             <ul className="mt-2">
-              {PHASE1_TOOLS.filter((t) => t.group === g).map((t) => (
+              {toolsInCluster(c.slug).map((t) => (
                 <li key={t.slug}>
                   <a href={`/${t.slug}`} className="inline-block py-1.5">
                     {t.name}

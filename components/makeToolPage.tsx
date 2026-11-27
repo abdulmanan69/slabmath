@@ -6,7 +6,7 @@ import { buildMetadata, type FaqItem } from '@/lib/seo';
 
 interface ContentModule {
   default: ComponentType;
-  meta: { title: string; description: string; h1: string; subhead: string };
+  meta: { title: string; description: string; h1: string; subhead: string; dataYear?: number };
   faqs?: FaqItem[];
   sources?: { label: string; href?: string }[];
 }
@@ -35,6 +35,7 @@ export function makeToolPage(slug: string, mod: ContentModule, calculator: React
         calculator={calculator}
         faqs={mod.faqs}
         sources={mod.sources}
+        dataYear={mod.meta.dataYear}
       >
         <Content />
       </ToolLayout>

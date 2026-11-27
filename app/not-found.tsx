@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import { PHASE1_TOOLS } from '@/lib/site';
+import { liveClusters } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Page not found | SlabMath' },
+  title: { absolute: 'Page not found | ToolCrate' },
   robots: { index: false, follow: true },
 };
 
@@ -11,13 +11,13 @@ export default function NotFound() {
     <div className="mx-auto max-w-page px-4 py-10">
       <h1 className="text-[1.75rem] sm:text-4xl">That page isn&apos;t here</h1>
       <p className="mt-3 max-w-prose text-lg text-muted">
-        The link may be old or mistyped. The calculator you want is probably one of these.
+        The link may be old or mistyped. The calculator you want is probably in one of these.
       </p>
       <ul className="mt-6 grid gap-2 sm:grid-cols-2">
-        {PHASE1_TOOLS.map((t) => (
-          <li key={t.slug}>
-            <a href={`/${t.slug}`} className="inline-block py-1 font-bold">
-              {t.name}
+        {liveClusters().map((c) => (
+          <li key={c.slug}>
+            <a href={`/${c.slug}`} className="inline-block py-1 font-bold">
+              {c.name}
             </a>
           </li>
         ))}

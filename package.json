@@ -1,17 +1,18 @@
 {
-  "name": "slabmath",
+  "name": "toolcrate",
   "version": "0.1.0",
   "private": true,
-  "description": "Free concrete and hardscape material calculators. Static Next.js export.",
+  "description": "Free calculators for home projects, money, pay and taxes. Static Next.js export.",
   "scripts": {
     "dev": "next dev",
-    "build": "vitest run && next build && node scripts/postbuild.mjs",
+    "build": "vite-node scripts/gen-routes.ts && vitest run && next build && node scripts/postbuild.mjs",
     "start": "npx --yes serve@14 out -l 3000",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "og": "vite-node scripts/og.ts"
+    "og": "vite-node scripts/og.ts",
+    "gen:routes": "vite-node scripts/gen-routes.ts"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.0",

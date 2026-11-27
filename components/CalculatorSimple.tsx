@@ -1,38 +1,23 @@
 'use client';
 
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { parseNumber } from '@/lib/concrete';
 import { SITE } from '@/lib/site';
+import { defaultValues, rowKey, validateFields, type FieldErrors, type RawRow, type RawValues } from '@/lib/validate';
+import type { FieldDef, NumberField, RowsField, SelectField as SelectDef, SimpleConfig, SimpleOutput, TextField } from '@/tools/types';
 import { FieldError, SelectField, UnitInput } from './CalculatorFields';
-import { SIMPLE_TOOLS, type FieldDef, type Rule, type SimpleOutput } from './simpleTools';
 
-type Values = Record<string, string>;
-type Outcome = { ok: true; out: SimpleOutput } | { ok: false; errors: Record<string, string> };
+type Outcome = { ok: true; out: SimpleOutput } | { ok: false; errors: FieldErrors };
 
-function checkRule(raw: string, label: string, rule: Rule): string | null {
-  const v = parseNumber(raw);
-  const name = label.toLowerCase();
-  if (Number.isNaN(v)) return `Enter ${name} as a number.`;
-  if (v < 0) return `${label} can't be negative.`;
-  if ((rule === 'positive' || rule === 'int-positive') && v <= 0) return `Enter ${name} greater than 0.`;
-  if ((rule === 'int-positive' || rule === 'int-nonneg') && !Number.isInteger(v)) return `Enter ${name} as a whole number.`;
-  return null;
-}
-
-function run(fields: FieldDef[], values: Values, compute: (v: Record<string, number | string>) => SimpleOutput): Outcome {
-  const errors: Record<string, string> = {};
-  const parsed: Record<string, number | string> = {};
-  for (const f of fields) {
-    if (f.kind === 'select') {
-      parsed[f.id] = values[f.id];
-      continue;
-    }
-    const e = checkRule(values[f.id] ?? '', f.label, f.rule);
-    if (e) errors[f.id] = e;
-    else parsed[f.id] = parseNumber(values[f.id]);
+function run(config: SimpleConfig, raw: RawValues): Outcome {
+  const v = validateFields(config.fields, raw);
+  if (!v.ok) return v;
+  try {
+    const out = config.compute(v.values);
+    if ('error' in out) return { ok: false, errors: { [out.field ?? '_form']: out.error } };
+    return { ok: true, out };
+  } catch {
+    return { ok: false, errors: { _form: 'Those numbers don’t work together. Check the inputs.' } };
   }
-  if (Object.keys(errors).length) return { ok: false, errors };
-  return { ok: true, out: compute(parsed) };
 }
 
 async function copy(text: string): Promise<boolean> {
@@ -44,20 +29,65 @@ async function copy(text: string): Promise<boolean> {
   }
 }
 
-export function CalculatorSimple({ toolId }: { toolId: string }) {
-  const config = SIMPLE_TOOLS[toolId];
-  if (!config) throw new Error(`No calculator config for ${toolId}`);
-  const uid = useId().replace(/:/g, '');
-  const id = (k: string) => `${uid}-${k}`;
+function TextInput({
+  id,
+  label,
+  value,
+  onChange,
+  hint,
+}: {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  hint?: string;
+}) {
+  return (
+    <div>
+      <label htmlFor={id} className="label">
+        {label}
+      </label>
+      <input
+        id={id}
+        type="text"
+        autoComplete="off"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        aria-describedby={hint ? `${id}-hint` : undefined}
+        className="field"
+      />
+      {hint ? (
+        <p id={`${id}-hint`} className="mt-1 text-sm text-muted">
+          {hint}
+        </p>
+      ) : null}
+    </div>
+  );
+}
 
-  const initial = useMemo<Values>(() => Object.fromEntries(config.fields.map((f) => [f.id, f.default])), [config]);
-  const [values, setValues] = useState<Values>(initial);
-  const [committed, setCommitted] = useState<Values>(initial);
+export function CalculatorSimple({ slug, config }: { slug: string; config: SimpleConfig }) {
+  const uid = useId().replace(/:/g, '');
+  const id = (k: string) => `${uid}-${k}`.replace(/\./g, '-');
+
+  const initial = useMemo(() => defaultValues(config.fields), [config]);
+  const [values, setValues] = useState<RawValues>(initial);
+  const [committed, setCommitted] = useState<RawValues>(initial);
   const [touched, setTouched] = useState<Set<string>>(() => new Set());
   const [showAll, setShowAll] = useState(false);
   const [ready, setReady] = useState(false);
   const [copied, setCopied] = useState<'idle' | 'ok' | 'fail'>('idle');
   const resultsRef = useRef<HTMLElement>(null);
+  // Stable keys for repeatable rows.
+  const rowIds = useRef<Record<string, number[]>>({});
+  const nextRowId = useRef(1000);
+
+  for (const f of config.fields) {
+    if (f.kind !== 'rows') continue;
+    const len = (values[f.id] as RawRow[]).length;
+    const ids = (rowIds.current[f.id] ??= Array.from({ length: len }, (_, i) => i));
+    while (ids.length < len) ids.push(nextRowId.current++);
+    if (ids.length > len) ids.length = len;
+  }
 
   useEffect(() => setReady(true), []);
   useEffect(() => {
@@ -66,13 +96,30 @@ export function CalculatorSimple({ toolId }: { toolId: string }) {
     return () => window.clearTimeout(t);
   }, [values, committed]);
 
-  const outcome = useMemo(() => run(config.fields, committed, config.compute), [config, committed]);
-  const visible = outcome.ok
+  const outcome = useMemo(() => run(config, committed), [config, committed]);
+  const visible: FieldErrors = outcome.ok
     ? {}
-    : Object.fromEntries(Object.entries(outcome.errors).filter(([k]) => showAll || touched.has(k)));
+    : Object.fromEntries(
+        Object.entries(outcome.errors).filter(([k]) => k === '_form' || showAll || touched.has(k) || touched.has(k.split('.')[0])),
+      );
   const announce = Object.values(visible).join(' ');
 
   const set = (k: string, v: string) => setValues((s) => ({ ...s, [k]: v }));
+  const setCell = (fieldId: string, row: number, sub: string, v: string) =>
+    setValues((s) => {
+      const rows = (s[fieldId] as RawRow[]).map((r, i) => (i === row ? { ...r, [sub]: v } : r));
+      return { ...s, [fieldId]: rows };
+    });
+  const addRow = (f: RowsField) =>
+    setValues((s) => {
+      const rows = s[f.id] as RawRow[];
+      const blank: RawRow = Object.fromEntries(f.fields.map((x) => [x.id, x.kind === 'select' ? x.default : '']));
+      return { ...s, [f.id]: [...rows, blank] };
+    });
+  const removeRow = (f: RowsField, row: number) => {
+    rowIds.current[f.id]?.splice(row, 1);
+    setValues((s) => ({ ...s, [f.id]: (s[f.id] as RawRow[]).filter((_, i) => i !== row) }));
+  };
   const touch = (k: string) => () => setTouched((s) => (s.has(k) ? s : new Set(s).add(k)));
 
   const onSubmit = (e: React.FormEvent) => {
@@ -82,32 +129,111 @@ export function CalculatorSimple({ toolId }: { toolId: string }) {
     requestAnimationFrame(() => resultsRef.current?.focus());
   };
   const onReset = () => {
+    rowIds.current = {};
     setValues(initial);
     setCommitted(initial);
     setTouched(new Set());
     setShowAll(false);
   };
-  const onCopy = async () => {
-    if (!outcome.ok) return;
-    const o = outcome.out;
-    const inputs = config.fields
+
+  const describeInputs = () =>
+    config.fields
       .map((f) => {
         const val = committed[f.id];
+        if (f.kind === 'rows') {
+          const rows = val as RawRow[];
+          return `${f.label}:\n${rows
+            .map((r, i) => `  ${i + 1}. ${f.fields.map((x) => `${x.label} ${x.kind === 'number' ? (x.prefix ?? '') : ''}${r[x.id] ?? ''}${x.kind === 'number' && x.unit ? ` ${x.unit}` : ''}`).join(', ')}`)
+            .join('\n')}`;
+        }
         if (f.kind === 'select') return `${f.label}: ${f.options.find((x) => x.value === val)?.label ?? val}`;
+        if (f.kind === 'text') return `${f.label}: ${val}`;
         return `${f.label}: ${f.prefix ?? ''}${val}${f.unit ? ` ${f.unit}` : ''}`;
       })
       .join('\n');
+
+  const onCopy = async () => {
+    if (!outcome.ok) return;
+    const o = outcome.out;
     const text = [
       `${SITE.name} estimate: ${config.title}`,
-      inputs,
-      `${o.hero.label}: ${o.hero.value} ${o.hero.unit}`,
+      describeInputs(),
+      `${o.hero.label}: ${o.hero.value}${o.hero.unit ? ` ${o.hero.unit}` : ''}`,
       ...o.stats.map((s) => `${s.label}: ${s.value}${s.sub ? ` (${s.sub})` : ''}`),
-      `${SITE.url}/${toolId}`,
-      'Estimate only. Verify with your supplier.',
+      `${SITE.url}/${slug}`,
+      'Estimate only. Not financial, tax, legal or engineering advice.',
     ].join('\n');
     const ok = await copy(text);
     setCopied(ok ? 'ok' : 'fail');
     window.setTimeout(() => setCopied('idle'), 2500);
+  };
+
+  const renderLeaf = (f: NumberField | SelectDef | TextField, key: string, value: string, onChange: (v: string) => void) => {
+    const err = visible[key];
+    const errId = id(`err-${key}`);
+    if (f.kind === 'select') {
+      return <SelectField key={key} id={id(key)} label={f.label} value={value} options={f.options} onChange={onChange} hint={f.hint} />;
+    }
+    if (f.kind === 'text') {
+      return <TextInput key={key} id={id(key)} label={f.label} value={value} onChange={onChange} hint={f.hint} />;
+    }
+    return (
+      <div key={key}>
+        <UnitInput
+          id={id(key)}
+          label={f.label}
+          unit={f.unit}
+          unitSpoken={f.unitSpoken}
+          prefix={f.prefix}
+          value={value}
+          onChange={onChange}
+          onBlur={touch(key)}
+          invalid={!!err}
+          describedBy={err ? errId : undefined}
+          hint={f.hint}
+        />
+        <FieldError id={errId} message={err} />
+      </div>
+    );
+  };
+
+  const renderField = (f: FieldDef) => {
+    if (f.kind !== 'rows') {
+      return renderLeaf(f, f.id, values[f.id] as string, (v) => set(f.id, v));
+    }
+    const rows = values[f.id] as RawRow[];
+    const ids = rowIds.current[f.id] ?? [];
+    return (
+      <fieldset key={f.id} className="md:col-span-2">
+        <legend className="label">{f.label}</legend>
+        {f.hint ? <p className="mb-2 text-sm text-muted">{f.hint}</p> : null}
+        <div className="space-y-3">
+          {rows.map((row, i) => (
+            <div key={ids[i] ?? i} className="rounded border-2 border-line bg-paper p-3" role="group" aria-label={`${f.itemLabel} ${i + 1}`}>
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <p className="font-bold">
+                  {f.itemLabel} {i + 1}
+                </p>
+                {rows.length > f.minRows ? (
+                  <button type="button" className="btn-secondary min-h-[44px] px-3 text-sm" onClick={() => removeRow(f, i)}>
+                    Remove<span className="sr-only"> {f.itemLabel.toLowerCase()} {i + 1}</span>
+                  </button>
+                ) : null}
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {f.fields.map((sub) => renderLeaf(sub, rowKey(f.id, i, sub.id), row[sub.id] ?? '', (v) => setCell(f.id, i, sub.id, v)))}
+              </div>
+            </div>
+          ))}
+        </div>
+        {rows.length < f.maxRows ? (
+          <button type="button" className="btn-secondary mt-3" onClick={() => addRow(f)}>
+            + Add {f.itemLabel.toLowerCase()}
+          </button>
+        ) : null}
+        <FieldError id={id(`err-${f.id}`)} message={visible[f.id]} />
+      </fieldset>
+    );
   };
 
   const o = outcome.ok ? outcome.out : null;
@@ -129,38 +255,7 @@ export function CalculatorSimple({ toolId }: { toolId: string }) {
         <h2 id={id('h')} className="sr-only">
           Calculator inputs
         </h2>
-        <div className="grid gap-5 md:grid-cols-2">
-          {config.fields.map((f) =>
-            f.kind === 'select' ? (
-              <SelectField
-                key={f.id}
-                id={id(f.id)}
-                label={f.label}
-                value={values[f.id]}
-                options={f.options}
-                onChange={(v) => set(f.id, v)}
-                hint={f.hint}
-              />
-            ) : (
-              <div key={f.id}>
-                <UnitInput
-                  id={id(f.id)}
-                  label={f.label}
-                  unit={f.unit}
-                  unitSpoken={f.unitSpoken}
-                  prefix={f.prefix}
-                  value={values[f.id]}
-                  onChange={(v) => set(f.id, v)}
-                  onBlur={touch(f.id)}
-                  invalid={!!visible[f.id]}
-                  describedBy={visible[f.id] ? id(`err-${f.id}`) : undefined}
-                  hint={f.hint}
-                />
-                <FieldError id={id(`err-${f.id}`)} message={visible[f.id]} />
-              </div>
-            ),
-          )}
-        </div>
+        <div className="grid gap-5 md:grid-cols-2">{config.fields.map(renderField)}</div>
         <div className="mt-6 print:hidden">
           <button type="submit" className="btn-primary w-full md:w-auto">
             Calculate
@@ -172,6 +267,7 @@ export function CalculatorSimple({ toolId }: { toolId: string }) {
       </form>
 
       <section
+        id="results"
         ref={resultsRef}
         tabIndex={-1}
         aria-labelledby={id('rh')}
@@ -182,30 +278,73 @@ export function CalculatorSimple({ toolId }: { toolId: string }) {
         </h2>
         <div aria-live="polite" aria-atomic="true">
           <p className="mt-3 text-sm font-bold text-muted">{o ? o.hero.label : 'Result'}</p>
-          <p className="num font-bold leading-none text-accent" style={{ fontSize: '48px' }}>
+          <p className="num break-words font-bold leading-none text-accent" style={{ fontSize: '48px' }}>
             {o ? o.hero.value : '—'}
-            {o ? <span className="ml-2 text-2xl text-ink">{o.hero.unit}</span> : null}
+            {o && o.hero.unit ? <span className="ml-2 text-2xl text-ink">{o.hero.unit}</span> : null}
           </p>
           <p className="mt-3 min-h-[4.8em] font-bold md:min-h-[3.2em]">
-            {!ready
-              ? "Example shown with the default sizes. If the numbers don't change when you type, use the formula below."
-              : o
-                ? o.summary
-                : 'Fill in the highlighted fields to see your numbers.'}
+            {visible._form ? (
+              <span className="text-danger">{visible._form}</span>
+            ) : !ready ? (
+              "Example shown with the default inputs. If the numbers don't change when you type, use the formula below."
+            ) : o ? (
+              o.summary
+            ) : (
+              'Fill in the highlighted fields to see your numbers.'
+            )}
           </p>
         </div>
-        {o ? (
+        {o && o.stats.length ? (
           <dl className="mt-4 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 md:grid-cols-3">
             {o.stats.map((s) => (
-              <div key={s.label} className="rounded border-2 border-line bg-paper p-3">
+              <div key={s.label} className={`rounded border-2 bg-paper p-3 ${s.highlight ? 'border-accent' : 'border-line'}`}>
                 <dt className="text-sm font-bold text-muted">{s.label}</dt>
                 <dd className="mt-1">
-                  <span className="num block text-2xl font-bold">{s.value}</span>
+                  <span className="num block break-words text-2xl font-bold">{s.value}</span>
                   {s.sub ? <span className="mt-0.5 block text-sm text-muted">{s.sub}</span> : null}
                 </dd>
               </div>
             ))}
           </dl>
+        ) : null}
+        {o?.notes?.length ? (
+          <ul className="mt-4 list-disc space-y-1 pl-5 text-sm text-muted">
+            {o.notes.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
+        ) : null}
+        {o?.table ? (
+          <details className="mt-4">
+            <summary className="inline-flex min-h-[44px] cursor-pointer items-center font-bold text-accent underline">
+              Show the {o.table.caption.toLowerCase()} ({o.table.rows.length} rows)
+            </summary>
+            <div className="mt-3 overflow-x-auto rounded border-2 border-line">
+              <table className="w-full border-collapse text-left text-sm">
+                <caption className="sr-only">{o.table.caption}</caption>
+                <thead className="bg-surface">
+                  <tr>
+                    {o.table.columns.map((c) => (
+                      <th key={c} scope="col" className="border-b-2 border-line px-3 py-2 font-bold">
+                        {c}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {o.table.rows.map((r, i) => (
+                    <tr key={i}>
+                      {r.map((cell, j) => (
+                        <td key={j} className="num border-b border-line px-3 py-1.5">
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
         ) : null}
         <div className="mt-5 flex flex-wrap gap-3 print:hidden">
           <button type="button" className="btn-primary" onClick={onCopy} disabled={!o}>

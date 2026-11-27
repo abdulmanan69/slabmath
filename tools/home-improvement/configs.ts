@@ -1,6 +1,6 @@
 /**
- * Field and output definitions for the generic calculator. Each entry pairs
- * inputs with a pure function from lib/tools.ts. Client-side module.
+ * Home-improvement calculator configs. Each entry pairs inputs with a pure
+ * function from lib/tools.ts. Client-side module.
  */
 import { fmt, fmtUpTo, fmtYd } from '@/lib/format';
 import {
@@ -18,42 +18,9 @@ import {
   type PostSize,
 } from '@/lib/tools';
 
-export type Rule = 'positive' | 'nonneg' | 'int-positive' | 'int-nonneg';
+import type { FieldDef, SimpleConfig } from '../types';
 
-export type FieldDef =
-  | {
-      kind: 'number';
-      id: string;
-      label: string;
-      unit?: string;
-      unitSpoken?: string;
-      prefix?: string;
-      default: string;
-      rule: Rule;
-      hint?: string;
-    }
-  | {
-      kind: 'select';
-      id: string;
-      label: string;
-      default: string;
-      options: { value: string; label: string }[];
-      hint?: string;
-    };
-
-export interface SimpleOutput {
-  hero: { label: string; value: string; unit: string };
-  stats: { label: string; value: string; sub?: string }[];
-  summary: string;
-}
-
-export interface SimpleConfig {
-  title: string;
-  fields: FieldDef[];
-  compute: (v: Record<string, number | string>) => SimpleOutput;
-}
-
-const n = (v: number | string) => Number(v);
+const n = (v: unknown) => Number(v);
 
 const WASTE_5_10_15 = [
   { value: '0', label: '0%' },
@@ -81,7 +48,7 @@ const widthField = (d = '10'): FieldDef => ({
   rule: 'positive',
 });
 
-export const SIMPLE_TOOLS: Record<string, SimpleConfig> = {
+export const CONFIGS: Record<string, SimpleConfig> = {
   'concrete-bag-calculator': {
     title: 'Bags of concrete',
     fields: [
