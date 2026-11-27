@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { SITE } from '@/lib/site';
+import { SITE } from '@/lib/site-config';
 import { defaultValues, rowKey, validateFields, type FieldErrors, type RawRow, type RawValues } from '@/lib/validate';
 import type { FieldDef, NumberField, RowsField, SelectField as SelectDef, SimpleConfig, SimpleOutput, TextField } from '@/tools/types';
 import { FieldError, SelectField, UnitInput } from './CalculatorFields';
@@ -34,12 +34,14 @@ function TextInput({
   label,
   value,
   onChange,
+  onBlur,
   hint,
 }: {
   id: string;
   label: string;
   value: string;
   onChange: (v: string) => void;
+  onBlur?: () => void;
   hint?: string;
 }) {
   return (
@@ -53,6 +55,7 @@ function TextInput({
         autoComplete="off"
         value={value}
         onChange={(e) => onChange(e.target.value)}
+        onBlur={onBlur}
         aria-describedby={hint ? `${id}-hint` : undefined}
         className="field"
       />
@@ -175,7 +178,7 @@ export function CalculatorSimple({ slug, config }: { slug: string; config: Simpl
       return <SelectField key={key} id={id(key)} label={f.label} value={value} options={f.options} onChange={onChange} hint={f.hint} />;
     }
     if (f.kind === 'text') {
-      return <TextInput key={key} id={id(key)} label={f.label} value={value} onChange={onChange} hint={f.hint} />;
+      return <TextInput key={key} id={id(key)} label={f.label} value={value} onChange={onChange} onBlur={touch(key)} hint={f.hint} />;
     }
     return (
       <div key={key}>

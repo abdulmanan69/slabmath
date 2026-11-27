@@ -1,0 +1,107 @@
+export const meta = {
+  title: 'Pay & Tax Calculators: Paycheck, 1099, Overtime, Crypto',
+  description:
+    'Free 2026 pay and tax calculators: paycheck take-home, 1099 vs W-2 rates, hourly to salary, overtime by state, and crypto and staking tax. Runs in your browser.',
+  h1: 'Pay & Tax Calculators',
+  subhead: 'Take-home pay, contractor rates, overtime and crypto tax with 2026 IRS and SSA figures. All math runs in your browser.',
+};
+
+export const faqs = [
+  {
+    q: 'Which tax year do these calculators use?',
+    a: 'Tax year 2026, on every page. Brackets, the standard deduction, capital gains breakpoints and the QBI threshold come from IRS Rev. Proc. 2025-32. The $184,500 Social Security wage base comes from the SSA 2026 fact sheet. Nothing mixes years, so a 2026 paycheck and a 2026 crypto sale run on the same rules.',
+  },
+  {
+    q: 'Are these calculators the same as my W-4 withholding?',
+    a: 'Close, not identical. The paycheck calculator annualizes your pay, takes off pre-tax deductions and the 2026 standard deduction, and runs the 2026 brackets. Your employer uses IRS Pub 15-T and your W-4 entries, which can add or cut a few dollars a check. Use the result to sanity-check a pay stub or plan a W-4 change.',
+  },
+  {
+    q: 'Do these calculators include state income tax?',
+    a: 'The paycheck calculator does. It builds in the eight states with no tax on wages and fifteen flat-rate states whose 2026 rate we checked on the state revenue site. For the rest, including Florida for now, you enter your own effective rate. The 1099, crypto and staking tools are federal only, so add state tax separately.',
+  },
+  {
+    q: 'Do you save or send what I type?',
+    a: 'No. Every calculator runs in your browser, so your pay, rates and crypto lots never reach a server. Nothing is stored between visits either. Use the copy or print buttons to keep a result. Pressing Reset, or reloading the page, brings back the default example, so save anything you need before you close the tab.',
+  },
+];
+
+Six calculators for the money questions that show up on a pay stub or a tax return. Each one uses tax year 2026 figures and tells you which rule it applied. Pick the one that matches your question.
+
+## Which calculator to use
+
+| Your question                                         | Use this                                                                  |
+| ----------------------------------------------------- | ------------------------------------------------------------------------- |
+| What will I actually take home each payday?           | [Paycheck tax calculator](/paycheck-tax-calculator)                       |
+| What does $25 an hour come to per year?               | [Hourly to salary calculator](/hourly-to-salary-calculator)               |
+| What is this salary worth per hour?                   | [Hourly to salary calculator](/hourly-to-salary-calculator)               |
+| How much should this week's overtime pay?             | [Overtime calculator](/overtime-calculator)                               |
+| What rate do I need as a contractor to beat an offer? | [1099 vs W-2 calculator](/1099-vs-w2-calculator)                          |
+| What do I owe on a crypto sale?                       | [Crypto tax calculator](/crypto-tax-calculator)                           |
+| How are my staking rewards taxed?                     | [Crypto staking tax calculator](/crypto-staking-tax-calculator)           |
+
+Gross pay questions go to the hourly or overtime tools. Net pay questions go to the paycheck tool. Anything with "contractor," "freelance" or "1099" in it goes to the 1099 vs W-2 tool.
+
+## Pay: gross, net and overtime
+
+Start with gross pay, then work down to net.
+
+**The [hourly to salary calculator](/hourly-to-salary-calculator)** converts any pay amount to every other period: hourly, weekly, biweekly, twice a month, monthly and yearly. It counts paid days off and overtime at 1.5 times your rate. The quick rule, hourly times 2,080, only works if every one of 52 weeks is paid. Unpaid time off breaks it.
+
+**The [overtime calculator](/overtime-calculator)** prices one workweek. Federal law pays 1.5 times your regular rate for hours over 40 in a workweek, and nothing for long days. Four states add daily rules for most private jobs: California, Alaska, Colorado and Nevada. California is the strictest. It pays 1.5x over 8 hours a day, 2x over 12, and has a seventh-day rule. Enter hours day by day to see the state rule; enter a weekly total and only the 40-hour rule applies.
+
+**The [paycheck tax calculator](/paycheck-tax-calculator)** takes gross pay per check and subtracts federal income tax, Social Security, Medicare and state tax. It treats your two kinds of pre-tax deductions differently, because the law does. A traditional 401(k) cuts income tax but not Social Security or Medicare. Section 125 deductions for health premiums, an FSA or an HSA cut both.
+
+## 1099 or W-2: compare the whole package
+
+A contractor rate and a salary aren't the same unit. The [1099 vs W-2 calculator](/1099-vs-w2-calculator) finds the hourly rate that leaves you the same after-tax money as a W-2 offer plus its benefits.
+
+Three things push the contractor rate up:
+
+1. **Self-employment tax.** You pay both halves of Social Security and Medicare: 15.3% on 92.35% of net profit, with the Social Security part capped at the 2026 wage base. An employee pays 7.65% and the employer covers the other 7.65%.
+2. **Benefits.** The employer share of health premiums and the 401(k) match is money you now buy yourself.
+3. **Unpaid days off.** A W-2 salary pays for holidays and vacation. As a contractor, you only bill the hours you work.
+
+Two things pull it back down: half of your self-employment tax is deductible, and the 20% qualified business income deduction applies under the 2026 threshold of $201,750 ($403,500 joint). On the default $90,000 offer, the match lands near 1.3 times the W-2 hourly rate.
+
+## Crypto tax: sales and staking
+
+The IRS treats digital assets as property, so every sale, swap or spend is a disposal with a gain or loss.
+
+**The [crypto tax calculator](/crypto-tax-calculator)** matches one sale against your buy lots by FIFO, HIFO or specific identification. It splits the gain into short-term and long-term. Long-term means held more than one year, and the holding period starts the day after you buy. Short-term gains are taxed at ordinary rates. Long-term gains get 0%, 15% or 20%, and the 3.8% net investment income tax can apply on top. If you don't identify which units you sold, the IRS treats the sale as first in, first out.
+
+**The [crypto staking tax calculator](/crypto-staking-tax-calculator)** handles rewards. Under Rev. Rul. 2023-14, staking rewards are ordinary income at their fair market value when you gain control of them. You owe that tax even if you never sell. That value becomes your cost basis, so a later sale only taxes the change in price since you received the coins.
+
+## The 2026 numbers behind every tool
+
+| Figure                                  | 2026 amount                                    | Source               |
+| --------------------------------------- | ---------------------------------------------- | -------------------- |
+| Standard deduction                      | $16,100 single, $32,200 joint, $24,150 HoH     | Rev. Proc. 2025-32   |
+| Top of the 12% bracket                  | $50,400 single, $100,800 joint                 | Rev. Proc. 2025-32   |
+| Social Security wage base               | $184,500, at 6.2% each side                    | SSA 2026 fact sheet  |
+| Medicare                                | 1.45% each side, no cap                        | SSA 2026 fact sheet  |
+| Additional Medicare Tax                 | 0.9% over $200,000 ($250,000 joint)            | IRS Topic 560        |
+| 0% long-term gains up to                | $49,450 single, $98,900 joint                  | Rev. Proc. 2025-32   |
+| 15% long-term gains up to               | $545,500 single, $613,700 joint                | Rev. Proc. 2025-32   |
+| Net investment income tax               | 3.8% over $200,000 MAGI ($250,000 joint)       | IRS Topic 559        |
+| QBI deduction threshold                 | $201,750 ($403,500 joint)                      | Rev. Proc. 2025-32   |
+| Overtime deduction cap                  | $12,500 ($25,000 joint), 2025 through 2028     | IRS newsroom         |
+
+The overtime deduction is new for 2025 through 2028. Only the half-time premium on overtime the federal law requires counts, which means hours over 40 in a week. The overtime calculator shows that premium for your week.
+
+## State income tax in the paycheck tool
+
+The paycheck calculator builds in two kinds of states.
+
+- **No tax on wages:** Alaska, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington and Wyoming.
+- **Flat rate, checked on the state's site for 2026:** Arizona, Colorado, Georgia, Illinois, Indiana, Iowa, Kentucky, Louisiana, Massachusetts, Michigan, Mississippi, North Carolina, Ohio, Pennsylvania and Utah.
+
+Every other state, and DC, uses an effective rate you enter. So does Florida, until we can confirm it on the state revenue site. Your effective rate is last year's state tax divided by your wages. The flat-rate math doesn't subtract state exemptions or credits, and it leaves out city and county income taxes, so treat the state line as a slight overestimate.
+
+## What every calculator assumes
+
+- **Federal estimates use the standard deduction.** If you itemize, your real tax runs lower.
+- **One year at a time.** All math uses 2026 brackets and limits. A sale or reward in another year is run on 2026 rules as an estimate.
+- **No credits.** Child tax credit, education credits and other credits aren't subtracted.
+- **Your other income is wages.** The crypto tools assume your other income isn't investment income when they figure the 3.8% tax.
+
+These are estimates, not tax advice. For a filing decision, check your result against your pay stub, your broker's Form 1099-DA, or a tax professional.

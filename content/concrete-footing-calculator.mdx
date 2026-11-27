@@ -3,7 +3,8 @@ export const meta = {
   description:
     'Free concrete footing calculator. Enter trench length, width and depth to get cubic yards, 80 lb bag counts, continuous rebar and cost for wall footings.',
   h1: 'Concrete Footing Calculator',
-  subhead: 'Cubic yards, bags, rebar and cost for trench and wall footings. Enter the length in feet and the width and depth in inches.',
+  subhead:
+    'Cubic yards, bags, rebar sticks and cost for trench and wall footings. Enter feet and inches. The math runs in your browser.',
 };
 
 export const faqs = [
@@ -13,31 +14,170 @@ export const faqs = [
   },
   {
     q: 'How deep should a concrete footing be?',
-    a: 'The IRC puts the bottom of a footing at least 12 inches below undisturbed ground and below the local frost line. In cold climates that can mean 36 to 48 inches or more. Your building department sets the frost depth for your area, so call them before you dig. The footing itself is at least 6 inches thick.',
+    a: 'The 2021 IRC puts the bottom of an exterior footing at least 12 inches below undisturbed ground and below the local frost line. Cold states go much deeper: Michigan requires 42 inches below grade. Your building department sets the frost depth, so call before you dig. The footing itself must be at least 6 inches thick.',
+  },
+  {
+    q: 'How wide should a concrete footing be?',
+    a: 'At least 12 inches under the 2021 IRC, and it must stick out at least 2 inches past each face of the wall it carries. It can stick out no farther than the footing is thick. Heavier houses and weak soil need wider footings from the code tables, so follow your plans when they call for more.',
+  },
+  {
+    q: 'How many bags of concrete per foot of footing?',
+    a: 'A 12 x 12 inch footing holds exactly 1 cubic foot per linear foot, which is 1.67 bags of 80 lb mix before waste. A 16 x 8 inch footing holds 0.89 cubic feet per foot, about 1.5 bags. Multiply cubic feet by your length first, add waste, then divide by 0.6 and round up.',
+  },
+  {
+    q: 'Does a concrete footing need rebar?',
+    a: 'It depends on your plans, wall type and seismic zone. The 2021 IRC sets footing reinforcement rules in Section R403.1.3, and many plans call for continuous bars. This calculator defaults to two. Set the bars on chairs or bricks so at least 3 inches of concrete separates the steel from the soil, and lap every splice.',
   },
   {
     q: 'Can I pour the footing and the slab at the same time?',
     a: "Yes. That's a monolithic slab, with the edge dug deeper to form a thickened footing around the perimeter. Run the perimeter here as a footing, run the slab on the slab calculator, and add the two totals. Check with your building department first, because some areas require a separate footing below frost depth.",
   },
+  {
+    q: 'Can I pour a footing on gravel?',
+    a: 'Only if your plans call for it. The 2021 IRC wants footings on undisturbed soil or engineered fill, and inspectors check that loose soil, mud and standing water are out of the trench before the pour. If you over-dig, fill the extra depth with concrete. Loose dirt thrown back in will settle under the load.',
+  },
+  {
+    q: 'Do I need a permit and inspection for a footing?',
+    a: 'Usually, if the footing carries a structure such as an addition, garage, porch or attached deck. Inspectors check the trench, the depth and the steel before you pour, so book the inspection before you book the concrete. For a garden wall or fence footing, ask before you skip the permit. Your building department decides, not the calculator.',
+  },
 ];
 
 export const sources = [
   { label: 'International Code Council, International Residential Code, Section R403 (footings)', href: 'https://codes.iccsafe.org/' },
+  {
+    label: 'MyBuildingPermit.com, Residential Footing and Foundation inspection checklist (2021 IRC with Washington amendments, September 2024): R403.1.1 size, R403.1.5 stepped footings, ACI 318 cover',
+    href: 'https://mybuildingpermit.com/sites/default/files/2021_IC_Residential_%20Footing_and_Foundation_Final_0.pdf',
+  },
+  {
+    label: 'Jaspector, IRC 2021 R403.1.4 minimum depth and R403.1.4.1 frost protection',
+    href: 'https://www.jaspector.com/codes/irc-2021/ch04-foundations/footing-depth-frost-line-requirements/',
+  },
+  {
+    label: 'Michigan Administrative Code R 408.30522 (amends IRC R403.1.4): 42 inches below grade',
+    href: 'https://law.cornell.edu/regulations/michigan/Mich-Admin-Code-R-408-30522',
+  },
+  {
+    label: 'QUIKRETE Concrete Mix No. 1101 data sheet: bag yields, water, 4,000 psi at 28 days',
+    href: 'https://www.quikrete.com/pdfs/DATA_SHEET-Concrete%20Mix%201101.pdf',
+  },
+  {
+    label: 'Minnesota Rules 1309.0402, IRC Table R402.2 as adopted: 2,500 psi for concrete not exposed to the weather',
+    href: 'https://www.revisor.mn.gov/rules/1309.0402/',
+  },
+  { label: 'Common Ground Alliance, 811 Before You Dig', href: 'https://811beforeyoudig.com/' },
 ];
 
-## How it works
+## How to use this
 
-Footing volume is length times width times depth. You enter length in feet and the width and depth in inches, so the calculator divides each inch number by 12 before it multiplies. Then it adds your waste factor, converts to cubic yards and rounds up to the next quarter yard.
+1. **Enter the total footing length in feet.** Measure along the center of the trench so corners count once.
+2. **Enter the trench width and the concrete depth in inches.** Depth is the concrete only, not any gravel or soil below it.
+3. **Pick a waste factor and the rebar count from your plans.** Use 5% for formed footings and 10 to 15% for a trench dug in dirt. The big orange number is what you order.
 
-The rebar count assumes continuous bars running the full length of the footing. Pick how many bars your plans call for. The calculator counts 10-foot sticks with no overlap, so add a stick or two for laps where bars splice.
+## The formula behind it
 
-## Footing size comes from code, not a calculator
+Volume is length times width times depth.
 
-The IRC sets a minimum of 12 inches wide and 6 inches thick for a residential footing, with the bottom at least 12 inches below undisturbed ground and below the frost line. Bigger houses and poor soil need wider footings. Your building department has the final word.
+1. **Cross-section.** Width in inches times depth in inches, divided by 144. That's square feet.
+2. **Volume.** Cross-section times length in feet gives cubic feet.
+3. **Waste.** Multiply by 1.05 for 5%.
+4. **Yards.** Divide by 27 and round up to the next quarter yard.
+5. **Bags.** Divide cubic feet by the bag yield and round up. An 80 lb bag makes 0.60 cubic feet.
+6. **Rebar.** Bars times length, divided by 10-foot sticks.
 
-## Tips
+Worked example with the defaults: a 20-foot footing, 12 inches wide and 12 inches deep, is 20 cubic feet. Add 5% and it's 21 cubic feet, or 0.78 yards. Order 1.00 yard of ready-mix, or buy 35 bags of 80 lb mix. Two continuous bars take 40 feet of steel, which is 4 sticks.
 
-- **Use 15% waste.** Trench walls cave and widen, and the bottom is never flat.
-- **Pour on undisturbed soil.** If you over-dig, fill with concrete, not loose dirt.
-- **Keep rebar off the dirt.** Set it on chairs or concrete bricks so it ends up inside the concrete.
-- **Thickened slab edges count.** Run the perimeter turndown here and add it to the slab total.
+## Concrete per 10 feet of footing
+
+| Footing (width x depth) | Cu ft per 10 ft | Cu yd per 10 ft | 80 lb bags per 10 ft |
+| ----------------------- | --------------: | --------------: | -------------------: |
+| 12 x 6 in               |             5.0 |            0.19 |                    9 |
+| 12 x 8 in               |             6.7 |            0.25 |                   12 |
+| 12 x 12 in              |            10.0 |            0.37 |                   17 |
+| 16 x 8 in               |             8.9 |            0.33 |                   15 |
+| 16 x 12 in              |            13.3 |            0.49 |                   23 |
+| 20 x 10 in              |            13.9 |            0.51 |                   24 |
+| 24 x 12 in              |            20.0 |            0.74 |                   34 |
+
+These numbers carry no waste. The 12 x 6 row is the smallest footing the IRC allows. The 12 x 12 row holds exactly 1 cubic foot per linear foot, so 100 feet is 3.7 yards.
+
+Don't scale up the bag column, because each row is already rounded up. For 50 feet of 16 x 12, multiply the cubic feet: 66.7 divided by 0.6 is 112 bags, about 2.5 yards. That's 9,000 pounds of bags, so price a truck.
+
+<AdSlot variant="in-content" />
+
+## Earth-formed trench vs formed footing: which one
+
+You can pour straight into a trench cut to size, or build wood forms and pour into those. The soil decides most of it.
+
+**Earth-formed: the good.** No lumber, no stakes, no stripping forms. You dig, set the steel and pour. On firm clay that holds a vertical cut, it's the fastest footing there is.
+
+**Earth-formed: the bad.** The trench is never as neat as you think. Walls crumble and the bottom wanders, so plan on 10 to 15% waste. The top comes out rough and hard to level, which matters if block or a sill plate sits on it. In sand or wet soil, the walls cave before the truck shows up.
+
+**Formed: the good.** Exact width, exact depth and a level top you can screed off the boards. Waste drops to about 5%, and the inspector can see the dimensions.
+
+**Formed: the bad.** You buy lumber and stakes, dig wider to fit the forms, and strip and backfill afterward.
+
+A common middle path is a trench for the bottom and a row of forms on top for a clean, level edge. If the soil won't hold a cut or the top has to be dead flat, form it.
+
+## Waste factor and what the defaults assume
+
+**The default is 5%.** That assumes a formed footing on firm, undisturbed soil.
+
+**Use 10%** for an earth-formed trench in clay. **Use 15%** for sandy or caving soil, stepped footings and your first dig.
+
+**Over-digs get concrete, not dirt.** Add the extra depth to your order.
+
+**Weight uses 150 lb per cubic foot.** That runs heavy on purpose. QUIKRETE lists its mix at about 140.
+
+**The sub-base line is for slabs.** Footings normally bear on undisturbed soil, so skip that gravel unless your plans call for it.
+
+**Rebar has no laps.** Add a stick for each splice. **Costs use $165 a yard and $6.50 a bag.** Swap in your own quotes.
+
+## Footing setup by situation
+
+| Situation                  | Waste | Notes                                    |
+| -------------------------- | ----: | ---------------------------------------- |
+| Formed footing, firm soil  |    5% | The default                              |
+| Earth-formed trench, clay  |   10% | Walls hold, bottom isn't flat            |
+| Sandy or caving trench     |   15% | Or form it                               |
+| Stepped footing on a slope |   15% | Each step adds concrete                  |
+| Thickened slab edge        |   10% | Add it to the slab total                 |
+| First footing you've dug   |   15% | Running short costs more than leftovers  |
+
+Pick the row for your worst stretch of trench. One collapsed corner can eat the whole 5%.
+
+For a thickened slab edge, run the turndown here as its own footing. Then run the slab on the [concrete slab calculator](/concrete-slab-calculator) and add the two totals before you call the plant.
+
+## Code rules for footings (2021 IRC)
+
+**Size.** Section R403.1.1 sets the floor at 12 inches wide and 6 inches thick. The footing must stick out at least 2 inches past each face of the wall, but no farther than its own thickness. Larger houses and weak soil need wider footings from the code tables.
+
+**Depth.** Section R403.1.4 puts exterior footings at least 12 inches below undisturbed ground. R403.1.4.1 adds frost protection: go below the local frost line or use another approved method. Never pour on frozen soil. States amend this. Michigan's rule requires 42 inches below grade.
+
+**Slopes.** Step the footing where the ground falls more than 1 foot in 10 (R403.1.5).
+
+**Steel.** ACI 318 calls for 3 inches of cover where concrete is cast against earth.
+
+**Before the pour.** Inspectors want loose soil, mud and water out of the trench. Call 811, free, a few business days before you dig.
+
+## Numbers to know
+
+| Item                         | Number                               |
+| ---------------------------- | ------------------------------------ |
+| 80 lb bag yield              | 0.60 cu ft                           |
+| 60 lb bag yield              | 0.45 cu ft                           |
+| Bags per cubic yard          | 45 at 80 lb, 60 at 60 lb             |
+| Water per 80 lb bag          | 6 to 9 pints                         |
+| Bagged mix strength          | 2,500 psi at 7 days, 4,000 at 28     |
+
+The yields, water and strength come from the QUIKRETE Concrete Mix data sheet. The IRC strength table (R402.2) sets 2,500 psi for footings not exposed to the weather, so a standard bagged mix clears it once it cures.
+
+Weight matters when you mix by hand. The default footing is 3,150 pounds of concrete, or 35 bags you lift at least twice. Treat the default prices as placeholders.
+
+## Common mistakes
+
+- **Measuring the outside of the perimeter.** Corners get counted twice.
+- **Pouring on loose fill.** Footings bear on undisturbed soil. Dig out soft spots and fill them with concrete.
+- **Leaving rebar on the dirt.** Set it on chairs or bricks so it ends up inside the concrete.
+- **Ordering exact for a dug trench.** Trench walls always take more than the plan.
+- **Guessing the frost depth.** Your building department has the number.
+- **Adding up rounded bag counts.** Total the cubic feet first, then divide by the bag yield once.

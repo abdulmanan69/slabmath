@@ -1,0 +1,157 @@
+export const meta = {
+  title: 'Sonotube Calculator: Concrete Bags for Round Forms',
+  description:
+    'Free Sonotube calculator. Enter tube diameter, height and count to get cubic feet, cubic yards and 80, 60 or 50 lb bags of concrete for round piers and posts.',
+  h1: 'Sonotube Calculator',
+  subhead:
+    'Cubic feet, yards and 80, 60 or 50 lb bag counts for round form tubes and piers. The math runs in your browser.',
+};
+
+export const faqs = [
+  {
+    q: 'How many bags of concrete do I need for a 10 inch Sonotube?',
+    a: "A 10 inch tube holds 0.545 cubic feet per foot of height. At 4 feet tall that's 2.18 cubic feet, which is 4 bags of 80 lb mix or 5 bags of 60 lb mix. Sonoco's own chart for its Builder's Tube lists the same counts. Multiply by the number of tubes, then buy one spare bag for spills.",
+  },
+  {
+    q: 'How many bags of concrete for a 12 inch Sonotube?',
+    a: "A 12 inch tube holds 0.785 cubic feet per foot. At 4 feet that's 3.14 cubic feet: 6 bags of 80 lb mix, or 7 bags of 60 lb by straight math. Sonoco's Builder's Tube chart lists 8 bags of 60 lb, which builds in a little extra. With the calculator's 5% waste, you land on 8 as well.",
+  },
+  {
+    q: 'How deep should a Sonotube go in the ground?',
+    a: "At least 12 inches below undisturbed ground, and below your frost line. That's the footing depth rule in IRC-based codes such as Ohio's Section 403.1.4, which also bars footings from bearing on frozen soil. Your building department sets the local frost depth. Deck piers often need a permit, and some need the hole inspected before you pour.",
+  },
+  {
+    q: 'How much concrete is in a Sonotube per foot?',
+    a: 'Square the diameter in inches and multiply by 0.005454. That gives cubic feet per foot of height. An 8 inch tube holds 0.349, a 10 inch 0.545, a 12 inch 0.785, a 16 inch 1.396 and a 24 inch 3.142. Divide by 0.60 for 80 lb bags. Doubling the diameter takes four times the concrete.',
+  },
+  {
+    q: 'Can a Sonotube stick out above the ground?',
+    a: "Yes, within limits. Sonoco says its Builder's Tube is designed for below-grade use but may be poured up to 3 feet above the ground line. Brace the exposed part plumb on two sides before you fill it, because wet concrete is heavy. Include the above-grade height in the calculator, since the whole tube gets filled.",
+  },
+  {
+    q: 'Do I need a footing under a Sonotube?',
+    a: "Often, yes. A bare 10 inch tube bears on only 0.55 square feet of soil. IRC-based codes such as Ohio's presume clay carries 1,500 lb per square foot without a soil test, so that tube supports about 820 lb. A 24 inch footing under it bears on 3.14 square feet. Your plans or building department set the footing size.",
+  },
+  {
+    q: 'What strength concrete should I use for piers?',
+    a: "IRC-based codes such as Ohio's Table 402.2 set 2,500 psi for foundations not exposed to weather, and up to 3,000 psi for vertical concrete exposed to weather in moderate or severe climates. Standard bagged concrete mix clears that easily. QUIKRETE's data sheet rates its standard mix at 4,000 psi at 28 days. Use what your plans call for.",
+  },
+  {
+    q: 'Is it cheaper to use bags or ready-mix for piers?',
+    a: "For most deck and porch jobs, bags. Eight 12 inch tubes at 4 feet deep is just under a yard, which is 44 bags of 80 lb mix. That's a hard day but doable. Ready-mix short loads carry fees that can make a single yard expensive. Run your numbers in the concrete cost per yard calculator before you call a truck.",
+  },
+];
+
+export const sources = [
+  { label: "Sonoco, Builder's Tube concrete forms: bag chart and above-grade limit", href: 'https://www.sonoco.com/na/products/industrial-paper-packaging/tubes-cores/sonotube-concrete-forms/builders-tube' },
+  { label: 'QUIKRETE Concrete Mix No. 1101 data sheet: bag yields and 4,000 psi at 28 days', href: 'https://www.quikrete.com/pdfs/data_sheet-concrete%20mix%201101.pdf' },
+  {
+    label: 'Residential Code of Ohio (IRC-based), Ohio Admin. Code 4101:8-4-01, Sections 401.4.1, 402.2 and 403.1.4',
+    href: 'https://www.law.cornell.edu/regulations/ohio/Ohio-Admin-Code-4101-8-4-01',
+  },
+];
+
+## How to use this
+
+1. **Enter the tube diameter in inches.** Use the size printed on the tube.
+2. **Enter the fill height.** That's the depth of the hole plus whatever sticks up above grade. A 42 inch hole with 6 inches showing is 48 inches.
+3. **Enter how many tubes, and pick a waste factor.** The big number is 80 lb bags for the whole job. The 60 and 50 lb counts sit beside it.
+
+## The formula behind it
+
+A form tube is a cylinder, so the volume is the circle area times the height.
+
+1. **Area.** Diameter in feet, halved, squared, times 3.1416. A 10 inch tube is 0.545 square feet.
+2. **Volume per tube.** Area times height in feet. 48 inches is 4 feet.
+3. **All tubes.** Volume per tube times the count.
+4. **Waste.** Multiply by 1.05 for 5%.
+5. **Bags.** Cubic feet divided by the bag yield, rounded up: 0.60 cubic feet for an 80 lb bag, 0.45 for 60 lb and 0.375 for 50 lb.
+
+Worked example: four 10 inch tubes, 48 inches tall. Each holds 2.18 cubic feet, so four hold 8.73. Add 5% and you're at 9.16 cubic feet, or 0.34 yards. Buy 16 bags of 80 lb mix, 21 bags of 60 lb, or 25 bags of 50 lb. Sixteen 80 lb bags is 1,280 lb of mix to move.
+
+## Concrete per tube by diameter
+
+| Tube diameter | Cu ft per foot | 80 lb bags, 4 ft tube | 60 lb bags, 4 ft tube | 50 lb bags, 4 ft tube |
+| ------------- | -------------: | --------------------: | --------------------: | --------------------: |
+| 6 in          |          0.196 |                     2 |                     2 |                     3 |
+| 8 in          |          0.349 |                     3 |                     4 |                     4 |
+| 10 in         |          0.545 |                     4 |                     5 |                     6 |
+| 12 in         |          0.785 |                     6 |                     7 |                     9 |
+| 14 in         |          1.069 |                     8 |                    10 |                    12 |
+| 16 in         |          1.396 |                    10 |                    13 |                    15 |
+| 18 in         |          1.767 |                    12 |                    16 |                    19 |
+| 24 in         |          3.142 |                    21 |                    28 |                    34 |
+
+Bag counts are for one tube with no waste, rounded up. Sonoco's chart for its Builder's Tube lists the same 80 lb counts for 8, 10, 12 and 16 inch tubes. Its only difference is 8 bags of 60 lb for a 12 inch tube, where straight math says 7.
+
+Diameter drives everything. Volume grows with the square of the diameter, so a 16 inch tube takes 2.6 times the concrete of a 10 inch tube at the same height.
+
+Rounding per tube adds up. Mixing one tube at a time, a 10 inch tube needs 3.6 bags of 80 lb mix, so you open 4 for each. Buy for the job total and share the partial bag with the next tube.
+
+<AdSlot variant="in-content" />
+
+## Straight tube vs footing pad: which one
+
+A tube is a form for a column. What carries the load is the soil under it, and a narrow tube doesn't touch much soil.
+
+**Straight tube: the good.** Simple, fast, and the least concrete. Dig one hole, set the tube, fill it. For a light deck, a fence or a mailbox, that's often all the job needs.
+
+**Straight tube: the bad.** A 10 inch tube bears on 0.55 square feet. IRC-based codes such as Ohio's presume clay carries 1,500 lb per square foot when there's no soil test. That's about 820 lb per pier, which a loaded deck corner can exceed.
+
+**Footing pad: the good.** A wider base spreads the load. A 24 inch round footing bears on 3.14 square feet, nearly six times the area. On the same clay that's about 4,700 lb. Plastic bell forms or a poured pad under the tube get you there.
+
+**Footing pad: the bad.** More digging, more concrete, and a wider hole at the bottom. You also need to size it, and that depends on the load and your soil.
+
+**The call.** Your plans or building department sets the footing size. Run the pad through the footing calculator, then run the tube here, and add the two.
+
+## What the calculator assumes
+
+Sonotube is Sonoco's brand name, but the math works for any round form tube. The tube is filled solid, bottom of the hole to top of the tube. The volume of any post or anchor bolt set into the wet concrete is ignored, so you have a little extra.
+
+The default waste is 5%. That covers spills, a hole dug a bit deep, and concrete left in the wheelbarrow.
+
+Change it when:
+
+- **The hole is wider than the tube at the bottom.** Concrete fills that gap too. Use 10%, or measure the extra and add it.
+- **You use bell or flared bottoms.** The flare holds far more than the tube above it. Use the form maker's volume for the flare, or run it as a footing.
+- **Tubes are cut from one long piece.** Uneven cuts change the fill height. Measure each tube.
+- **It's your first pour.** Use 10%.
+
+## Bags per tube for common setups
+
+| Setup                       | Tube  | Fill height | 80 lb bags | 60 lb bags |
+| --------------------------- | ----- | ----------: | ---------: | ---------: |
+| Mailbox or light post       | 8 in  |       36 in |          2 |          3 |
+| Deck pier                   | 10 in |       42 in |          4 |          5 |
+| Deck pier, deeper frost     | 12 in |       60 in |          7 |         10 |
+| Porch column pier           | 16 in |       48 in |         10 |         14 |
+
+Counts include 5% waste for one tube. Multiply by your tube count, or let the calculator do it. Eight 12 inch tubes at 48 inches come to just under a yard, 44 bags of 80 lb mix. Past a yard, price a short load.
+
+## Code rules for piers
+
+IRC-based residential codes set the basics for footings. Ohio's version, as published in November 2026, shows them:
+
+- **Depth.** Section 403.1.4: exterior footings sit at least 12 inches below undisturbed ground.
+- **Frost.** Section 403.1.4.1: footings can't bear on frozen soil unless it stays frozen year-round. Your building department sets the frost depth.
+- **Soil.** Table 401.4.1 presumes 1,500 lb per square foot for clay and silt, 2,000 for sand, and 3,000 for gravel, unless a soil test says otherwise.
+- **Strength.** Table 402.2: 2,500 psi for foundations not exposed to weather. Exposed vertical concrete needs 3,000 psi in moderate or severe weathering areas.
+
+Deck and porch piers often need a permit. If yours does, get the hole inspected before you pour.
+
+## Numbers to know
+
+- **0.60, 0.45 and 0.375 cubic feet** per 80, 60 and 50 lb bag, per QUIKRETE's data sheet.
+- **45 bags** of 80 lb mix in a cubic yard.
+- **Diameter squared times 0.005454** gives cubic feet per foot of tube.
+- **3 feet** above grade is the most Sonoco allows for its Builder's Tube.
+- **12 inches** below undisturbed ground is the minimum footing depth.
+
+## Common mistakes
+
+- **Forgetting the above-grade part.** You fill the whole tube, not just the hole.
+- **Ordering per tube and rounding each one.** Buy for the total.
+- **Setting the tube on loose dirt.** Tamp the bottom of the hole first.
+- **Not bracing tall tubes.** Wet concrete pushes a loose tube out of plumb.
+- **Skipping the footing.** A bare tube on clay carries less than you think.
+- **Pouring before inspection.** If the hole needs a look, wait for it.

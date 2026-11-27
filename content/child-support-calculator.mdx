@@ -1,0 +1,176 @@
+export const meta = {
+  title: 'Child Support Calculator by State — 2026 Guidelines',
+  description:
+    'Free child support calculator. Get the 2026 guideline amount in Texas, New York, Nevada, Mississippi or Wisconsin, and official calculators for other states.',
+  h1: 'Child Support Calculator',
+  subhead:
+    'Get the 2026 guideline child support for five percentage-of-income states, with official links for the rest. Runs in your browser.',
+  dataYear: 2026,
+};
+
+export const faqs = [
+  {
+    q: 'How is child support calculated?',
+    a: 'Every state sets a guideline formula by law. Some, like Texas, Nevada, Mississippi and Wisconsin, take a percentage of the paying parent’s income. New York takes a percentage of both parents’ combined income and splits it by share. Many other states use an income shares schedule with many inputs, so use their official calculator, linked here for each state.',
+  },
+  {
+    q: 'How much is child support for one child in Texas?',
+    a: 'Twenty percent of the paying parent’s monthly net resources, applied up to the $11,700 cap in effect for 2026. That puts the guideline top for one child at $2,340 a month. Below $1,000 a month in net resources, the low-income schedule drops it to 15%. The court can add more above the cap for proven needs.',
+  },
+  {
+    q: 'What is the maximum child support in New York?',
+    a: 'There is no hard maximum. For 2026 the percentage applies to the first $193,000 of combined parental income, a cap reset on March 1, 2026. Above that, the court may apply the same percentage to the extra income or use the statutory factors. So high-income cases can land above the capped number.',
+  },
+  {
+    q: 'Does 50/50 custody mean no child support?',
+    a: 'Not usually. Mississippi, since July 1, 2026, figures support for each parent and has the higher earner pay the difference. Nevada offsets both obligations under joint physical custody. Wisconsin uses a shared-placement formula once both parents have 92 nights. In Texas and New York the court decides who pays when time is exactly equal.',
+  },
+  {
+    q: 'Is child support based on gross or net income?',
+    a: 'It depends on the state. Texas uses net resources, which is gross pay minus Social Security, Medicare, federal tax at the single rate and a few other items. New York subtracts FICA and city income tax. Mississippi subtracts taxes and mandatory retirement. Nevada and Wisconsin use gross income. Enter the figure your state uses.',
+  },
+  {
+    q: 'Can parents agree to a different amount?',
+    a: 'Yes, but a judge still reviews it. In Texas, for example, the court can reject an agreement it finds is not in the child’s best interest and ask for a revised one. So run the guideline number before you negotiate. It is the yardstick the judge will hold your agreement against.',
+  },
+  {
+    q: 'Does having other children lower child support?',
+    a: 'Often. Texas gives a credit for children in another household: with one child in the case and one other child, the rate drops from 20% to 17.5% in 2026. New York and Mississippi subtract support you actually pay under an order. Wisconsin subtracts support owed to earlier children first. Nevada lets the court adjust.',
+  },
+  {
+    q: 'Why doesn’t the calculator give a number for my state?',
+    a: 'Because a wrong number is worse than none. Many states use income shares tables with dozens of rows, plus credits for health insurance, child care and parenting time. We only show an amount where we could match the statute line by line. For every other state you get the official calculator from that state’s agency or courts.',
+  },
+];
+
+export const sources = [
+  {
+    label: 'Texas OAG, Texas Child Support Guidelines Review Report (Dec. 2025), quoting Tex. Fam. Code 154.125, 154.128, 154.129 and the $11,700 cap',
+    href: 'https://www.texasattorneygeneral.gov/sites/default/files/images/executive-management/2026/CSD_Final%20Report_2025_High_Res.pdf',
+  },
+  { label: 'Texas OAG, 2026 Tax Charts (net resources, low-income threshold)', href: 'https://csapps.oag.texas.gov/system/files/2026-01/final_2026_taxcharts.pdf' },
+  { label: 'N.Y. Family Court Act 413, Child Support Standards Act', href: 'https://www.nysenate.gov/legislation/laws/FCT/413' },
+  { label: 'NYS OTDA, Child Support Standards Chart LDSS-4515, released March 1, 2026', href: 'https://pseudo-childsupport.otda.ny.gov/pdfs/CSSA.pdf' },
+  { label: 'Nev. Admin. Code 425.140, base obligation schedule', href: 'https://www.law.cornell.edu/regulations/nevada/NAC-425-140' },
+  { label: 'Nev. Admin. Code 425.115, joint physical custody offset', href: 'https://www.law.cornell.edu/regulations/nevada/NAC-425-115' },
+  { label: 'Miss. Code 43-19-101, as amended by HB 1067 (2022)', href: 'https://billstatus.ls.state.ms.us/documents/2022/pdf/HB/1000-1099/HB1067SG.pdf' },
+  { label: 'Mississippi HB 1662 (2026), equal parenting time support, eff. July 1, 2026', href: 'https://billstatus.ls.state.ms.us/documents/2026/pdf/HB/1600-1699/HB1662SG.pdf' },
+  { label: 'Wisconsin DCF, tools to estimate support (DCF 150 rules)', href: 'https://dcf.wisconsin.gov/cs/order/tools' },
+  { label: 'U.S. HHS, 2026 Poverty Guidelines', href: 'https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines' },
+];
+
+This is an estimate, not legal advice. Only a court or your state child support agency sets an order.
+
+## How to use this
+
+1. **Pick your state.** Texas, New York, Nevada, Mississippi and Wisconsin return a number. Every other state returns its official calculator link.
+2. **Enter both incomes the way your state defines them.** The hint under the field says which: net resources in Texas, gross in Nevada and Wisconsin.
+3. **Enter overnights and other children.** The parent with fewer nights pays. Equal or shared time changes the method, and the note under the result says which rule applied.
+
+## The formula behind it
+
+Each supported state uses a percentage of income. The steps:
+
+1. **Find the paying parent.** The one with fewer overnights, unless the time split triggers a shared-time rule.
+2. **Convert to monthly income** in the state's definition.
+3. **Apply the percentage** for the number of children. Nevada's schedule and Wisconsin's high-income rule use tiers. New York applies it to combined income and prorates.
+4. **Apply the state's limits.** Texas caps net resources at $11,700 a month. New York caps combined income at $193,000 and has low-income floors.
+5. **Offset for shared time** where the state says to.
+
+Worked example: Texas, one child, $60,000 a year in net resources, 80 overnights with you. That's $5,000 a month. Twenty percent is $1,000 a month, or $12,000 a year, paid by you.
+
+## Guideline percentages by state
+
+The five states this tool calculates all start from a flat or tiered share of income. Here's the share for each family size.
+
+| Children | Texas (net) | New York (combined) | Mississippi (adjusted gross) | Wisconsin (gross) | Nevada, first $6,000 (gross) |
+| -------: | ----------: | ------------------: | ---------------------------: | ----------------: | ---------------------------: |
+|        1 |         20% |                 17% |                          14% |               17% |                          16% |
+|        2 |         25% |                 25% |                          20% |               25% |                          22% |
+|        3 |         30% |                 29% |                          22% |               29% |                          26% |
+|        4 |         35% |                 31% |                          24% |               31% |                          28% |
+|        5 |         40% |      at least 35%   |                          26% |               34% |                          30% |
+
+The columns aren't comparable on percentage alone, because each state measures income differently. Texas's 20% is of net resources, after federal tax and FICA. Wisconsin's 17% is of gross. At the same paycheck, the Texas base is smaller.
+
+New York's percentages run on both parents' income. A parent earning $60,000 with an ex earning $45,000 pays 17% of $105,000, times their 57% share. That's $10,200 a year, the same as 17% of their own income, as long as both incomes stay under the cap.
+
+Nevada drops to 8% and 4% for one child on income over $6,000 and $10,000 a month.
+
+<AdSlot variant="in-content" />
+
+## Guideline amount vs an agreed amount: which one
+
+Most parents face one choice: accept the guideline number or negotiate a different one.
+
+**Guideline: the good.** It's the presumed amount in each of these states, so you don't have to argue for it. If income changes later, everyone knows the formula for a modification.
+
+**Guideline: the bad.** It ignores a lot. It doesn't price child care, health insurance or travel for visits, which get handled as add-ons. In Texas it ignores how many nights each parent has. Above the Texas or New York cap the formula stops, and the court weighs the child's needs, so high earners get less certainty.
+
+**Agreement: the good.** You can trade support for other things, like one parent covering all activities or school costs. You control the terms instead of a judge you met that morning.
+
+**Agreement: the bad.** The court still reviews it and can reject it. Texas courts can refuse an agreement that isn't in the child's best interest. You also lose the clean yardstick. If the agreed number sits far below the guideline, expect the judge to ask why, and have an answer that's about the child.
+
+Start from the guideline. Then decide what you'd trade away from it, in writing.
+
+## Assumptions and when to change them
+
+The calculator assumes your incomes are already in your state's definition. That's the biggest source of error, so check it.
+
+**Texas.** Subtract Social Security, Medicare, federal income tax as a single filer, state income tax, union dues and the child's health insurance.
+
+**New York.** Subtract FICA actually paid, New York City or Yonkers tax, and support or alimony you pay to others.
+
+**Mississippi.** Subtract taxes, Social Security and mandatory retirement contributions.
+
+**Nevada and Wisconsin.** Use gross income from all sources.
+
+It also assumes one household of children in the case, no split custody, and base support only. Health insurance, child care and extraordinary costs are added separately. If you have children with more than one parent, enter them as other children.
+
+## What happens by situation
+
+| Situation                                 | What the calculator does                                  |
+| ----------------------------------------- | --------------------------------------------------------- |
+| Exactly equal time (182 or 183 nights)    | Mississippi and Nevada offset; Wisconsin shared formula; Texas and New York no number |
+| Shared time, both parents 92+ nights      | Wisconsin shared formula; Nevada no number; others standard |
+| Paying parent's income high               | Texas and New York apply caps; Wisconsin and Nevada use tiers |
+| Paying parent's income low                | Texas low-income schedule; New York floors; Wisconsin no number |
+| Paying parent supports other children     | Texas credit; other states note what to subtract          |
+
+"No number" means the statute leaves that case to the court or to a worksheet with more inputs. The result explains why and links the official tool. For Wisconsin, the calculator treats income under $1,995 a month as low-income. That's 150% of the 2026 HHS poverty guideline for one person, the top of DCF's low-income range.
+
+## Rules and requirements for 2026
+
+**Texas.** The percentages come from Family Code 154.125. They apply to net resources up to $11,700 a month, the cap the Attorney General set on September 1, 2025, adjusted every six years.
+
+**New York.** The Child Support Standards Act sets the percentages. As of March 1, 2026, the combined income cap is $193,000 and the self-support reserve is $21,546.
+
+**Nevada.** NAC 425.140, in effect since February 1, 2020, sets a three-tier schedule on gross income.
+
+**Mississippi.** Code 43-19-101 sets the percentages. HB 1662, effective July 1, 2026, adds an offset for joint custody with equal time.
+
+**Wisconsin.** DCF 150 sets the standard. Shared placement applies once each parent has 25% of nights, or 92.
+
+## 2026 numbers to know
+
+| Figure                                   | 2026 amount            |
+| ---------------------------------------- | ---------------------- |
+| Texas net resources cap                  | $11,700 a month        |
+| Texas low-income schedule                | Under $1,000 a month   |
+| New York combined income cap             | $193,000 a year        |
+| New York self-support reserve            | $21,546 a year         |
+| New York minimum below poverty line      | $25 a month            |
+| HHS poverty guideline, one person        | $15,960 a year         |
+| Wisconsin high-income tiers start        | $7,000 a month         |
+| Nevada schedule break points             | $6,000 and $10,000 a month |
+
+Texas's $11,700 cap means one child tops out at $2,340 a month under the guideline. A New York parent who would drop below $15,960 after support pays $25 a month instead.
+
+## Common mistakes
+
+- **Using take-home pay.** Your paycheck has voluntary deductions your state doesn't subtract.
+- **Using gross in a net state.** Texas and Mississippi start after taxes.
+- **Forgetting add-ons.** Health insurance and child care are ordered on top of base support.
+- **Assuming 50/50 means zero.** Most offsets still leave the higher earner paying.
+- **Skipping other children.** Texas gives a credit for them, and other states subtract support you already pay.
+- **Treating the estimate as an order.** Nothing is owed until a court or agency signs it.

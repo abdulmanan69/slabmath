@@ -1,0 +1,104 @@
+export const meta = {
+  title: 'Solar Calculators: System Size, Savings and Payback',
+  description:
+    'Free solar calculators: size a home system in kW and panels, estimate yearly and 25-year bill savings by state, and get payback years and ROI for 2026 installs.',
+  h1: 'Solar Calculators',
+  subhead: 'Size a home solar system, estimate its bill savings by state and see when it pays back. Every number runs in your browser.',
+};
+
+export const faqs = [
+  {
+    q: 'Which solar calculator should I use first?',
+    a: 'Start with the solar panel calculator if you don’t have a quote yet. It turns your yearly electricity use into a system size and panel count. If you already have a quote, skip to the savings calculator with the quoted kW, then take its first-year savings into the payback calculator along with the quoted price.',
+  },
+  {
+    q: 'Do these calculators include the federal solar tax credit?',
+    a: 'No, because it no longer applies. The residential clean energy credit, IRC §25D, ended for expenditures made after December 31, 2025, and the IRS counts the expenditure as made when installation is complete. A homeowner system finished in 2026 gets no federal credit. The payback calculator keeps an incentives field for state, utility and local money.',
+  },
+  {
+    q: 'Why does my state ask me to enter sun hours?',
+    a: 'NREL sun-hour figures are loaded for 19 states, each from one major city. For the other states and DC, the tools ask you for peak sun hours instead of guessing. Get them free from NREL’s PVWatts calculator: enter your address, then use the annual solar radiation figure it reports. It is more accurate than any state average anyway.',
+  },
+  {
+    q: 'Is my information saved or sent anywhere?',
+    a: 'No. All the math runs in your browser, and nothing you type is sent to a server. Your usage, rate and quote stay on your device. Use the copy button to paste a result into a note or email, or print the page. Refreshing the page resets every field to its default.',
+  },
+];
+
+## Which solar calculator to use
+
+Three questions decide whether solar makes sense for your home: how big a system you need, how much it saves you, and how long it takes to earn back its price. Each calculator answers one.
+
+| Your question                                         | Use this                                                       |
+| ----------------------------------------------------- | -------------------------------------------------------------- |
+| How many kW do I need to cover my bill?               | [Solar panel calculator](/solar-panel-calculator)              |
+| How many panels, and how much roof?                   | [Solar panel calculator](/solar-panel-calculator)              |
+| How much will a system save me each year?             | [Solar savings calculator](/solar-savings-calculator)          |
+| What does net billing do to my savings?               | [Solar savings calculator](/solar-savings-calculator)          |
+| How many years until it pays for itself?              | [Solar payback calculator](/solar-payback-calculator)          |
+| Is cash or a loan the better deal?                    | [Solar payback calculator](/solar-payback-calculator)          |
+
+## Run them in order the first time
+
+The three tools chain together. The output of one is the input of the next.
+
+1. **Size it.** In the solar panel calculator, enter 12 months of electricity use and your state. You get a system size in kW, a panel count rounded up to whole panels, yearly production and the roof area the panels cover.
+2. **Price the savings.** Take that kW into the solar savings calculator. It uses your state's 2025 average residential rate from EIA unless you enter your own. You get first-year savings, monthly savings and a 25-year total with rate increases and panel aging built in.
+3. **Check the payback.** Take the first-year savings into the solar payback calculator with your price per watt and any incentives. You get payback years, simple ROI and a year-by-year table of cumulative savings against cost.
+
+Once you have a real installer quote, run steps 2 and 3 again with the quote's system size and price. The quote's own savings estimate is worth checking against yours.
+
+## The solar panel calculator
+
+Use it before you talk to an installer, so you know roughly what size to expect.
+
+It divides your yearly kWh by what 1 kW of panels makes in your state, using NREL peak sun hours and a 23% loss for heat, inverter, wiring and dirt. That flat loss lands within about 5% of NREL's PVWatts model for the 19 state cities loaded. The panel count rounds up because you can't buy part of a panel.
+
+It also shows the panel footprint in square feet. That's panels only. Fire-code walkways, vents and setbacks need more roof. If the footprint is close to your usable roof, raise the panel rating to fit more watts in less space.
+
+## The solar savings calculator
+
+Use it to see what a system is worth on your bill, before you think about price.
+
+The two inputs that matter most are your electricity rate and the net-metering credit share. Rates vary more than sunshine does. In 2025, Hawaii's average residential rate was 40.40 cents per kWh and North Dakota's was 11.82, per EIA. Each solar kWh saves more than three times as much in Hawaii as in North Dakota.
+
+The credit share is where net billing shows up. Under full retail net metering, set it to 100%. Under net billing, exports earn less than retail, so blend: the share of output you use on the spot at 100%, plus the exported share at the export rate. If you don't know your utility's rules, look them up before you trust any savings figure, including an installer's.
+
+## The solar payback calculator
+
+Use it to decide whether a specific quote is worth signing.
+
+Enter the price per watt, not the total. Dividing the quote by the system's watts is the only way to compare two quotes for different sizes. For home systems installed in 2025, Berkeley Lab found a median of $3.60 per watt before incentives, $3.00 for cash purchases and $4.50 for loan-financed systems.
+
+Payback is simple payback: no loan interest, no discounting, no inverter replacement. Real payback runs longer. If the calculator shows more than 20 years, the system has little margin. If it shows more than 25, it's a no at that price.
+
+The table shows cumulative savings and your net position each year. For comparisons up to 30 years it shows every year. Past that, it groups years in pairs.
+
+## What changed for 2026
+
+The biggest change is the federal credit. Public Law 119-21, signed July 4, 2025, ended the residential clean energy credit, IRC §25D, for expenditures made after December 31, 2025. Through 2025 it was 30% of the system's cost. The IRS treats the expenditure as made when installation is complete, so a system finished in 2026 doesn't qualify even if you paid in 2025.
+
+That means older payback figures, including ones on installer websites, may assume a 30% credit you can't get. A $27,720 system that netted $19,404 after the credit now costs the full $27,720. All three calculators reflect this, and the payback calculator defaults incentives to $0.
+
+State, utility and local incentives still exist in some places. Confirm a program is open and funded before you count it.
+
+## Where the numbers come from
+
+- **Electricity rates:** EIA's Electric Power Annual 2025, Table 2.10, released October 2026. Average residential price for all 50 states and DC, for 2025.
+- **Sun hours:** NREL's PVWatts v8 model, now run by the National Laboratory of the Rockies, for one major city in each of 19 states, on a 20-degree south-facing roof.
+- **Installed prices, system size, panel efficiency:** Lawrence Berkeley National Laboratory's August 2026 data update, covering systems installed in 2025.
+- **Panel aging:** NREL's review of nearly 2,000 field measurements, median 0.5% a year.
+- **Tax credit:** IRS guidance on Public Law 119-21.
+
+Every default is editable. When you have better data, such as your own bill, your own roof's PVWatts result or a written quote, use it.
+
+## What to pull from an installer's proposal
+
+Bring these numbers back to the calculators:
+
+- System size in kW DC and the panel model's wattage.
+- Total price before any incentives, so you can figure price per watt.
+- The proposal's yearly production estimate. Compare it with the panel calculator.
+- The rate and yearly rate increase it assumes. Compare them with your bill and the 3% default here.
+- Whether its savings assume full retail credit for exports.
+- Any incentives it counts, and whether they're confirmed.

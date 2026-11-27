@@ -1,80 +1,60 @@
-# SlabMath
+# ToolCrate
 
-Free concrete and hardscape material calculators. Next.js 14 App Router, TypeScript, Tailwind, static export. No server, no database. All math runs in the browser.
+Free calculators for home projects, money, pay and taxes, live at https://toolcrate.cloud. Built with Next.js 14 App Router, TypeScript and Tailwind, as a static export served by nginx. There's no server and no database, and all the math runs in the browser.
 
-Judgment calls and spec deviations are in [DECISIONS.md](./DECISIONS.md). Read it before launch.
+The site has 52 tools in 9 hubs. Read [DECISIONS.md](./DECISIONS.md) and [CHANGELOG.md](./CHANGELOG.md) before changing anything.
 
 ## Commands
 
 | Command | What it does |
 | --- | --- |
-| `npm install` | Install dependencies |
-| `npm run dev` | Dev server at http://localhost:3000 |
-| `npm test` | Unit tests (math) and content rules (word counts, titles, FAQs) |
-| `npm run build` | Tests, then `next build` to `/out`, then inline CSS and check the performance budget. Fails on any of the three. |
+| `npm run dev` | Dev server at http://localhost:3000. Run `npm run gen:routes` first after registry changes. |
+| `npm test` | All tests: math, validation, sourced data, registry wiring, content rules |
+| `npm run build` | `gen:routes` → tests → `next build` → inline CSS plus page budget check. Fails on any error. |
+| `npm run gate` | Definition-of-done checks on the built `/out`: hubs, tool count, breadth cap, 800+ words, sitemap, orphans |
+| `npm run og` | Regenerates the 1200×630 OG images in `public/og/`. Run it after adding a tool or hub, then commit the PNGs. |
 | `npm start` | Serve `/out` locally |
-| `npm run og` | Regenerate Open Graph PNGs in `public/og/`. Run it after adding a tool, then commit the images. |
-| `npm run typecheck` | TypeScript check |
 
-## Deploy
+## Add a tool
 
-**Vercel:** import the repo. `vercel.json` sets the build command, the `out` output directory, clean URLs, no trailing slash and cache headers. No environment variables are required.
+1. **Registry entry.** Add a `ToolDef` in `tools/<cluster>/registry.ts`. Slugs must be unique site-wide.
+2. **Config.** Create `tools/<cluster>/configs/<slug>.ts` with a default-exported `SimpleConfig`. The field and output types are in `tools/types.ts`.
+3. **Math.** Put the math in `lib/math/<cluster>.ts`, with a normal, a boundary and an invalid test for every compute.
+4. **Government figures.** These go in `lib/data/<topic>-<year>.ts`, wrapped in `sourced()`. Each needs a year, an https primary source and a review date.
+5. **Content.** Create `content/<slug>.mdx`. Use the template in [docs/BUILD_BRIEF.md](./docs/BUILD_BRIEF.md): 800–1,200 words, 8 FAQs, and `dataYear` on data-driven tools.
+6. **Finish.** Run `npm run build && npm run gate`, then `npm run og`.
 
-**Cloudflare Pages:**
-- Build command: `npm run build`
-- Output directory: `out`
-- Environment variable `NODE_VERSION`: `20`
-
-Headers come from `public/_headers`.
-
-**Optional analytics:** set `NEXT_PUBLIC_CF_BEACON_TOKEN` or `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` at build time.
+Routes under `app/<slug>/` are generated, so never edit them by hand. A tool whose calculator doesn't fit the generic config uses `calc: { custom: 'Name' }` and the component at `tools/<cluster>/Name.tsx`.
 
 ## Layout
 
 ```
-app/                    Routes. Each tool route is ~6 lines that wire content + calculator.
-components/
-  CalculatorSlab.tsx    Flagship calculator (slab, circle, footing)
-  CalculatorSimple.tsx  Generic calculator driven by simpleTools.ts
-  ResultsPanel.tsx      Flagship results, copy/print/reset
-  ToolLayout.tsx        Breadcrumbs, H1, calculator, copy, ads, FAQ, related, sources, JSON-LD
-  AdSlot.tsx            Fixed-size ad placeholders (no ad code yet)
-content/*.mdx           All page copy, FAQs (feed FAQPage schema), meta titles/descriptions
-lib/
-  concrete.ts           Slab math (pure, tested)
-  tools.ts              Math for the other calculators (pure, tested)
-  site.ts               Site config + tool registry (nav, sitemap, related links)
-  seo.ts                Metadata + JSON-LD builders
-scripts/
-  postbuild.mjs         Inline CSS, measure pages, enforce budget
-  og.ts                 OG image generator
+clusters/registry.ts       9 hubs, nav order
+tools/<cluster>/           registry, per-tool configs, optional custom components
+tools/types.ts             ToolDef, SimpleConfig, field types
+lib/math/                  pure calculator math + tests
+lib/data/                  sourced, dated figures (one year per module)
+lib/validate.ts            field validation shared by all generic calculators
+components/                ToolLayout, hub page, CalculatorSimple, CalculatorSlab, nav, ads
+content/<slug>.mdx         tool copy, FAQs, sources
+content/hubs/<cluster>.mdx hub guide copy
+scripts/                   gen-routes, postbuild (CSS inline + budget), gate, og
+deploy/nginx.conf          clean URLs, 301s, www → apex, cache headers
+Dockerfile                 node build → nginx
 ```
 
-## Editing copy
+## Deploy
 
-Each page's words live in `content/<slug>.mdx`:
-- `meta` holds the title tag, meta description, H1 and subhead.
-- `faqs` holds the visible FAQ and its schema.
-- `sources` holds the citations.
-- The body is the markdown below the exports.
+The Hostinger VPS runs Coolify at `coolify.becxus.cloud`. The app "toolcrate" builds from `github.com/abdulmanan69/slabmath` (branch `main`) with the Dockerfile. To ship:
+1. Push to `main`.
+2. Trigger a deploy in Coolify, or `POST /api/v1/deploy {"uuid":"<app uuid>"}`.
 
-`npm test` checks the spec rules: title under 60 characters, description length, 40–70 words per FAQ answer, 800–1,200 words of flagship body, and no banned phrases.
+DNS: `toolcrate.cloud` and `www` both have A records pointing to 2.25.105.88. Let's Encrypt is handled by Coolify.
 
-## Adding a calculator
+## Before AdSense
 
-1. Add a pure function to `lib/tools.ts` and a test to `lib/tools.test.ts`.
-2. Add a config to `components/simpleTools.ts`.
-3. Add an entry to `TOOLS` in `lib/site.ts`.
-4. Write `content/<slug>.mdx`.
-5. Copy any `app/<tool>/page.tsx` and change the slug.
-6. Run `npm run og`.
-
-## Before launch
-
-- [ ] Replace `SITE.reviewer` in `lib/site.ts` with a real, named reviewer (DECISIONS #16).
-- [ ] Create `hello@slabmath.com` and forward it to a monitored inbox (#26).
-- [ ] Re-check the prices in the flagship cost table (#20).
-- [ ] Expand the 11 secondary tool pages toward the flagship standard (#21).
-- [ ] Have the privacy policy, terms and disclaimer reviewed (#27).
-- [ ] After AdSense approval: add the ad units to `AdSlot.tsx`, add `public/ads.txt`, and enable Google's consent message (#24, #25).
-- [ ] Run PageSpeed Insights on the live URL (#6).
+- [ ] Name real reviewers per hub (DECISIONS #47).
+- [ ] Create `hello@toolcrate.cloud` and forward it to a monitored inbox.
+- [ ] Have the privacy policy, terms and disclaimer reviewed by a lawyer.
+- [ ] Fill in solar sun-hours for the remaining 31 states and DC (#42).
+- [ ] After approval: add ad units to `components/AdSlot.tsx`, add `public/ads.txt`, and turn on Google's consent message.

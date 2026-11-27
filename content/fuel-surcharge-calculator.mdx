@@ -1,0 +1,164 @@
+export const meta = {
+  title: 'Fuel Surcharge Calculator: Per Mile and Per Load',
+  description:
+    'Free fuel surcharge calculator for trucking. Enter diesel price, base price, MPG and miles to get surcharge per mile, per load and as a percent of linehaul.',
+  h1: 'Fuel Surcharge Calculator',
+  subhead:
+    'Get the fuel surcharge per mile and per load from diesel price, base price and MPG. The math runs in your browser.',
+  dataYear: 2026,
+};
+
+export const faqs = [
+  {
+    q: 'How do you calculate a fuel surcharge per mile?',
+    a: 'Subtract the base price from the current diesel price, then divide by the MPG in the schedule. With the EIA average of $5.695 for the week of November 23, 2026, a $1.25 base and 6 MPG, that’s $4.445 divided by 6. The surcharge is $0.741 a mile, or $370.42 on a 500-mile load.',
+  },
+  {
+    q: 'What is the base price in a fuel surcharge?',
+    a: 'The base, or peg, is the diesel price already built into the linehaul rate. The surcharge only pays for fuel above it. A lower base means a bigger surcharge every week, so the base matters as much as the rate. Find it in the shipper’s fuel schedule or the rate agreement, and get it in writing before the first load.',
+  },
+  {
+    q: 'What diesel price do fuel surcharges use?',
+    a: 'Most schedules use the EIA weekly U.S. average retail diesel price, sometimes called the DOE average, or a regional EIA price. For the week of November 23, 2026, the U.S. average was $5.695 a gallon. Check which index and which week your contract names, because a schedule can lag the pump by a week or more.',
+  },
+  {
+    q: 'What MPG should a fuel surcharge use?',
+    a: 'Use the MPG written into the schedule, not your truck’s. A lower MPG pays more surcharge per mile. On a 500-mile load at $5.695 diesel and a $1.25 base, 6 MPG pays $370.42 and 7 MPG pays $317.50. That one-MPG gap is $52.92 a load. If you set the schedule, use an honest fleet average.',
+  },
+  {
+    q: 'Is fuel surcharge paid on loaded miles or all miles?',
+    a: 'On the miles that get billed, which are loaded miles. Nobody pays a surcharge on your deadhead to the shipper. Fuel for empty miles has to come out of the linehaul rate. That’s why the freight rate calculator counts deadhead in your cost but only loaded miles in the surcharge. Long deadhead makes a good surcharge look better than it is.',
+  },
+  {
+    q: 'Do brokers have to pay a fuel surcharge?',
+    a: 'Only if the rate confirmation says so. A surcharge is a contract term. On spot freight, many brokers quote one all-in number, and fuel is inside it. Before you accept an all-in rate, subtract this week’s surcharge from it. What’s left is the real linehaul, and that’s the number to compare against your cost per mile.',
+  },
+  {
+    q: 'Is a percentage fuel surcharge better than per mile?',
+    a: 'It depends on the rate. A percent surcharge grows with the linehaul, so it pays well on high-rate short hauls and badly on cheap long ones. The per-mile formula tracks what fuel actually costs. Enter your schedule’s percent here, and the calculator shows the gap against the formula in dollars for that load.',
+  },
+  {
+    q: 'Do leased owner-operators get the fuel surcharge?',
+    a: 'Only what the lease says. Under 49 CFR 376.12, the lease has to state your pay clearly. If you’re paid a percent of gross revenue, the carrier owes you a copy of the rated freight bill at settlement. Ask in writing whether the surcharge passes through in full, at your percent, or not at all. Each one changes your pay.',
+  },
+];
+
+export const sources = [
+  {
+    label: 'U.S. Energy Information Administration, Weekly U.S. No 2 Diesel Retail Prices, week of Nov 23, 2026: $5.695 per gallon',
+    href: 'https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EMD_EPD2D_PTE_NUS_DPG&f=W',
+  },
+  { label: 'U.S. EIA, Gasoline and Diesel Fuel Update, regional diesel prices for Nov 23, 2026', href: 'https://www.eia.gov/petroleum/gasdiesel/' },
+  {
+    label: '49 CFR 376.12, lease requirements: compensation, rated freight bills, chargebacks',
+    href: 'https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-376/subpart-B/section-376.12',
+  },
+  {
+    label: '49 CFR 371.3, records to be kept by brokers',
+    href: 'https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-371/subpart-A/section-371.3',
+  },
+];
+
+## How to use this
+
+1. **Enter the current diesel price and the base price.** The diesel price defaults to this week’s EIA U.S. average. The base is in your fuel schedule.
+2. **Enter the MPG from the schedule and the loaded miles.** Add the linehaul rate to see the surcharge as a percent.
+3. **Pick how your contract bills fuel.** The big number is the surcharge to put on the invoice. The table shows nearby diesel prices.
+
+## The formula behind it
+
+The surcharge pays for the gap between today’s diesel and the price baked into your rate.
+
+1. **Gap.** Current diesel price minus the base price. If it’s zero or less, there’s no surcharge.
+2. **Per mile.** The gap divided by the MPG in the schedule.
+3. **Per load.** Surcharge per mile times loaded miles.
+4. **Percent view.** Surcharge per mile divided by the linehaul rate per mile.
+5. **Percent method.** Your schedule’s percent times linehaul revenue.
+
+Worked example with the defaults: EIA had diesel at $5.695 for the week of November 23, 2026. Minus a $1.25 base, the gap is $4.445. Divided by 6 MPG, that’s $0.741 a mile. On 500 loaded miles the surcharge is $370.42. Against a $2.50 linehaul, that works out to 29.6%.
+
+## Surcharge per mile by diesel price and MPG
+
+The MPG in the schedule matters almost as much as the price of diesel. Every row below uses a $1.25 base. The last column is a 500-mile load at 6 MPG.
+
+| Diesel price | 5 MPG  | 6 MPG  | 7 MPG  | 500 miles at 6 MPG |
+| ------------ | -----: | -----: | -----: | -----------------: |
+| $4.50        | $0.650 | $0.542 | $0.464 |            $270.83 |
+| $5.00        | $0.750 | $0.625 | $0.536 |            $312.50 |
+| $5.50        | $0.850 | $0.708 | $0.607 |            $354.17 |
+| $5.695       | $0.889 | $0.741 | $0.635 |            $370.42 |
+| $6.00        | $0.950 | $0.792 | $0.679 |            $395.83 |
+| $6.50        | $1.050 | $0.875 | $0.750 |            $437.50 |
+
+Two things jump out. Each $0.10 move in diesel changes the surcharge by about $0.017 a mile at 6 MPG, or $8.33 on 500 miles. And moving the schedule from 6 to 7 MPG cuts the surcharge by about 14% at every price. If a shipper asks to raise the MPG in the schedule, that’s a rate cut. Price it that way.
+
+<AdSlot variant="in-content" />
+
+## Per mile vs percent of linehaul: which one
+
+Both methods start from the same diesel index. They split on what the surcharge is tied to.
+
+**Per mile: the good.** It tracks real fuel cost. Diesel up $0.30 at 6 MPG means $0.05 more a mile, no matter the lane or the rate. It’s easy to audit against EIA every week.
+
+**Per mile: the bad.** The schedule’s MPG and base decide everything, and the shipper often writes them. A high MPG or a high base quietly shrinks the surcharge. It also ignores deadhead, since it pays on loaded miles only.
+
+**Percent of linehaul: the good.** One number to bill, and it grows on short, high-rate loads. On a $4.00 short haul, a percent surcharge can beat the per-mile formula.
+
+**Percent of linehaul: the bad.** It pays on rate, not on fuel burned. Cheap long-haul freight gets a small surcharge for a lot of diesel. On the default 500-mile load at $2.50, a 25% schedule pays $312.50. The formula says fuel cost $370.42 over the base, so you eat $57.92.
+
+If you get to choose, take per mile on long haul and run both numbers on short haul.
+
+## What the defaults assume
+
+The default diesel price is the EIA U.S. average for the week of November 23, 2026, all taxes included. The $1.25 base and 6 MPG are examples, not a standard. Replace both with your schedule’s numbers. The surcharge never goes negative: if diesel falls under the base, it shows zero.
+
+**Change the diesel price** to the index your contract names. Some use a regional EIA price, and California ran $1.74 a gallon above the U.S. average that week.
+
+**Change the week** if your schedule lags. Some price this week’s loads off last week’s index.
+
+**Change the MPG** only to match the schedule. Your truck’s real MPG belongs in your cost per mile, not here.
+
+**Use loaded miles from the rate confirmation.** Practical miles and shortest-route miles can differ, and the surcharge follows the billed number.
+
+## Fuel surcharge by situation
+
+| Situation                    | How fuel gets paid                  | What to check                         |
+| ---------------------------- | ----------------------------------- | ------------------------------------- |
+| Spot load from a broker      | Often inside an all-in rate         | Back out fuel to see the linehaul     |
+| Contract shipper             | Weekly schedule off an EIA index    | Base, MPG and which week it uses      |
+| Dedicated lane               | Schedule written into the contract  | When the base resets                  |
+| Leased on, percentage pay    | Depends on the lease                | Whether you get your percent of fuel  |
+| Leased on, per-mile pay      | Separate line or none, per lease    | Whether it uses your actual miles     |
+
+The pattern: whoever writes the schedule controls the surcharge. On spot freight, that means doing the math yourself before you accept. On contract freight, it means reading the base and MPG once and checking the index week every week.
+
+## Rules and requirements in 2026
+
+No surcharge formula is set by law. It’s whatever your contract or rate confirmation says, so get it in writing.
+
+**Leased owner-operators.** 49 CFR 376.12(d) says your pay must be clearly stated in the lease or an addendum before the trip. Under 376.12(g), if you’re paid a percent of gross revenue, the carrier must give you a copy of the rated freight bill before or at settlement. Under 376.12(h), every chargeback must be listed, with how it’s calculated.
+
+**Brokered freight.** Under 49 CFR 371.3, brokers keep a record of each transaction for 3 years. That record includes their compensation and the freight charges collected. Each party to the transaction has the right to review it.
+
+**Fuel taxes.** The EIA retail price includes taxes. Your IFTA return then settles what you owe each state for the miles you ran there.
+
+## Numbers to know
+
+- **U.S. diesel:** $5.695 a gallon for the week of November 23, 2026, down $0.242 from the week before and up $1.864 from a year earlier.
+- **California:** $7.436, the highest region that week.
+- **West Coast:** $6.709.
+- **Gulf Coast:** $5.294, the lowest region.
+- **Midwest:** $5.671. **East Coast:** $5.619. **Rocky Mountain:** $5.772.
+- **Each $0.10 in diesel:** about $0.017 a mile at 6 MPG, or $0.014 at 7.
+- **A 500-mile load at 6 MPG** burns about 84 gallons, roughly $475 of diesel at the U.S. average.
+
+A schedule pegged to the U.S. average pays the same in Bakersfield as in Houston. If you run the West Coast, that regional gap comes out of your pocket.
+
+## Common mistakes
+
+- **Taking an all-in rate without backing out fuel.** You can’t compare it to your cost per mile until you do.
+- **Using your truck’s MPG instead of the schedule’s.** The invoice follows the contract.
+- **Using the wrong week’s index.** Check whether your schedule lags by a week.
+- **Billing surcharge on deadhead.** It won’t get paid. Price empty miles into the linehaul.
+- **Ignoring the base.** At this week’s price, a $1.25 base pays $0.741 a mile and a $2.50 base pays $0.533. Know which you signed.
+- **Letting a percent schedule ride on cheap long-haul freight.** Run the formula and see what you’re giving up.

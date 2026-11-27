@@ -3,7 +3,8 @@ export const meta = {
   description:
     'Free paver calculator. Enter patio size and paver size to get the number of pavers to buy, plus cubic yards of base gravel and bedding sand, with cut waste.',
   h1: 'Paver Calculator',
-  subhead: 'Pavers, base gravel and bedding sand for a patio, walk or driveway. Enter the area, the paver size and the base depth.',
+  subhead:
+    'Pavers, base gravel and bedding sand for a patio, walk or driveway, cut waste included. The math runs in your browser.',
 };
 
 export const faqs = [
@@ -13,31 +14,156 @@ export const faqs = [
   },
   {
     q: 'How much base do I need under pavers?',
-    a: 'Four inches of compacted gravel base for patios and walks on firm soil. Driveways need more, often 6 to 8 inches or deeper on clay. On top of the base goes 1 inch of screeded bedding sand. Compact the base in 2 to 3 inch layers with a plate compactor, because a soft base is why pavers sink.',
+    a: 'ICPI guidance calls for at least 4 to 6 inches of compacted aggregate base under walks and patios, and 6 to 8 inches under residential driveways. Weak or wet soil needs more. On top of the base goes 1 inch of screeded bedding sand. Compact the base in lifts of 6 inches or less, because a soft base is why pavers sink.',
   },
   {
     q: 'How many extra pavers should I buy?',
     a: 'Buy 5 to 15% over the area, based on the pattern. Straight layouts with few cuts need the least. Herringbone, circles and curved edges eat the most. Keep a few leftovers from the same batch, because colors shift between production runs, and a replacement paver years later should match the rest.',
   },
+  {
+    q: 'How deep do I dig for a paver patio?',
+    a: 'Add the base, the sand and the paver. With a 4-inch base, 1 inch of sand and a standard 2 3/8-inch paver, dig about 7 3/8 inches below the finished surface. Dig a little deeper at the low side to build in the slope away from the house. Driveways need more depth for the thicker base.',
+  },
+  {
+    q: 'What kind of sand goes under pavers?',
+    a: 'Coarse concrete sand that meets the ASTM C33 grading, screeded 1 to 1 1/2 inches thick. ICPI says not to use mason sand, stone dust or screenings, which hold too many fines and drain poorly. Never use the sand to fill low spots in the base. Fix those with base material and compact again.',
+  },
+  {
+    q: 'Can I lay pavers directly on dirt?',
+    a: 'No. Soil moves as it gets wet, dries and freezes, and pavers on dirt sink and heave within a season or two. You need a compacted aggregate base, an inch of bedding sand and a solid edge restraint around the perimeter. The edge restraint is what keeps the pavers from creeping apart under foot traffic.',
+  },
+  {
+    q: 'How thick should pavers be for a driveway?',
+    a: 'ICPI recommends 2 3/8-inch, or 60 mm, pavers for patios, walks and residential driveways. Pavements under steady vehicle traffic typically take 3 1/8-inch, or 80 mm, units. For any area cars drive on, lay a 45 or 90 degree herringbone pattern, which ICPI says gives the most interlock. Plan on 15% waste for it.',
+  },
+  {
+    q: 'How long before I can walk or drive on new pavers?',
+    a: 'Right away. Concrete pavers arrive cured, so once they are compacted and the joints are filled with sand, ICPI says the pavement is ready for traffic. Compare that to a poured slab, which needs days to gain strength before you drive on it. Sweep in more joint sand after the first few rains settle it.',
+  },
 ];
 
-## How it works
+export const sources = [
+  {
+    label: 'ICPI Tech Spec 10, Application Guide for Interlocking Concrete Pavements (revised June 2004): paver thickness, base depth, bedding sand, ASTM C936',
+    href: 'https://images.thdstatic.com/catalog/pdfImages/9b/9bd64158-3fcc-4d0e-a70c-132350410bbf.pdf',
+  },
+  {
+    label: 'U.S. DOE Building America Solution Center (PNNL): IRC 2% slope for patios and walks within 10 ft of a foundation',
+    href: 'https://basc.pnnl.gov/resource-guides/patio-slabs-porch-slabs-walkways-and-driveways-slope-away-house',
+  },
+  { label: 'Common Ground Alliance, 811 Before You Dig', href: 'https://811beforeyoudig.com/' },
+];
 
-The calculator divides the area, plus your waste factor, by the face size of one paver and rounds up. Base gravel is the area times the base depth, and bedding sand is the area times 1 inch, both converted to cubic yards and rounded up to the next quarter yard.
+## How to use this
 
-The count doesn't subtract joint width. Joints are thin, so ignoring them makes the estimate run a hair high, which is what you want.
+1. **Enter the patio length and width in feet.** For an L or odd shape, run each rectangle and add the counts.
+2. **Enter the paver face size in inches and pick a pattern.** The waste setting follows the pattern: straight, running bond or herringbone.
+3. **Set the base depth.** Four inches for patios and walks, 6 to 8 for driveways. The big number is pavers to buy. Base gravel and sand sit below it.
 
-## Common paver sizes
+## The formula behind it
 
-| Paver size     | Pavers per sq ft |
-| -------------- | ---------------: |
-| 4 x 8 in       |              4.5 |
-| 6 x 6 in       |              4.0 |
-| 6 x 9 in       |             2.67 |
-| 12 x 12 in     |              1.0 |
+You're buying three things: pavers, base and sand.
 
-## Tips
+1. **Area.** Length times width, in square feet.
+2. **Paver size.** Paver length times width in inches, divided by 144. That's square feet per paver.
+3. **Pavers.** Area times 1.10 for 10% waste, divided by the paver size, rounded up.
+4. **Base.** Area times base depth in inches divided by 12, then divided by 27 for cubic yards.
+5. **Sand.** Area times 1 inch, the same way. Both round up to the next quarter yard.
 
-- **Dig deep enough.** Base plus 1 inch of sand plus the paver thickness. Most patio pavers are around 2.4 inches thick, so a 4-inch base means digging about 7.5 inches.
-- **Slope for drainage.** About 1/8 inch per foot away from the house.
-- **Edge restraint is not optional.** Without it, pavers creep apart.
+Worked example with the defaults: a 12 x 10 patio is 120 square feet. A 4 x 8 paver is 0.222 square feet, or 4.5 per square foot. Add 10% and you need 594 pavers. A 4-inch base is 1.48 yards, so order 1.50. The sand is 0.37 yards, so order 0.50.
+
+## Pavers per 100 square feet
+
+| Paver size  | Per sq ft | With 5% | With 10% | With 15% |
+| ----------- | --------: | ------: | -------: | -------: |
+| 4 x 8 in    |      4.50 |     473 |      495 |      518 |
+| 6 x 6 in    |      4.00 |     420 |      440 |      460 |
+| 6 x 9 in    |      2.67 |     280 |      294 |      307 |
+| 12 x 12 in  |      1.00 |     105 |      110 |      115 |
+| 16 x 16 in  |      0.56 |      60 |       62 |       65 |
+| 12 x 24 in  |      0.50 |      53 |       55 |       58 |
+| 24 x 24 in  |      0.25 |      27 |       28 |       29 |
+
+Sizes are nominal face sizes. Use the size printed on the spec sheet if it differs.
+
+Small pavers mean big counts. A 12 x 10 patio in 4 x 8 brick pavers is nearly 600 pieces you set by hand. The same patio in 12 x 12 slabs is 132. Bigger units go down faster, but each cut wastes more, so curves and borders hurt more with large pavers.
+
+Pallets matter too. Suppliers sell by the pallet or the square foot, so ask how many square feet a pallet covers before you order.
+
+<AdSlot variant="in-content" />
+
+## Pavers vs a poured concrete patio: which one
+
+Same footprint, different trade-offs.
+
+**Pavers: the good.** They arrive cured, so you can walk and drive on them the day you finish. A cracked or stained paver comes out and a new one goes in. Utility repairs don't mean a jackhammer. There's no truck, no cure time and no race against setting concrete.
+
+**Pavers: the bad.** The labor is real. You dig deeper, compact a thick base in lifts, screed sand, set every piece and cut every edge. Skip the edge restraint and the field creeps apart. Joints can grow weeds or host ants, and they need fresh sand now and then.
+
+**Concrete: the good.** One pour covers the whole patio, with no pieces to set or cut. Once it's done, there are no joints to maintain beyond the control joints.
+
+**Concrete: the bad.** It cracks, and cracks don't come out. Repairs show. A pour needs forms, a truck or a lot of bags, and a crew ready to finish it before it sets. Bagged mix like QUIKRETE takes about 7 days to reach 2,500 psi.
+
+Pick pavers if you want to do it in stages, fix it piece by piece, or drive on it right away. Pick concrete for the lowest labor on a plain rectangle. Run the [concrete slab calculator](/concrete-slab-calculator) to compare the material.
+
+## What the calculator assumes
+
+**Joints aren't subtracted.** Sand joints are thin, so the count runs a hair high. That's the safe side.
+
+**One inch of sand.** ICPI allows 1 to 1 1/2 inches. If you screed thicker, add 50% to the sand.
+
+**No compaction extra on the base.** The base is the finished depth with no extra. Gravel packs down, so add 10 to 15% or run it on the [gravel calculator](/gravel-calculator).
+
+**Waste follows the pattern.** Straight lays cut only at the edges. Running bond cuts every other row. Herringbone cuts at 45 degrees along every edge.
+
+**A rectangle.** Curves and circles need the 15% setting.
+
+## Setup by situation
+
+| Situation               | Base depth | Paver thickness | Pattern        | Waste |
+| ----------------------- | ---------: | --------------: | -------------- | ----: |
+| Patio or walk           |     4–6 in |        2 3/8 in | Any            |   10% |
+| Residential driveway    |     6–8 in |        2 3/8 in | Herringbone    |   15% |
+| Steady vehicle traffic  |    8–12 in |        3 1/8 in | Herringbone    |   15% |
+| Curved patio or circle  |     4–6 in |        2 3/8 in | Any            |   15% |
+| Straight lay, few cuts  |     4–6 in |        2 3/8 in | Stack or bond  |    5% |
+
+Base depths and thickness follow ICPI's application guide. Soft clay or wet ground needs more base than these minimums.
+
+ICPI also limits long, thin pavers under cars. Units more than 4 times longer than they are thick shouldn't take vehicle traffic. A 4 x 8 paver at 2 3/8 inches is fine on a residential driveway.
+
+## Code and industry rules
+
+**Slope.** The IRC wants paved surfaces within 10 feet of the foundation to slope at least 2% away from the house, about 1/4 inch per foot. Build it into the base.
+
+**Base.** ICPI calls for compaction in lifts of 6 inches or less, to at least 98% standard Proctor density for walks and residential driveways. The finished base should be within 3/8 inch over a 10-foot straightedge.
+
+**Sand.** Bedding sand should meet ASTM C33 grading. No mason sand, stone dust or screenings.
+
+**Pavers.** U.S. pavers from ICPI members typically meet ASTM C936. Look for it on the spec sheet.
+
+**Dig safely.** Call 811 a few business days before you excavate.
+
+## Numbers to know
+
+| Item                                | Number              |
+| ----------------------------------- | ------------------- |
+| Standard paver thickness            | 2 3/8 in (60 mm)    |
+| Vehicular paver thickness           | 3 1/8 in (80 mm)    |
+| Bedding sand                        | 1 to 1 1/2 in       |
+| Max base lift                       | 6 in                |
+| Dig depth, 4 in base                | about 7 3/8 in      |
+| Slope near the house                | 2%, 1/4 in per ft   |
+
+The paver, sand and base figures come from ICPI Tech Spec 10. The slope comes from the IRC.
+
+Prices swing by style, color and region, and delivery can be a flat fee. Price pavers by the square foot delivered, and get base and sand from a landscape yard by the ton.
+
+## Common mistakes
+
+- **Leveling the base with sand.** Sand fills reflect through the finished surface. Fix low spots with base.
+- **Skipping the plate compactor.** Hand tamping won't get a base to proper density.
+- **No edge restraint.** Pavers creep apart without it.
+- **Building it flat.** Water needs that 2% slope away from the house.
+- **Ordering base with no extra.** It compacts, so add 10 to 15%.
+- **Mixing pallets without blending.** Pull from several pallets at once so color shifts spread out.

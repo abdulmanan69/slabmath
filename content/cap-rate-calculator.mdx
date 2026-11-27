@@ -1,0 +1,175 @@
+export const meta = {
+  title: 'Cap Rate Calculator: NOI, Cap Rate and Target Price',
+  description:
+    'Free cap rate calculator. Enter rent, vacancy and expenses to get net operating income, the cap rate on your price, and the most to pay for a target cap rate.',
+  h1: 'Cap Rate Calculator',
+  subhead:
+    'Get NOI, cap rate and the price that hits your target cap rate. The math runs in your browser, so nothing leaves your device.',
+  dataYear: 2026,
+};
+
+export const faqs = [
+  {
+    q: 'What is a good cap rate for a rental property?',
+    a: 'There is no single good number. Compare your cap rate to recent sales of similar rentals in the same area, and to your loan rate. If the cap rate is below your mortgage rate, borrowing makes your return worse, not better. Higher cap rates usually come with older buildings, weaker areas or more work, so check why the number is high.',
+  },
+  {
+    q: 'How do you calculate cap rate?',
+    a: 'Divide net operating income by the price or value, then multiply by 100. NOI is a year of collected rent and other income minus operating costs: taxes, insurance, management, repairs, reserves, HOA and owner-paid utilities. A rental that nets $17,935 a year on a $250,000 price is a 7.17% cap rate.',
+  },
+  {
+    q: 'Does cap rate include the mortgage payment?',
+    a: 'No. Cap rate measures the property as if you paid cash, so the mortgage stays out of NOI. That lets you compare two buildings no matter how each buyer finances them. To see what the loan does to your return, run the same numbers through a cash-on-cash return calculator, which subtracts the payment and divides by the cash you put in.',
+  },
+  {
+    q: 'Is a higher cap rate better?',
+    a: 'A higher cap rate means more income per dollar of price, which is better for a buyer if the income is real. It also signals risk: tenants who pay late, deferred repairs, or an area where values grow slowly. A lower cap rate costs more per dollar of rent but often holds value better. Pick the one whose risks you can manage.',
+  },
+  {
+    q: 'What is the difference between cap rate and cash-on-cash return?',
+    a: 'Cap rate is NOI divided by the full price, with no loan. Cash-on-cash is cash flow after the mortgage divided by the cash you invested: down payment, closing costs and repairs. Cap rate compares properties. Cash-on-cash tells you what your own money earns with your own loan. A deal can show a solid cap rate and a weak cash-on-cash.',
+  },
+  {
+    q: 'What expenses are included in NOI?',
+    a: 'Property taxes, insurance, property management, maintenance and repairs, a capital expenditure reserve, HOA dues and any utilities the owner pays. Vacancy comes off the income line first. Mortgage principal and interest, depreciation and your income tax stay out. The most common mistake is leaving out the reserve, which makes the cap rate look a point or more better than it is.',
+  },
+  {
+    q: 'How do you find a property value from a cap rate?',
+    a: 'Divide NOI by the cap rate as a decimal. A property with $17,935 of NOI is worth $224,190 at an 8% cap rate and $256,217 at 7%. That is why one point of cap rate moves the price so much. Use the target field in the calculator to get the most you should offer for the return you want.',
+  },
+  {
+    q: 'Does depreciation affect cap rate?',
+    a: 'No. Depreciation is a tax deduction, not a cash expense, so it stays out of NOI. For 2026, federal law depreciates residential rental buildings over 27.5 years, straight line, and land is never depreciated. That deduction lowers the tax you owe on rental income, which helps your after-tax return, but the cap rate itself does not change.',
+  },
+];
+
+export const sources = [
+  {
+    label: 'IRS Publication 527 (2025 edition, the latest), Residential Rental Property: Schedule E, repairs vs improvements, land not depreciable',
+    href: 'https://www.irs.gov/publications/p527',
+  },
+  {
+    label: '26 U.S.C. §168(c), (d)(2) and (e)(2): 27.5-year recovery period, mid-month convention, 80% dwelling-unit test',
+    href: 'https://www.law.cornell.edu/uscode/text/26/168',
+  },
+  {
+    label: '26 U.S.C. §469(i): $25,000 rental loss allowance and $100,000 phase-out',
+    href: 'https://www.law.cornell.edu/uscode/text/26/469',
+  },
+  {
+    label: 'FHFA, Conforming Loan Limit Values for 2026 (November 25, 2025)',
+    href: 'https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-values-for-2026',
+  },
+  {
+    label: 'FHFA, Calculating 2026 Conforming Loan Limit Values: two- to four-unit limits',
+    href: 'https://www.fhfa.gov/document/d/cll/fhfa-cll-addendum-cy2026.pdf',
+  },
+];
+
+## How to use this
+
+1. **Enter the price and the rent.** Use the asking price, your offer or an appraised value. Rent is the monthly total for every unit.
+2. **Fill in the expenses.** Taxes and insurance are yearly. Management, maintenance and the capex reserve are percents of collected rent.
+3. **Set a target cap rate.** The big number is the cap rate at your price. The target card shows the most you can pay to hit your number.
+
+## The formula behind it
+
+Cap rate is a year of net operating income divided by the price.
+
+1. **Gross rent.** Monthly rent plus other income, times 12.
+2. **Vacancy.** Take off the share you won't collect. What's left is collected income.
+3. **Operating expenses.** Taxes, insurance, HOA and utilities as entered. Management, maintenance and capex as a percent of collected income.
+4. **NOI.** Collected income minus operating expenses.
+5. **Cap rate.** NOI divided by price, times 100.
+
+Worked example: $2,400 a month is $28,800 a year. Five percent vacancy leaves $27,360. Taxes of $3,000, insurance of $1,500, management at 8% ($2,188.80), maintenance at 5% ($1,368) and capex at 5% ($1,368) total $9,424.80. NOI is $17,935.20. On a $250,000 price, that's a 7.17% cap rate. To buy at 8%, pay $224,190 or less.
+
+## What one point of cap rate does to price
+
+Price is NOI divided by the cap rate, so small moves in the rate swing the price hard. Here's the example property's $17,935 of NOI at different cap rates.
+
+| Cap rate | Price that NOI supports | Change vs 7% |
+| -------- | ----------------------: | -----------: |
+| 5%       |                $358,704 |     +$102,487 |
+| 6%       |                $298,920 |      +$42,703 |
+| 7%       |                $256,217 |           $0 |
+| 8%       |                $224,190 |      -$32,027 |
+| 9%       |                $199,280 |      -$56,937 |
+| 10%      |                $179,352 |      -$76,865 |
+
+Every point you give up on cap rate costs real money at closing.
+
+This is also why the NOI has to be honest. Leave out a $1,368 capex reserve and NOI jumps to $19,303. At 7%, that phantom income adds $19,543 to the price you think the building is worth. The seller's flyer often skips reserves, management and vacancy. Put them back before you compare cap rates.
+
+<AdSlot variant="in-content" />
+
+## Cap rate vs cash-on-cash return: which one
+
+Use both. They answer different questions.
+
+**Cap rate: the good.** It strips out financing, so you can line up a duplex, a single-family rental and a small apartment building on the same scale. It's how you check whether the asking price fits the income.
+
+**Cap rate: the bad.** It ignores your loan. A 7% cap rate with a 7% mortgage rate leaves almost nothing after the payment. It's a one-year snapshot, so it misses rent growth, big repairs and the equity you build. It also depends entirely on the expense guesses inside NOI.
+
+**Cash-on-cash: the good.** It measures what your own dollars earn after the mortgage. That's the number that tells you whether this beats a savings account or an index fund for you.
+
+**Cash-on-cash: the bad.** It changes with every financing choice, so it's useless for comparing buildings. Put more down and it falls. Borrow more and it can rise while your risk climbs.
+
+Screen deals with cap rate. Decide with the [cash-on-cash return calculator](/cash-on-cash-return-calculator) once you know your loan terms. For the full picture, including a 30-year equity table, use the [rental property calculator](/rental-property-calculator).
+
+## What the defaults assume
+
+The default property rents for $2,400 a month on a $250,000 price. Vacancy is 5%, about 18 days a year without rent. Raise it for student housing, seasonal areas or a unit that turns over every year.
+
+Management is 8% of collected rent. Set it to 0 only if you'll truly self-manage. Maintenance and capex are 5% each. Older buildings, original roofs and aging furnaces call for more. Newer systems can run lower.
+
+Taxes and insurance default to $3,000 and $1,500 a year. Replace both with real numbers. Pull taxes from the county record, and expect a reassessment after you buy in some states. Get an insurance quote for a landlord policy, not a homeowner policy.
+
+HOA and owner-paid utilities default to $0. If you pay water, sewer or trash on a multifamily building, add them.
+
+## What goes in NOI and what stays out
+
+| Item                         | In NOI? | Why                                  |
+| ---------------------------- | ------- | ------------------------------------ |
+| Vacancy and credit loss      | Yes     | Comes off income first               |
+| Property taxes and insurance | Yes     | Cost of owning the building          |
+| Management and repairs       | Yes     | Cost of running it                   |
+| Capex reserve                | Yes     | Roofs and furnaces do wear out       |
+| Mortgage principal, interest | No      | Financing, not operations            |
+| Depreciation                 | No      | A tax deduction, not cash            |
+| Your income tax              | No      | Depends on you, not the property     |
+
+The line people fight about is capex. A big replacement is a capital cost, not a yearly expense, so some sellers leave it out. Buyers who skip it end up paying for the roof out of cash flow anyway. Keep the reserve in and your cap rate holds up when the water heater dies.
+
+## Tax rules that sit next to cap rate
+
+Cap rate is pre-tax. These 2026 federal rules shape what you keep.
+
+You report rental income and expenses on Schedule E. IRS Publication 527 splits spending into two kinds. Repairs and maintenance are deducted in the year you pay them. Improvements must be capitalized and depreciated. So the capex reserve is a cash plan, not a one-year deduction.
+
+Under 26 U.S.C. §168, residential rental property is depreciated straight line over 27.5 years using a mid-month convention. A building counts as residential rental only when 80% or more of its gross rental income comes from dwelling units. Land is never depreciated, so split your price between land and building.
+
+If your rental shows a tax loss, the passive loss rules apply. With active participation you can deduct up to $25,000 against other income. That allowance shrinks by 50% of modified AGI over $100,000 and is gone at $150,000.
+
+## Numbers to know for 2026
+
+Federal figures that come up when you price a rental this year.
+
+| Figure                                         | 2026 amount   | Source             |
+| ---------------------------------------------- | ------------- | ------------------ |
+| Residential rental depreciation period         | 27.5 years    | 26 U.S.C. §168(c)  |
+| Rental loss allowance, active participation    | $25,000       | 26 U.S.C. §469(i)  |
+| Allowance phase-out range, modified AGI        | $100,000–$150,000 | IRS Pub 527     |
+| Conforming loan limit, 1 unit, most areas      | $832,750      | FHFA               |
+| Conforming loan limit, 2 / 3 / 4 units         | $1,066,250 / $1,288,800 / $1,601,750 | FHFA |
+
+Cap rate ignores the loan, but you won't. A loan over the limit is a jumbo loan, which can change your rate and your cash-on-cash.
+
+## Common mistakes
+
+- **Using the seller's NOI.** Rebuild it yourself from the leases, the tax bill and an insurance quote.
+- **Skipping vacancy.** Every unit turns over eventually. Budget for it.
+- **Leaving out capex.** No reserve means the next roof comes out of your pocket.
+- **Putting the mortgage in NOI.** That's cash flow, a different number. Cap rate is loan-free.
+- **Using current taxes after a sale.** Some states reassess at the new price. Check before you buy.
+- **Comparing cap rates across markets.** A 9% cap in one town and 6% in another can both be fair prices.

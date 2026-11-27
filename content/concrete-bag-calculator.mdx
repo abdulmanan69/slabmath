@@ -3,7 +3,8 @@ export const meta = {
   description:
     'Free concrete bag calculator. Enter length, width and depth to see how many 40, 50, 60 or 80 lb bags of concrete mix you need, with waste already added in.',
   h1: 'Concrete Bag Calculator',
-  subhead: 'How many 40, 50, 60 or 80 lb bags of concrete mix your pour takes. Enter the size, get bag counts with waste included.',
+  subhead:
+    'How many 40, 50, 60 or 80 lb bags of concrete mix your pour takes, waste included. The math runs in your browser.',
 };
 
 export const faqs = [
@@ -19,24 +20,141 @@ export const faqs = [
     q: 'How many bags of concrete do I need for a 4x4 pad?',
     a: "A 4 x 4 foot pad at 4 inches thick is 5.3 cubic feet. With 5% waste that's 5.6 cubic feet, which is 10 bags of 80 lb mix or 13 bags of 60 lb mix. That's a good size for an AC unit or a trash can pad, and an afternoon's work for one person with a wheelbarrow.",
   },
+  {
+    q: 'How many square feet does an 80 lb bag of concrete cover?',
+    a: 'At 4 inches thick, one 80 lb bag covers 1.8 square feet. At 2 inches, the thinnest pour QUIKRETE recommends for its Concrete Mix, it covers 3.6 square feet. A 60 lb bag covers 1.35 square feet at 4 inches. Divide the bag yield in cubic feet by the thickness in feet to get coverage for any depth.',
+  },
+  {
+    q: 'How much water do you put in an 80 lb bag of concrete?',
+    a: 'QUIKRETE says to start with about 6 pints, or 3 quarts, per 80 lb bag of Concrete Mix and go no higher than about 9 pints. A 60 lb bag starts at 4 pints and tops out near 7. Add water slowly until the mix is stiff and moldable. Soupy concrete pours easily and cures weak.',
+  },
+  {
+    q: 'How long does bagged concrete take to reach full strength?',
+    a: 'QUIKRETE Concrete Mix reaches about 2,500 psi at 7 days and 4,000 psi at 28 days, per its data sheet. Fast-Setting Concrete Mix sets in 20 to 40 minutes and hits about 1,000 psi in 24 hours. Keep new concrete damp and protected from freezing while it gains strength, or it never gets there.',
+  },
+  {
+    q: 'How many bags of concrete can I mix at one time?',
+    a: 'In a barrel mixer, QUIKRETE says to allow at least 1 cubic foot of mixer capacity for each 80 lb bag. So a mixer rated for a few cubic feet handles two or three bags per batch. By hand, one bag at a time in a wheelbarrow or tub is the realistic limit if you want an even mix.',
+  },
+  {
+    q: 'Can I use fast-setting concrete for a slab?',
+    a: 'Yes. QUIKRETE lists its Fast-Setting Concrete Mix for slabs 2 inches thick or more, and its 50 lb bag yields 0.375 cubic feet, the same as the 50 lb standard bag here. It sets in 20 to 40 minutes, so mix small batches and have your screed ready. On a big pour, standard mix gives you time to finish.',
+  },
 ];
 
-## How it works
+export const sources = [
+  {
+    label: 'QUIKRETE Concrete Mix No. 1101 data sheet: yields for 40, 50, 60, 80 and 90 lb bags, mixing water, strength, ASTM C387',
+    href: 'https://www.quikrete.com/pdfs/DATA_SHEET-Concrete%20Mix%201101.pdf',
+  },
+  {
+    label: 'QUIKRETE Fast-Setting Concrete Mix No. 1004 data sheet (revised November 2025): yields, set time, strength',
+    href: 'https://www.quikrete.com/pdfs/DATA_SHEET-Fast%20Setting%20Concrete%20Mix%201004-50.pdf',
+  },
+  {
+    label: 'Minnesota Rules 1309.0402, IRC Table R402.2 as adopted: strength and air entrainment by weathering',
+    href: 'https://www.revisor.mn.gov/rules/1309.0402/',
+  },
+];
 
-Volume is length times width times thickness in inches, divided by 12. That gives cubic feet. The calculator adds your waste factor, then divides by each bag's yield and rounds up. You never get a fraction of a bag.
+## How to use this
 
-| Bag size | Yield per bag | Bags per cubic yard |
-| -------- | ------------: | ------------------: |
-| 40 lb    |     0.30 cu ft |                  90 |
-| 50 lb    |    0.375 cu ft |                  72 |
-| 60 lb    |     0.45 cu ft |                  60 |
-| 80 lb    |     0.60 cu ft |                  45 |
+1. **Enter the length and width in feet.** For a round or odd shape, measure the longest and widest points and the count runs a little high.
+2. **Enter the thickness in inches.** Four inches is standard for pads and walks.
+3. **Pick a waste factor.** Leave 5% for a flat, formed pour. The big number is 80 lb bags. The 60, 50 and 40 lb counts sit below it.
 
-These are the published yields for standard concrete mix. Specialty mixes, like high-strength, fast-setting or lightweight, yield differently, so check the bag.
+## The formula behind it
 
-## Tips
+Bags are sold by weight but they fill by volume.
 
-- **Buy one or two extra.** Unopened bags go back to most stores. A half-finished pour doesn't.
-- **Keep bags dry.** Store them off the ground under a tarp. A bag that's caught moisture has lumps and won't reach full strength.
-- **Mix to oatmeal, not soup.** Extra water makes it easy to pour and weak once it cures.
-- **Past a yard, call a truck.** See the [concrete slab calculator](/concrete-slab-calculator) for the bag vs ready-mix math.
+1. **Volume.** Length times width in feet, times thickness in inches divided by 12. That's cubic feet.
+2. **Waste.** Multiply by 1.05 for 5%.
+3. **Bags.** Divide by the bag's yield and round up: 0.60 cubic feet for 80 lb, 0.45 for 60 lb, 0.375 for 50 lb, 0.30 for 40 lb.
+4. **Yards.** Divide cubic feet by 27 to see if a truck makes more sense.
+
+Worked example with the defaults: a 10 x 10 foot pour at 4 inches is 33.3 cubic feet. Add 5% and it's 35.0 cubic feet, or 1.30 cubic yards. That's 59 bags of 80 lb mix, 78 bags of 60 lb, 94 bags of 50 lb or 117 bags of 40 lb. It's over a yard, so price a short load before you haul that many.
+
+## Bag yields and coverage
+
+| Bag size | Yield per bag | Bags per cubic yard | Sq ft per bag at 4 in | Mixing water (pints) |
+| -------- | ------------: | ------------------: | --------------------: | -------------------: |
+| 40 lb    |    0.30 cu ft |                  90 |                  0.90 |             3 to 4.5 |
+| 50 lb    |   0.375 cu ft |                  72 |                  1.13 |           3.5 to 5.5 |
+| 60 lb    |    0.45 cu ft |                  60 |                  1.35 |               4 to 7 |
+| 80 lb    |    0.60 cu ft |                  45 |                  1.80 |               6 to 9 |
+
+Yields and water are from the QUIKRETE Concrete Mix data sheet. Notice the pattern: every bag size works out to 3,600 pounds of dry mix per cubic yard. Smaller bags don't save weight. They only split it into more trips.
+
+QUIKRETE also sells a 90 lb bag in some regions that yields 0.675 cubic feet, or 40 bags per yard. The calculator doesn't list it, but you can divide the cubic feet by 0.675 yourself.
+
+<AdSlot variant="in-content" />
+
+## Hand mixing vs a rented mixer: which one
+
+**Hand mixing: the good.** No rental, no trailer, no cleanup of a drum. A wheelbarrow or mixing tub and a hoe will do it. For a post or a small pad of up to about 10 bags, it's the right call.
+
+**Hand mixing: the bad.** It's slow and hard on your back, and batches come out uneven. Dry pockets hide in the corners. Every batch starts setting on its own clock, so a big pour turns into a race you lose, with seams between batches.
+
+**Mixer: the good.** Even batches every time, two or three bags at once, and your hands are free to place and finish. QUIKRETE says to allow 1 cubic foot of drum capacity for every 80 lb bag, so match the mixer to your batch size.
+
+**Mixer: the bad.** You rent it, haul it, and wash it out before it sets up. You still lift every bag.
+
+Somewhere past 15 to 20 bags, rent the mixer. Past about 45 bags, a yard, price a truck instead. The [concrete slab calculator](/concrete-slab-calculator) shows both costs side by side.
+
+## What the default assumes
+
+**Standard concrete mix.** High-strength, fiber and lightweight mixes print their own yield on the bag. Use it.
+
+**A flat, rectangular pour.** For holes, use the [fence post concrete calculator](/fence-post-concrete-calculator). For stairs, use the [concrete steps calculator](/concrete-steps-calculator).
+
+**5% waste.** That covers a base that dips a little and what sticks to the wheelbarrow. Use 10% on hand-graded ground and 15% for a dug hole or trench.
+
+**Every count rounds up.** You never get a fraction of a bag. If two counts sit close, buy the bigger one and return what's left.
+
+**Dry, fresh bags.** A bag that has taken on moisture has hard lumps. It won't mix evenly or reach full strength.
+
+## Bags for common small pours
+
+| Pour (4 in thick unless noted) | 80 lb bags | 60 lb bags |
+| ------------------------------ | ---------: | ---------: |
+| 2 x 2 ft pad                   |          3 |          4 |
+| 3 x 3 ft pad                   |          6 |          7 |
+| 4 x 4 ft AC pad                |         10 |         13 |
+| 3 x 10 ft walk                 |         18 |         24 |
+| 4 x 6 ft pad, 6 in thick       |         21 |         28 |
+| 10 x 10 ft patio               |         59 |         78 |
+| 12 x 12 ft patio               |         84 |        112 |
+
+Every row includes 5% waste. The jump from a pad to a patio is where people get caught. A 4 x 4 is one trip in a car. A 12 x 12 is 6,720 pounds of 80 lb bags, which is more than most pickups should carry in one load.
+
+## Standards and code rules
+
+**ASTM C387.** This is the standard for packaged, dry concrete mix. Both QUIKRETE data sheets cite it. Look for it on whatever brand you buy.
+
+**IRC strength table.** Section R402.2 of the IRC, as adopted in states such as Minnesota, sets minimum strength by weathering. Porches, steps and garage floors exposed to weather need 2,500 psi in mild climates, 3,000 psi in moderate ones and 3,500 psi in severe ones. The moderate and severe classes must be air-entrained at 5 to 7%.
+
+**Standard bags clear the strength bar.** QUIKRETE Concrete Mix tests at 4,000 psi at 28 days. Air entrainment is a separate question, so check the bag if your slab sees freeze-thaw and salt.
+
+## Numbers to know
+
+| Item                              | Number                    |
+| --------------------------------- | ------------------------- |
+| Cubic feet per cubic yard         | 27                        |
+| Dry mix per cubic yard            | 3,600 lb at any bag size  |
+| Concrete Mix strength             | 2,500 psi at 7 days       |
+| Concrete Mix strength             | 4,000 psi at 28 days      |
+| Fast-Setting Mix set time         | 20 to 40 minutes          |
+| Mixer capacity per 80 lb bag      | 1 cu ft                   |
+
+The strength, set time and mixer figures come from QUIKRETE's data sheets for Concrete Mix and Fast-Setting Mix. The Fast-Setting sheet is dated November 2025.
+
+Prices change by store and region. Divide each bag's price by its yield to compare sizes. Then multiply the cheapest cost per cubic foot by your total.
+
+## Common mistakes
+
+- **Buying exact.** One short bag stops a pour cold. Buy one or two extra and return what you don't open.
+- **Adding water to make it pour.** Extra water makes weak concrete. Mix to a stiff, moldable consistency.
+- **Storing bags on bare ground.** Keep them off the slab or dirt and under a tarp.
+- **Mixing a whole patio by hand.** Past 15 to 20 bags, rent a mixer.
+- **Using the wrong yield.** Specialty mixes yield less per bag than the table shows.
+- **Forgetting the base.** Bags of concrete need a compacted base under them, the same as ready-mix.

@@ -1,0 +1,164 @@
+export const meta = {
+  title: 'Crypto Tax Calculator: Capital Gains by Lot for 2026',
+  description:
+    'Free crypto tax calculator. Match a sale to your buy lots by FIFO, HIFO or specific ID, split short- and long-term gains, and estimate your 2026 federal tax.',
+  h1: 'Crypto Tax Calculator',
+  subhead:
+    'Get your gain by lot, the short-term and long-term split, and estimated 2026 federal tax. The math runs in your browser.',
+  dataYear: 2026,
+};
+
+export const faqs = [
+  {
+    q: 'How is crypto taxed in 2026?',
+    a: 'The IRS treats crypto as property, not currency. Selling it, swapping it for another coin or spending it is a disposal, and you owe tax on any gain over your cost basis. Coins held more than one year get the 2026 long-term rates of 0%, 15% or 20%. Coins held one year or less are taxed like wages. Staking rewards are ordinary income when received.',
+  },
+  {
+    q: 'What is the capital gains tax rate on crypto in 2026?',
+    a: 'Long-term gains are taxed at 0%, 15% or 20%, based on your total taxable income. In 2026 a single filer pays 0% up to $49,450 of taxable income and 15% up to $545,500. Joint filers get 0% up to $98,900 and 15% up to $613,700. Short-term gains are taxed at the ordinary rates, from 10% to 37%.',
+  },
+  {
+    q: 'How long do you have to hold crypto to avoid short-term capital gains?',
+    a: 'More than one year. Your holding period starts the day after you buy and ends the day you sell. Buy on March 14, 2025 and sell on March 14, 2026, and the gain is still short-term. Sell one day later and it is long-term. The calculator counts this from the dates you enter, so enter them exactly.',
+  },
+  {
+    q: 'Is FIFO or HIFO better for crypto taxes?',
+    a: "HIFO usually shows a smaller gain this year because it sells your most expensive coins first. In this calculator's example, HIFO cuts the 2026 tax from about $4,116 to $2,189. The catch: you need records that identify which units you sold, and the cheap coins you keep carry their bigger gain into a later year. Without those records, the IRS uses FIFO.",
+  },
+  {
+    q: 'Do crypto trading fees reduce my taxes?',
+    a: 'Yes. The IRS counts fees, commissions and other acquisition costs as part of your basis, so a fee on a buy raises your cost and shrinks your gain. This calculator also takes the fee on a sale off your proceeds. One fee looks small, but across dozens of 2026 trades they add up. Pull the fee history from every exchange you used.',
+  },
+  {
+    q: 'Can crypto losses offset my regular income?',
+    a: 'Yes, up to a limit. Losses first offset your capital gains, short-term and long-term. If you still have a net loss, up to $3,000 of it comes off your other income in 2026, or $1,500 if you are married filing separately. Anything left carries forward to later years. Enter a loss sale here and the calculator shows the deduction and the carryover.',
+  },
+  {
+    q: 'Do I owe the 3.8% net investment income tax on crypto gains?',
+    a: 'Only if your modified adjusted gross income is over $200,000 single or head of household, $250,000 married filing jointly or $125,000 married filing separately. In 2026 the 3.8% applies to the smaller of your net investment income or the amount you are over the line. Capital gains count as investment income. The calculator adds it when it applies.',
+  },
+  {
+    q: 'Will my exchange send me a Form 1099-DA?',
+    a: 'If it acts as a broker, yes. Brokers report gross proceeds for digital asset sales made on or after January 1, 2025. For certain sales on or after January 1, 2026, they also report your cost basis. The form does not replace your own records. Check it against your lot list, because you report every sale whether or not you get a form.',
+  },
+];
+
+export const sources = [
+  { label: 'IRS Rev. Proc. 2025-32: 2026 tax rate tables, standard deduction and capital gains breakpoints', href: 'https://www.irs.gov/pub/irs-drop/rp-25-32.pdf' },
+  { label: 'IRS Topic no. 409, Capital gains and losses', href: 'https://www.irs.gov/taxtopics/tc409' },
+  { label: 'IRS Topic no. 559, Net Investment Income Tax', href: 'https://www.irs.gov/taxtopics/tc559' },
+  { label: 'IRS, Digital assets (property treatment, Form 1099-DA, Rev. Proc. 2024-28)', href: 'https://www.irs.gov/filing/digital-assets' },
+  {
+    label: 'IRS, Frequently asked questions on virtual currency transactions (holding period, basis, specific ID, FIFO)',
+    href: 'https://www.irs.gov/individuals/international-taxpayers/frequently-asked-questions-on-virtual-currency-transactions',
+  },
+];
+
+## How to use this
+
+1. **Enter each buy as its own lot.** Date as YYYY-MM-DD, quantity, price per coin and the fee you paid.
+2. **Enter the sale.** Date, quantity sold, price per coin and the sale fee.
+3. **Pick a lot method, filing status and other income.** The big number is the extra 2026 federal tax this sale adds. The table shows which lots it used.
+
+## The formula behind it
+
+Crypto is property, so every sale is a capital gain or loss.
+
+1. **Pick the lots.** FIFO sells the oldest coins first, HIFO the most expensive. Specific ID follows your list order.
+2. **Basis.** Quantity times price, plus that lot's share of its buy fee.
+3. **Proceeds.** Quantity sold times price, minus the sale fee.
+4. **Term.** Held more than one year is long-term. Otherwise it's short-term.
+5. **Tax.** Short-term gains stack on your other income at ordinary 2026 rates. Long-term gains sit on top at 0%, 15% or 20%, plus NIIT past its threshold.
+
+Worked example: single, $85,000 of other income. You sell 0.6 coins at $95,000 with a $45 fee: proceeds $56,955. FIFO takes 0.5 from the 2024 lot (basis $21,025, gain $26,437.50, long-term) and 0.1 from the January 2026 lot (basis $8,807.50, gain $685, short-term). Tax: $151 plus $3,966, about $4,116.
+
+## 2026 long-term capital gains brackets
+
+The breakpoints are taxable income. Other income fills them first, and long-term gains sit on top.
+
+| Filing status             | 0% up to | 15% up to | 20% over |
+| ------------------------- | -------: | --------: | -------: |
+| Single                    |  $49,450 |  $545,500 | $545,500 |
+| Married filing jointly    |  $98,900 |  $613,700 | $613,700 |
+| Head of household         |  $66,200 |  $579,600 | $579,600 |
+| Married filing separately |  $49,450 |  $306,850 | $306,850 |
+
+In the example, $85,000 of wages minus the $16,100 standard deduction leaves $68,900 of taxable income. That's past the $49,450 line, so every long-term dollar pays 15%. A single filer with $40,000 of wages has $23,900 taxable and $25,550 of room left at 0%.
+
+Short-term gains get no special rate. They're taxed like wages at the 2026 brackets of 10% to 37%. For a single filer, 22% starts at $50,400 of taxable income, which is why the $685 short-term slice costs $151.
+
+The 3.8% net investment income tax is separate. It hits the smaller of your investment income or the amount your MAGI tops $200,000 single, $250,000 joint or $125,000 married filing separately.
+
+<AdSlot variant="in-content" />
+
+## FIFO vs HIFO: which one
+
+**FIFO: the good.** It's the IRS default when you don't identify units. It needs only dates and costs. Your oldest coins have the longest holding period, so more of the gain tends to be long-term.
+
+**FIFO: the bad.** Your oldest coins are often your cheapest. After a run-up, FIFO sells your lowest basis first and shows the biggest gain: $27,122.50 in the example.
+
+**HIFO: the good.** It sells your most expensive coins first, so the gain shrinks. Same sale under HIFO: the gain drops to $13,315 and the tax to about $2,189. That's $1,927 less this year.
+
+**HIFO: the bad.** You don't skip the gain. You push it out, because the cheap coins stay in your wallet. Expensive lots are often recent, so more of the gain turns short-term: $2,740 here, against $685 under FIFO. You also need records that identify the exact units sold, with the date you got each one and its cost. Without them, the IRS treats the sale as FIFO.
+
+**Specific ID** is the general rule behind HIFO. You choose the units. Use it to sell lots just past the one-year mark, or loss lots to offset a gain.
+
+The call: with clean records, HIFO or specific ID usually lowers this year's bill. Without them, use FIFO and plan for it.
+
+## What the estimate assumes
+
+It takes the 2026 standard deduction: $16,100 single, $32,200 joint, $24,150 head of household. If you itemize, lower your other income by the extra your itemized deductions add.
+
+It treats this as your only capital gain or loss for the year. Other sales of coins or stock net together on your return.
+
+It assumes your other income is wages, not investment income. That matters for the 3.8% NIIT.
+
+It assumes every lot is the same coin, held in the wallet or account you sold from. Rev. Proc. 2024-28 had you assign unused basis to the coins in each wallet or account as of January 1, 2025. Leave out lots held somewhere else.
+
+It's federal only, so add state tax on top. This is an estimate, not tax advice.
+
+## Crypto tax by situation
+
+| Situation                        | How it's taxed             | Sale price to enter   |
+| -------------------------------- | -------------------------- | --------------------- |
+| Sold coins held more than 1 year | Long-term, 0%, 15% or 20%  | What you got per coin |
+| Sold coins held 1 year or less   | Short-term, ordinary rates | What you got per coin |
+| Swapped one coin for another     | Sale of the first coin     | Value of the new coin |
+| Paid for something with crypto   | Sale of the coin           | Value of the purchase |
+| Sold at a loss                   | Offsets gains, then income | What you got per coin |
+
+Swaps catch people out. Trading one coin for another disposes of the first coin, even though no dollars hit your bank. Enter the dollar value of what you received as the sale price. Paying for goods works the same way. Staking rewards are income when received, so use the staking calculator for those.
+
+## Rules for 2026
+
+The IRS treats digital assets as property, not currency, under the capital gains rules in Topic 409.
+
+Your holding period begins the day after you acquire a coin and ends the day you sell or exchange it. More than one year is long-term.
+
+Basis is what you paid in US dollars, including fees, commissions and other acquisition costs.
+
+You may pick which units you sell if your records show when each unit was acquired and its basis. Otherwise it's FIFO.
+
+You report every digital asset transaction, gain or not. Brokers report gross proceeds on Form 1099-DA for sales on or after January 1, 2025, and basis for certain sales on or after January 1, 2026.
+
+A net capital loss offsets up to $3,000 of other income, or $1,500 married filing separately. The rest carries forward.
+
+## 2026 numbers to know
+
+- **Standard deduction:** $16,100 single, $32,200 married filing jointly, $24,150 head of household.
+- **0% long-term rate:** taxable income up to $49,450 single, $98,900 joint, $66,200 head of household.
+- **15% long-term rate:** up to $545,500 single, $613,700 joint, $579,600 head of household, $306,850 married filing separately.
+- **Top ordinary rate:** 37% over $640,600 single or $768,700 joint.
+- **NIIT:** 3.8% over $200,000 MAGI single, $250,000 joint, $125,000 married filing separately.
+- **Loss limit:** $3,000 a year against other income.
+
+Figures come from IRS Rev. Proc. 2025-32 and IRS tax topics, checked November 2026.
+
+## Common mistakes
+
+- **Forgetting fees.** Buy fees raise basis. Sale fees cut proceeds.
+- **Calling the anniversary long-term.** Bought March 14, 2025 and sold March 14, 2026 is still short-term.
+- **Treating a swap as tax-free.** Coin for coin is a sale of the first coin.
+- **Claiming HIFO without records.** No unit-level records means FIFO.
+- **Skipping losing sales.** Losses offset gains and up to $3,000 of income.
+- **Mixing wallets.** Basis is tracked per wallet or account, so use the lots from the one you sold from.

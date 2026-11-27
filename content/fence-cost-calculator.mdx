@@ -1,0 +1,156 @@
+export const meta = {
+  title: 'Fence Cost Calculator: Posts, Pickets and Concrete',
+  description:
+    'Free fence cost calculator. Enter your runs and gates to get posts, rails, pickets or panels, bags of post concrete, and a low-to-high 2026 fence cost.',
+  h1: 'Fence Cost Calculator',
+  subhead:
+    'Posts, rails, pickets or panels, post concrete and a material cost range for any fence layout. It runs in your browser.',
+};
+
+export const faqs = [
+  {
+    q: 'How many fence posts do I need for 100 feet?',
+    a: 'Fourteen for a straight 100-foot run with posts no more than 8 feet apart. That is 13 bays, because 100 divided by 8 is 12.5 and you round up, plus one end post. At 6-foot spacing it is 18. Add one post for each gate, and share corner posts between runs instead of counting them twice.',
+  },
+  {
+    q: 'How far apart should fence posts be?',
+    a: 'Just under 8 feet for most wood fences. Family Handyman gives that as the rule of thumb to keep a fence from sagging, and 8-foot rails fit it. Go closer, around 6 feet, on windy sites or where your panels are 6 feet wide. Measure spacing center to center, and lay out gates first so they land between two posts.',
+  },
+  {
+    q: 'How many pickets are in an 8-foot fence section?',
+    a: 'Eighteen 1x6 pickets, if they butt tight for privacy. A 1x6 is 5.5 inches wide, and 96 inches divided by 5.5 is 17.5, so you round up to 18. With a 2-inch gap for a spaced fence, it drops to 13. Buy about 5% extra for split boards and the odd cut at corners and gates.',
+  },
+  {
+    q: 'How much does a wood fence cost per foot in 2026?',
+    a: 'Ergeon put a professionally installed wood fence at a typical $38 per linear foot in July 2026, with most jobs between $31 and $50. West Coast labor runs higher than the South. Materials alone run far less: 6-foot pine pickets cost $2 to $3 each, cedar $2 to $4 and redwood $5 to $10, per the same guide.',
+  },
+  {
+    q: 'How many bags of concrete do I need per fence post?',
+    a: 'About two and a half 50 lb bags of fast-setting mix for a 4x4 post in a 10-inch hole 30 inches deep, with 6 inches of gravel at the bottom. That is roughly 0.92 cubic feet of concrete. With 80 lb bags of standard mix, plan about 1.5 per hole. Bigger holes and 6x6 gate posts take more.',
+  },
+  {
+    q: 'Do I need to call 811 before I put in a fence?',
+    a: 'Yes. 811 is the free national call-before-you-dig service, and it lists installing fences as a project that needs it. Contact 811 a few business days before you dig so utilities can mark their lines. Hitting a gas or power line with an auger is dangerous and expensive.',
+  },
+  {
+    q: 'How much does a fence gate cost?',
+    a: 'Ergeon put a standard walk gate at $245 to $568 installed in July 2026, averaging $399. A driveway or double gate ran $483 to $1,007, averaging $735. This calculator adds walk-gate pricing to the pro-installed range for each gate you enter. Gate hardware and heavier gate posts are where cheap fence jobs cut corners.',
+  },
+  {
+    q: 'How many rails does a privacy fence need?',
+    a: 'Three 2x4 rails per bay, or two 2x6 rails, per Family Handyman, to carry the weight of a full privacy panel. The top and bottom rails keep pickets flat, and the middle one stops them from bowing. Each rail spans one bay, so a fence with 18 bays at three rails each needs 54 rails.',
+  },
+];
+
+export const sources = [
+  { label: 'Ergeon, wood fence costs (updated July 1, 2026): installed cost per foot, picket and gate prices', href: 'https://www.ergeon.com/blog/post/wood-fence-costs' },
+  { label: 'Family Handyman, How to build a privacy fence: post spacing, rails, gate widths', href: 'https://www.familyhandyman.com/project/build-a-privacy-fence/' },
+  { label: '811 Before You Dig: free service, contact a few business days ahead, fences included', href: 'https://811beforeyoudig.com/' },
+];
+
+## How to use this
+
+1. **Add one run per straight side.** Measure corner to corner in feet. Put each gate in the run where it sits.
+2. **Pick how the runs connect and your post spacing.** A fence that ends at the house on both sides is open. A fence all the way around is a closed loop.
+3. **Choose pickets or panels and enter your prices.** The big number is material cost. The pro-installed range sits under it.
+
+## The formula behind it
+
+1. **Fenced length.** Each run minus its gate openings.
+2. **Bays.** Fenced length divided by post spacing, rounded up.
+3. **Posts.** Bays plus one per run, plus one per gate. Then subtract the shared corners: one less than the number of runs for an open fence, one per run for a loop.
+4. **Rails.** Bays times rails per bay.
+5. **Pickets.** Fenced length in inches divided by picket width plus gap, plus 5%, rounded up.
+6. **Concrete.** The fence post concrete math for each hole, totaled and rounded up to whole bags.
+
+Worked example: runs of 40, 60 and 40 feet with one 4-foot gate make 136 feet of fence in 18 bays. That's 20 posts, 54 rails, 312 pickets and 50 bags of 50 lb fast-set. At the example prices, materials run $1,598 to $1,910.
+
+## Posts, pickets and concrete by fence length
+
+These are straight runs with no gates, posts no more than 8 feet apart, three rails per bay, 1x6 pickets butted tight, and 4x4 posts in 10-inch holes 30 inches deep.
+
+| Fence length | Bays | Posts | Rails | Pickets | 50 lb bags |
+| ------------ | ---: | ----: | ----: | ------: | ---------: |
+| 50 ft        |    7 |     8 |    21 |     115 |         20 |
+| 100 ft       |   13 |    14 |    39 |     230 |         35 |
+| 150 ft       |   19 |    20 |    57 |     344 |         50 |
+| 200 ft       |   25 |    26 |    75 |     459 |         64 |
+
+The post count is where people come up short. A 100-foot run is not 100 divided by 8, which is 12.5. You round the bays up to 13, then add the end post. Each corner post serves two runs, so don't count it twice, and each gate adds one.
+
+Spacing moves the count fast. The same 100 feet at 6-foot spacing takes 18 posts and 45 bags instead of 14 and 35. That's four more holes to dig and ten more bags to haul. For post concrete on its own, use the [fence post concrete calculator](/fence-post-concrete-calculator).
+
+<AdSlot variant="in-content" />
+
+## DIY vs hiring a crew: which one
+
+The gap between material and installed cost is the labor, and on a fence it's most of the bill.
+
+**DIY: the good.** On the example layout, materials run about $1,598 to $1,910. A crew would charge about $4,461 to $7,368 for the same fence and gate at Ergeon's 2026 rates. You keep the difference.
+
+**DIY: the bad.** Digging 20 holes by hand is the job. Rocky or clay soil can turn a weekend into two. You need a post-hole digger or a rented auger, a string line, a level and a helper. Posts set out of line show in every bay, and a gate post that leans will drag the gate within a season.
+
+**Hiring a crew: the good.** A crew digs with a power auger and sets posts fast and straight. Ask whether the quote covers the 811 locate, the permit and a warranty on sagging gates.
+
+**Hiring a crew: the bad.** You pay $31 to $50 a foot for wood in 2026, and more on the West Coast. Get the price per foot in writing with gates, old fence removal and haul-away listed separately.
+
+A split that works: hire someone to set posts, then hang rails and pickets yourself. Posts are the hard, skilled part.
+
+## What the defaults assume
+
+**Post spacing is a maximum.** The calculator divides each run into equal bays no wider than your spacing.
+
+**Gates sit between two posts.** If a gate lands mid-bay, add one post. Lay out gates before line posts.
+
+**Holes are 10 inches by 30 inches with 6 inches of gravel.** That suits a 4x4. Use deeper holes in cold climates, below your frost line, and larger ones for 6x6 posts.
+
+**Pickets get 5% spare** for splits and cuts at corners.
+
+**Prices are examples.** Posts at $15, rails at $6, panels at $75 and fast-set at $7 a bag are placeholders. Replace them with your store's prices. Picket ranges come from Ergeon's 2026 guide by wood type.
+
+**The installed range is wood fence.** Vinyl, chain link and metal price differently.
+
+## Layouts and settings by fence type
+
+| Fence type             | Post spacing | Rails per bay | Picket gap | Notes                       |
+| ---------------------- | ------------ | ------------- | ---------- | --------------------------- |
+| 6 ft wood privacy      | 8 ft         | 3             | 0 in       | Heaviest wind load          |
+| Spaced picket fence    | 8 ft         | 2 or 3        | 2 to 3 in  | Fewer pickets per bay       |
+| Pre-built panels       | Panel width  | Built in      | Built in   | One panel per bay           |
+| Windy or exposed site  | 6 ft         | 3             | 0 in       | More posts, less sag        |
+| Walk gate              | n/a          | n/a           | n/a        | 3 ft for people, 4 ft carts |
+
+Set panel spacing to the panel's actual width, not a round number. A 6-foot fence on an exposed hilltop catches wind like a sail. Tighter post spacing and a gravel-drained hole beat a bigger post alone.
+
+## Rules before you dig
+
+Rules were checked November 2026, and almost all of them are local.
+
+- **Call 811.** It's free. Contact them a few business days before you dig, and 811 lists fence installs as a project that needs it.
+- **Find your property line.** Use a survey or the corner pins, not the old fence. Building a few inches inside the line avoids disputes.
+- **Check zoning.** Your city sets height limits, setbacks and corner sight lines, and some require a permit for any fence.
+- **Check your HOA.** If you have one, get approval for height, style and color first.
+- **Pools need a barrier.** Pool fences follow separate code rules for height, gaps and self-closing gates. Ask your building department.
+- **Ask about post depth.** Some towns set a minimum hole depth.
+
+## Fence costs in 2026
+
+| Item                            | 2026 cost              |
+| ------------------------------- | ---------------------- |
+| Wood fence, installed           | $31–$50 per ft, typical $38 |
+| 6 ft pine picket                | $2–$3                  |
+| 6 ft cedar picket               | $2–$4                  |
+| 6 ft redwood picket             | $5–$10                 |
+| Walk gate, installed            | $245–$568, average $399 |
+| Driveway or double gate         | $483–$1,007, average $735 |
+
+Ergeon, July 2026. Prices run highest on the West Coast. Price posts, rails and concrete at your store, since lumber prices move month to month.
+
+## Common mistakes
+
+- **Dividing length by spacing and stopping.** Round bays up, then add the end post.
+- **Counting corner posts twice.** Each corner serves two runs.
+- **Skipping 811.** One cut line costs more than the whole fence.
+- **Trusting the old fence as the line.** Get a survey or find the pins.
+- **Light gate posts.** Use 6x6 or set them deeper. Gates sag first.
+- **Concrete flush with the soil.** Crown the top so water sheds away from the post.

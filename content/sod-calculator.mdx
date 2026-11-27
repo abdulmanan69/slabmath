@@ -3,7 +3,8 @@ export const meta = {
   description:
     'Free sod calculator. Enter lawn length and width to get the square feet of sod to order, the number of 16 x 24 slabs and the pallets you need, with cut waste.',
   h1: 'Sod Calculator',
-  subhead: 'Square feet, slabs and pallets of sod for a new lawn. Enter the lawn size and your farm’s pallet size.',
+  subhead:
+    'Square feet, slabs and pallets of sod for a new lawn, with waste for cuts. The math runs in your browser.',
 };
 
 export const faqs = [
@@ -19,17 +20,144 @@ export const faqs = [
     q: 'Can I lay sod over existing grass?',
     a: "No. The new roots need to touch bare soil. Laid over old grass, the sod sits on a mat of dying turf, dries out and fails to root. Strip the old grass with a sod cutter or kill it and rake it out, loosen the top few inches of soil, grade it smooth, and then lay the new sod.",
   },
+  {
+    q: 'How soon after delivery does sod need to be laid?',
+    a: 'Clemson Extension says sod generally must be laid within 48 hours of delivery, and sooner is better. Stacked on a pallet, it heats up and the grass starts to die. Keep it cool, shaded and moist until it goes down. Schedule delivery for the morning you plan to start, with the soil already prepped.',
+  },
+  {
+    q: 'How often should I water new sod?',
+    a: 'Right after you lay it, water until the soil is wet about 4 inches down. Without rain, water daily for the first week, then lightly at midday until the roots grab the soil. Once they do, water deeper and less often. Lift a corner to check: if it resists, the roots are taking hold.',
+  },
+  {
+    q: 'When can I mow new sod?',
+    a: 'Wait until it is firmly rooted and stays put when you tug a corner, usually a couple of weeks or more depending on the grass and weather. Then mow at the same height you would use on an established lawn. Keep foot traffic and heavy mowers off it until the roots hold.',
+  },
+  {
+    q: 'Is sod better than seed?',
+    a: 'Sod gives you an instant lawn and holds soil on slopes from day one. Seed costs far less but needs about two to three months of careful care before it fills in, per Clemson Extension, and weeds compete the whole time. Choose sod for speed, erosion control or a deadline. Choose seed for budget and patience.',
+  },
+  {
+    q: 'What is the best time of year to lay sod?',
+    a: 'For warm-season grasses like Bermuda, zoysia and St. Augustine, Clemson Extension says mid-to-late spring or fall works best. Summer sod can take heavy watering to survive the heat, and winter sod depends on the temperature. For cool-season lawns, ask your county extension office for your local window.',
+  },
 ];
 
-## How it works
+export const sources = [
+  { label: 'Clemson Cooperative Extension, HGIC Factsheet 1203, Lawn Establishment (updated February 2024)', href: 'https://hgic.clemson.edu/factsheet/lawn-establishment/' },
+  {
+    label: 'Southern Nevada Water Authority, AB 356 FAQ: Nonfunctional Turf Removal (July 15, 2024), posted by Boulder City, NV',
+    href: 'https://www.bcnv.org/DocumentCenter/View/14419/AB356-FAQ---Nonfunctional-Grass-REV-8152024-from-SNWA',
+  },
+  { label: 'Common Ground Alliance, 811 Before You Dig', href: 'https://811beforeyoudig.com/' },
+];
 
-Length times width gives the lawn area. The calculator adds your waste factor for cuts around beds and curves, then divides by the slab size and your pallet size, rounding up each time.
+## How to use this
 
-Slabs are figured at 16 x 24 inches, about 2.67 square feet each, which is a common size. Rolls come in other sizes, so if your farm ships rolls, go by the square-foot number and let them count.
+1. **Enter the lawn length and width in feet.** For an odd shape, split it into rectangles, run each, and add the square feet.
+2. **Pick a waste factor for cuts.** Use 5% for a simple rectangle and 10% for beds, trees and curves.
+3. **Enter your farm's pallet size.** Ask when you order. The big number is square feet to order. Pallets and slabs sit below it.
 
-## Tips
+## The formula behind it
 
-- **Lay it the day it arrives.** Sod stacked on a pallet heats up and dies fast.
-- **Stagger the seams** like brickwork, and butt the edges tight without overlapping.
-- **Roll it, then soak it.** A lawn roller presses roots into the soil. Water until the soil under the sod is wet.
-- **Stay off it** for about two weeks while it roots, and water daily unless it rains.
+Sod is sold by the square foot, the slab or the pallet.
+
+1. **Area.** Length times width, in square feet.
+2. **Waste.** Multiply by 1.05 for 5%, and round up to the whole square foot.
+3. **Slabs.** Divide by 2.67 square feet, the size of a 16 x 24 inch slab, and round up.
+4. **Pallets.** Divide by your farm's square feet per pallet and round up.
+
+Worked example with the defaults: a 30 x 20 foot lawn is 600 square feet. Add 5% and order 630 square feet. That's 237 slabs at 16 x 24 inches. At 450 square feet per pallet, it's 2 pallets, which holds 900 square feet. If the farm sells partial pallets, buy by the square foot and save 270 square feet of sod you don't need.
+
+## Sod by lawn size
+
+| Lawn area   | Order at 5% | Order at 10% | Pallets (450 sq ft, 5%) | 16 x 24 slabs (5%) |
+| ----------- | ----------: | -----------: | ----------------------: | -----------------: |
+| 500 sq ft   |         525 |          550 |                       2 |                197 |
+| 600 sq ft   |         630 |          660 |                       2 |                237 |
+| 1,000 sq ft |       1,050 |        1,100 |                       3 |                394 |
+| 2,000 sq ft |       2,100 |        2,200 |                       5 |                788 |
+| 5,000 sq ft |       5,250 |        5,500 |                      12 |              1,969 |
+
+Pallets are where rounding bites. The 600 square foot lawn needs 630 square feet, but two full pallets carry 900. Ask whether the farm sells by the square foot or will build a partial pallet.
+
+Pallet sizes vary by farm and grass type, so the pallet column only holds at 450. Enter your farm's number and the calculator redoes it.
+
+A pallet of fresh sod is heavy. Ask the farm what a pallet weighs before you plan to haul it in a pickup or on a trailer.
+
+<AdSlot variant="in-content" />
+
+## Sod vs seed: which one
+
+The real question is time versus money.
+
+**Sod: the good.** You get a finished-looking lawn the day you lay it. It holds soil on slopes and bare ground right away, which seed can't. Weeds have little room to start, and you can use the lawn in weeks instead of months.
+
+**Sod: the bad.** It costs much more per square foot than seed, and it's heavy, perishable work. Clemson Extension says it generally must be laid within 48 hours of delivery. It needs daily water for the first week or more. Your grass choice is limited to what local farms grow.
+
+**Seed: the good.** The material costs a fraction of sod. You can pick from more grass varieties and blends, and a light seeding over a thin lawn is cheap. Seed roots where it sprouts, so there are no seams.
+
+**Seed: the bad.** Clemson Extension says a seeded lawn needs about two to three months of careful care. Rain washes seed off slopes, birds eat it, and weeds fight for every inch. Timing windows are narrow.
+
+Pick sod for slopes, a deadline, a high-traffic yard or a home sale. Pick seed for a big area, a tight budget, or overseeding a thin lawn.
+
+## What the defaults assume
+
+**5% waste.** That covers cuts along edges and a few torn pieces on a simple rectangle. Use 10% for beds, trees and curves, and 15% for narrow strips.
+
+**450 square feet per pallet.** It's a common size, not a standard. Get your farm's real number.
+
+**16 x 24 inch slabs.** That's about 2.67 square feet each. Rolls and big rolls come in other sizes, so if your farm ships rolls, order by square feet and let them count.
+
+**A flat rectangle.** Slopes have more surface than the flat measurement shows. Measure along the ground on a slope, not across the air.
+
+**Bare, prepped soil.** The calculator doesn't add soil or compost. Clemson Extension works fertilizer and lime into the top 4 to 6 inches before sod goes down.
+
+## Waste by yard type
+
+| Yard                                 | Waste |
+| ------------------------------------ | ----: |
+| Simple rectangle, few obstacles      |    5% |
+| Beds, trees and curved edges         |   10% |
+| Narrow strips along walks or drives  |   15% |
+| Slopes that need staking             |   10% |
+| Patching bare spots                  |   10% |
+
+The more edges your yard has, the more you cut. A rectangle loses a sliver at each side. A yard full of round beds loses a piece at every curve.
+
+On slopes, lay pieces across the grade and pin them so they don't slide before they root. Pinning doesn't change the count, but the staggered rows add cuts at both ends.
+
+Leftover sod isn't wasted. Use it to patch thin spots or bare corners while it's still fresh. It won't survive a week sitting on the driveway.
+
+## Rules that apply
+
+**Water restrictions.** Many water utilities limit lawn watering by day or time. New sod needs daily water at first, so check whether your utility allows extra watering for new landscapes before you schedule delivery.
+
+**Nevada's turf law.** Nevada's AB 356, passed in 2021, bars Colorado River water delivered by Southern Nevada Water Authority members from irrigating nonfunctional turf starting January 1, 2027. It doesn't apply to single-family homes, but it does reach HOA-managed grass with no recreational use. Don't plan new decorative turf there.
+
+**Before you till.** Call 811 a few business days before you dig or till. The service is free.
+
+**HOAs.** Some HOAs require turf or limit it. Read your rules before you pick a grass or rip one out.
+
+## Numbers to know
+
+| Item                                  | Number          |
+| ------------------------------------- | --------------- |
+| 16 x 24 in slab                       | 2.67 sq ft      |
+| Default pallet                        | 450 sq ft       |
+| Lay after delivery                    | within 48 hours |
+| Soil prep depth                       | 4 to 6 in       |
+| First watering depth                  | about 4 in      |
+| SNWA grass-removal rebate (July 2024) | up to $3 per sq ft |
+
+The timing and depth figures come from Clemson Extension's lawn establishment factsheet. The rebate is the Water Smart Landscapes figure quoted in SNWA's July 2024 AB 356 FAQ. Check the current rate before you count on it.
+
+Sod prices vary by grass type, farm and season. Ask for a delivered price per square foot.
+
+## Common mistakes
+
+- **Ordering by the pallet without asking its size.** That's how lawns end up a strip short.
+- **Laying sod over old grass.** The roots never reach soil.
+- **Stretching pieces to close gaps.** Sod shrinks as it dries, and the gaps come back.
+- **Lining up the seams.** Stagger them like brickwork.
+- **Skipping the roller.** Air pockets under sod dry out and die.
+- **Watering lightly and often for weeks.** Once roots grab, water deeper and less often.

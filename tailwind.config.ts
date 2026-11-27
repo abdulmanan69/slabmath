@@ -3,7 +3,13 @@ import type { Config } from 'tailwindcss';
 const v = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
 
 const config: Config = {
-  content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}', './content/**/*.mdx', './mdx-components.tsx'],
+  content: [
+    './app/**/*.{ts,tsx}',
+    './components/**/*.{ts,tsx}',
+    './tools/**/*.{ts,tsx}',
+    './content/**/*.mdx',
+    './mdx-components.tsx',
+  ],
   theme: {
     screens: {
       sm: '480px',

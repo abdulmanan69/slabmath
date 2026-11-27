@@ -1,0 +1,163 @@
+export const meta = {
+  title: 'HSA Contribution Calculator 2026: Limit and Room Left',
+  description:
+    'Free HSA contribution calculator for 2026. Get your limit by coverage, age 55+ catch-up and months eligible, minus employer money, and the room left to add.',
+  h1: 'HSA Contribution Calculator',
+  subhead:
+    'Get your 2026 HSA limit, prorated by month, and the room left after employer money. It runs in your browser, so nothing is sent.',
+  dataYear: 2026,
+};
+
+export const faqs = [
+  {
+    q: "What is the HSA contribution limit for 2026?",
+    a: "The 2026 limit is $4,400 for self-only HDHP coverage and $8,750 for family coverage, per IRS Revenue Procedure 2025-19. If you're 55 or older by December 31, add $1,000. The limit covers all money going in, yours and your employer's, and it shrinks by month if you weren't eligible for the whole year.",
+  },
+  {
+    q: "How does the HSA catch-up contribution work?",
+    a: "If you're an eligible individual and turn 55 by the end of 2026, your limit rises by $1,000. The amount is fixed by statute and isn't indexed. It's prorated by month like the base limit unless you use the last-month rule. Married couples who are both 55 or older each put their own $1,000 into their own HSA.",
+  },
+  {
+    q: "What is the HSA last-month rule?",
+    a: "If you're HSA-eligible on December 1, you're treated as eligible for the whole year, so you can contribute the full 2026 limit even if your HDHP started late. The price is a testing period: you have to stay eligible through December 31, 2027. Fail it and the extra amount becomes taxable income plus a 10% additional tax.",
+  },
+  {
+    q: "What happens if I fail the HSA testing period?",
+    a: "The part of your contribution that the last-month rule allowed, beyond your month-by-month limit, is added to your income for the year you stop being eligible. You also owe a 10% additional tax on it, a rule that still applies in 2026. The statute waives both if you lose eligibility because of death or disability. Starting Medicare or switching to a non-HDHP plan counts as failing.",
+  },
+  {
+    q: "Do employer contributions count toward my HSA limit?",
+    a: "Yes. Employer deposits and pre-tax payroll deposits through a cafeteria plan count toward the same 2026 limit as money you put in yourself. If your employer puts $1,000 into a self-only HSA, you can add $3,400 more for 2026. The employer amount shows on your Form W-2 in box 12 with code W.",
+  },
+  {
+    q: "What if I contribute too much to my HSA?",
+    a: "In 2026, as before, an excess contribution that stays in the account owes a 6% excise tax every year it remains. Withdraw the excess and its earnings by your tax return due date, extensions included, and the excise tax doesn't apply. Report the earnings as other income. Miss that and you may be able to count it toward a later year's limit.",
+  },
+  {
+    q: "When is the deadline for 2026 HSA contributions?",
+    a: "You can make 2026 contributions until the federal tax filing deadline, April 15, 2027. IRS Publication 969 sets the same pattern every year: contributions for a tax year run through April 15 of the following year. Payroll deposits stop when the last 2026 paycheck runs, so anything after that goes in directly and you deduct it on your return.",
+  },
+  {
+    q: "Can I contribute to an HSA after I enroll in Medicare?",
+    a: "No. Starting with the first month you're enrolled in Medicare, your HSA contribution limit is zero. Count only the months before enrollment as eligible months in this calculator. You can still spend the money already in the account tax-free on qualified medical expenses, and after 65 non-medical withdrawals owe income tax but, under 2026 rules, no 20% additional tax.",
+  },
+];
+
+export const sources = [
+  { label: 'IRS Rev. Proc. 2025-19: 2026 HSA contribution limits', href: 'https://www.irs.gov/pub/irs-drop/rp-25-19.pdf' },
+  { label: '26 U.S.C. 223: monthly limitation, catch-up, last-month rule, testing period, married individuals', href: 'https://uscode.house.gov/us/usc/119-121/t26/s223/' },
+  { label: 'IRS Publication 969: HSA contribution rules and deadlines', href: 'https://www.irs.gov/publications/p969' },
+  { label: 'IRS Notice 2026-5: HSA eligibility changes for 2026', href: 'https://www.irs.gov/pub/irs-drop/n-26-05.pdf' },
+  { label: 'IRS Publication 15-B (2026): employer HSA contributions', href: 'https://www.irs.gov/publications/p15b' },
+];
+
+## How to use this
+
+1. **Pick your coverage and age.** Family means your HDHP covers anyone besides you. Turning 55 by December 31, 2026 adds the catch-up.
+2. **Enter your months of eligibility.** Count each month you had HSA-eligible coverage on the 1st. Started mid-year? Choose whether to use the last-month rule.
+3. **Enter what's already in.** Employer deposits plus your own. The big number is what you can still add for 2026.
+
+## The formula behind it
+
+1. **Annual amount.** $4,400 self-only or $8,750 family, plus $1,000 if you're 55 or older.
+2. **Monthly limit.** One-twelfth of the annual amount.
+3. **Your limit.** The monthly limit times the months you were eligible on the 1st. Under the last-month rule, eligibility on December 1 counts as 12 months.
+4. **Room left.** Your limit minus employer and personal contributions.
+
+Worked example with the defaults: self-only, under 55, eligible all 12 months. The limit is $4,400. Your employer put in $500 and you put in $2,000, so $2,500 is in. You can add $1,900 more, or $950 a paycheck over two paychecks. Start coverage June 1 instead and you get 7 months: $4,400 × 7 ÷ 12 = $2,566.67.
+
+## 2026 HSA limits by months eligible
+
+| Months eligible | Self-only | Family | Self-only, 55+ | Family, 55+ |
+| ---: | ---: | ---: | ---: | ---: |
+| 12 | $4,400 | $8,750 | $5,400 | $9,750 |
+| 9 | $3,300 | $6,562.50 | $4,050 | $7,312.50 |
+| 6 | $2,200 | $4,375 | $2,700 | $4,875 |
+| 3 | $1,100 | $2,187.50 | $1,350 | $2,437.50 |
+| 1 | $366.67 | $729.17 | $450 | $812.50 |
+
+These are prorated limits without the last-month rule. The catch-up prorates too, because the statute builds it into the monthly limit.
+
+Eligibility is tested on the first day of each month. Coverage that starts on March 15 makes you eligible from April, not March. Coverage that ends mid-month still counts for that month if you were eligible on the 1st.
+
+The limit is the total that can go in from every source. Your payroll deposits, direct deposits and your employer's money all share it. That's why the calculator subtracts the employer amount before telling you what's left.
+
+If your coverage changed between self-only and family during the year, figure each month at its own rate and add them up.
+
+<AdSlot variant="in-content" />
+
+## Prorate or use the last-month rule: which one
+
+This choice only matters if your HSA eligibility started after January.
+
+**Prorating: the good.** No strings. You contribute for the months you were actually eligible, and nothing can come back to bite you.
+
+**Prorating: the bad.** A late start means a small limit. Coverage starting in October gets you three months: $1,100 self-only.
+
+**The last-month rule: the good.** If you're eligible on December 1, 2026, you can contribute the full $4,400 or $8,750 even with one month of coverage. That's the fastest way to fill the account.
+
+**The last-month rule: the bad.** You sign up for a testing period through December 31, 2027. Lose eligibility during it for any reason other than death or disability, and the extra amount becomes taxable income plus a 10% additional tax. A job change to a non-HDHP plan or starting Medicare can trigger it.
+
+Use the last-month rule when you're confident you'll stay on an HSA-eligible plan through all of 2027. If a job change, a move or Medicare is on the horizon, prorate.
+
+## What the calculator assumes
+
+**One coverage tier for every eligible month.** If you switched tiers, run each part separately and add the limits.
+
+**Employer money means the employer's own deposits.** Put your payroll deposits in the second box. Both count against the same limit.
+
+**A 100% share of the family limit.** Married with family coverage and two HSAs? The statute splits the family base limit 50/50 unless you agree otherwise. Enter your share.
+
+**Medicare months excluded.** Count only months before enrollment.
+
+**Per-paycheck amounts round down** to the cent, so you won't land over the limit.
+
+## Limits by situation
+
+| Situation | 2026 limit |
+| --- | --- |
+| Self-only all year, under 55 | $4,400 |
+| Family all year, both spouses under 55 | $8,750 total |
+| Family all year, you 55 or older | $9,750 |
+| Self-only starting July 1, prorated | $2,200 |
+| Self-only starting July 1, last-month rule | $4,400 plus a testing period |
+| Self-only, age 65, Medicare starts in May | $1,800 |
+
+The Medicare row counts January through April, four months at the 55+ rate: $5,400 × 4 ÷ 12. For married couples, both 55 or older with family coverage, the $8,750 base splits between your HSAs, and each of you adds a $1,000 catch-up to your own account.
+
+## 2026 rules that apply
+
+**Limits.** $4,400 self-only and $8,750 family, from IRS Rev. Proc. 2025-19. The $1,000 catch-up is set in 26 U.S.C. 223(b)(3).
+
+**Monthly test.** The annual limit is the sum of monthly limits, each one-twelfth of the annual amount, for months you're eligible on the 1st.
+
+**Last-month rule.** Eligible on December 1 means eligible all year. The testing period runs 12 months after that December.
+
+**Married couples.** If either spouse has family coverage, both are treated as having it, and the family limit splits equally unless you agree on another split.
+
+**2025 law changes.** For 2026, bronze and catastrophic Exchange plans count as HDHPs, and direct primary care up to $150 a month no longer blocks contributions (IRS Notice 2026-5).
+
+This is an estimate, not tax advice.
+
+## 2026 numbers to know
+
+Every figure here applies to tax year 2026, including contributions for 2026 that you make in early 2027.
+
+- **Self-only limit:** $4,400, employer money included.
+- **Family limit:** $8,750, shared between spouses.
+- **Catch-up at 55:** $1,000, not indexed for inflation.
+- **HDHP minimum deductible:** $1,700 self-only, $3,400 family.
+- **HDHP out-of-pocket max:** $8,500 self-only, $17,000 family.
+- **Direct primary care fee cap:** $150 a month, $300 for more than one person.
+- **Testing period additional tax:** 10% of the amount added to income.
+- **Excess contribution excise tax:** 6% for each year the excess stays.
+- **Deadline for 2026 contributions:** April 15, 2027.
+
+## Common mistakes
+
+- **Forgetting the employer's deposit.** It uses up your limit first.
+- **Counting a partial month.** You need eligibility on the 1st.
+- **Using the last-month rule before a job change.** Failing the testing period costs income tax plus 10%.
+- **Both spouses taking the full family limit.** It's one $8,750 limit to share.
+- **Putting a spouse's catch-up in your HSA.** Each catch-up goes in its owner's account.
+- **Contributing after Medicare starts.** Your limit is zero from that month on.

@@ -6,7 +6,7 @@
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { SITE, TOOLS } from '../lib/site';
+import { SITE, LIVE_TOOLS, liveClusters } from '../lib/site';
 
 const OUT = join(process.cwd(), 'public', 'og');
 mkdirSync(OUT, { recursive: true });
@@ -38,8 +38,9 @@ function svg(title: string, subtitle: string): string {
   <rect width="1200" height="630" fill="#111827"/>
   <rect y="598" width="1200" height="32" fill="#C2410C"/>
   <g transform="translate(80 70)">
-    <rect x="0" y="34" width="56" height="20" rx="3" fill="#C2410C"/>
-    <rect x="8" y="8" width="40" height="20" rx="3" fill="#FFFFFF"/>
+    <rect x="0" y="14" width="56" height="42" rx="4" fill="#C2410C"/>
+    <path d="M0 28h56M0 42h56" stroke="#111827" stroke-width="4"/>
+    <rect x="12" y="0" width="32" height="14" rx="3" fill="#FFFFFF"/>
     <text x="76" y="50" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">${esc(SITE.name)}</text>
   </g>
   ${titleLines
@@ -54,14 +55,15 @@ function svg(title: string, subtitle: string): string {
         `<text x="80" y="${subY + i * 46}" font-family="Arial, Helvetica, sans-serif" font-size="36" fill="#D1D5DB">${esc(l)}</text>`,
     )
     .join('\n  ')}
-  <text x="80" y="560" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#FB923C">slabmath.com · free, no sign-up</text>
+  <text x="80" y="560" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#FB923C">toolcrate.cloud · free, no sign-up</text>
 </svg>`;
 }
 
 const jobs: { name: string; title: string; subtitle: string }[] = [
-  { name: 'home', title: 'Material calculators you can order from', subtitle: 'Concrete, gravel, pavers, sod, mulch, paint, tile and drywall.' },
+  { name: 'home', title: 'Free calculators that show their math', subtitle: 'Home projects, solar, debt, pay and taxes, rentals, insurance, trucking, invoices.' },
   { name: 'default', title: SITE.name, subtitle: SITE.tagline },
-  ...TOOLS.filter((t) => t.status !== 'stub').map((t) => ({ name: t.slug, title: t.name, subtitle: t.blurb })),
+  ...liveClusters().map((c) => ({ name: `hub-${c.slug}`, title: `${c.name} Calculators`, subtitle: c.blurb })),
+  ...LIVE_TOOLS.map((t) => ({ name: t.slug, title: t.name, subtitle: t.blurb })),
 ];
 
 for (const j of jobs) {

@@ -1,0 +1,102 @@
+export const meta = {
+  title: 'Trucking Calculators: Cost Per Mile, Fuel & Freight Rate',
+  description:
+    'Free trucking calculators for owner-operators: cost per mile, break-even rate, fuel surcharge per mile and freight rate profit with deadhead and accessorials.',
+  h1: 'Trucking Calculators',
+  subhead: 'Cost per mile, fuel surcharge and load profit for owner-operators and small fleets. Every number runs in your browser.',
+};
+
+export const faqs = [
+  {
+    q: 'Which trucking calculator should I use first?',
+    a: 'The cost per mile calculator. Every other number on this page gets measured against it. Until you know what a mile costs you, with your own pay included, you can’t tell a good load from a bad one. Enter 3 months of bills and miles once, then reuse the result in the freight rate calculator for every offer.',
+  },
+  {
+    q: 'What diesel price do these calculators use?',
+    a: 'The default is the EIA weekly U.S. average retail price for No. 2 diesel. For the week of November 23, 2026, it was $5.695 a gallon, all taxes included. It’s an editable input in every tool. Replace it with what you pay at the pump for cost per mile, and with your contract’s index for fuel surcharge.',
+  },
+  {
+    q: 'Do these calculators work for small fleets?',
+    a: 'Yes. Run the cost per mile calculator once per truck, with hired driver pay per mile instead of your own pay. Put shared costs like office, insurance and software into each truck’s fixed costs as a share. Then use each truck’s number in the freight rate calculator, because a newer truck and an older one rarely cost the same.',
+  },
+  {
+    q: 'Is my data saved or sent anywhere?',
+    a: 'No. The math runs in your browser, and nothing you type is sent to a server. That means your truck payment, insurance and rates stay on your device. Use the copy button to paste a result into a text or email, or print the page for your records. Refreshing the page resets it to the defaults.',
+  },
+];
+
+## Start with cost per mile
+
+Every trucking decision comes back to one number: what it costs you to turn the wheels one mile. Brokers quote rates per loaded mile. Shippers pay fuel per loaded mile. Your truck payment, insurance and diesel bill don’t care which miles were loaded. If you don’t know your own cost per mile, every rate is a guess.
+
+These three calculators work as a set. Run them in order the first time, then use whichever one fits the question in front of you.
+
+| Your question                                    | Use this                       |
+| ------------------------------------------------ | ------------------------------ |
+| What does my truck cost to run, per mile?        | Cost per mile calculator       |
+| What’s the lowest rate I can take?               | Cost per mile calculator       |
+| What should I quote to make a margin?            | Cost per mile calculator       |
+| How much fuel surcharge do I bill on this load?  | Fuel surcharge calculator      |
+| Does my percent schedule pay enough for fuel?    | Fuel surcharge calculator      |
+| Is this load worth taking?                       | Freight rate calculator        |
+| What does deadhead do to this rate?              | Freight rate calculator        |
+| What should I counter at?                        | Freight rate calculator        |
+
+## Cost per mile: your floor and your quote
+
+The [trucking cost per mile calculator](/trucking-cost-per-mile-calculator) takes a month of fixed bills and turns them into dollars per mile. That means truck and trailer payments, insurance, permits, ELD and parking. Then it adds fuel, maintenance, tires, tolls and driver pay.
+
+It returns three numbers. **Cost per mile** covers every mile the truck runs. **Break-even per loaded mile** is the lowest rate that covers that cost once you account for empty miles. **Target rate** is the break-even with your profit margin on top. Quote the target. Treat the break-even as the line you don’t cross.
+
+Put your own pay in as a cost. If you leave it out, the calculator tells you what the truck costs, not what you need. That’s useful for a slow week, when a cheap load might beat sitting. It’s not a number to build a business on.
+
+Use a 3-month average of miles. One good month spreads fixed costs thin and makes every rate look fine.
+
+## Fuel surcharge: what you bill for diesel
+
+The [fuel surcharge calculator](/fuel-surcharge-calculator) uses the standard formula. Current diesel minus the base price, divided by the MPG in the schedule. Multiply by loaded miles for the load. With the EIA average of $5.695 for the week of November 23, 2026, a $1.25 base and 6 MPG, that’s $0.741 a mile.
+
+Use it three ways:
+
+1. **To bill a contract load.** Enter the schedule’s base, MPG and index week.
+2. **To check a percent-of-linehaul schedule.** Enter the percent, and it shows how far the schedule lands above or below the formula, in dollars.
+3. **To back fuel out of an all-in spot rate.** Subtract the surcharge from the offer to see the real linehaul.
+
+The base and MPG in the schedule move the surcharge as much as diesel does. Raising the schedule from 6 to 7 MPG cuts the surcharge by about 14% at any price. Read those two numbers before you sign.
+
+## Freight rate: is this load worth it
+
+The [freight rate calculator](/freight-rate-calculator) takes one offer and tells you what you keep. Enter loaded miles, deadhead, the rate or flat amount, fuel surcharge and accessorials like extra stops and detention. Then enter your cost per mile from the first calculator.
+
+It returns **revenue per loaded mile**, the number brokers talk about, and **revenue per all-in mile**, the one that pays your bills. It also gives the profit on the load and the break-even linehaul to counter with. Lumper and other reimbursements go on the invoice but stay out of profit, because they’re money in and money out.
+
+The all-in number is the one to compare. A $3.59 loaded-mile load with 75 empty miles pays $3.12 per mile driven. Push the deadhead to 250 miles and it drops to $2.39, with the same broker and the same rate confirmation.
+
+## How the three fit together
+
+Here is the order that works for most owner-operators.
+
+1. **Once a quarter,** update the cost per mile calculator with fresh bills and miles. Write down the break-even and target.
+2. **Every week,** check the EIA diesel price and update your surcharge. Some schedules use last week’s index, so match your contract.
+3. **On every offer,** run the freight rate calculator with your cost per mile. Counter at the target or better, or pass.
+
+Small fleets do the same thing per truck. A paid-off truck and a new one with a payment don’t share a cost per mile, so they shouldn’t share a minimum rate.
+
+## Figures these tools use
+
+The diesel default comes from the U.S. Energy Information Administration’s weekly series for U.S. No. 2 diesel retail prices. For the week of November 23, 2026, that was $5.695 a gallon, $1.864 above a year earlier. Regional prices that week ran from $5.294 on the Gulf Coast to $7.436 in California, so update the input for where you fuel.
+
+The copy also cites federal rules, checked for 2026. Hours of service under 49 CFR 395.3 allow 11 hours of driving inside a 14-hour window. Under 49 CFR 371.3, broker records are kept 3 years, and each party may review them. The IRS special per diem rate for transportation workers is $80 a day in the continental U.S. for travel from October 1, 2026. Drivers under DOT hours-of-service rules deduct 80% of it. Form 2290 heavy vehicle use tax is $550 for an 80,000-pound truck for July 2026 through June 2027.
+
+## After the load: getting paid
+
+A profitable load only counts once the money lands. Build the invoice with the [free invoice generator](/invoice-generator), with linehaul, fuel and accessorials on separate lines so nothing gets disputed. If a broker or shipper pays late, the [late fee calculator](/late-fee-calculator) works out what you can add under your terms.
+
+## Mistakes that cost the most
+
+- **Quoting without a cost per mile.** You’ll find out which loads lost money at tax time.
+- **Leaving your own pay out of costs.** The truck will look profitable while you go broke.
+- **Comparing loaded-mile rates.** Deadhead decides which offer pays more.
+- **Accepting an all-in rate without backing out fuel.** You can’t see the real linehaul.
+- **Using last year’s diesel price.** Fuel moves weekly. Your numbers should too.
+- **Skipping detention terms.** If it’s not on the rate confirmation, it won’t be on the check.

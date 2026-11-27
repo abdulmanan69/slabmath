@@ -14,7 +14,6 @@ import {
   pavers,
   sod,
   tile,
-  cubicYards,
   type PostSize,
 } from '@/lib/tools';
 
@@ -398,20 +397,4 @@ export const CONFIGS: Record<string, SimpleConfig> = {
     },
   },
 
-  'cubic-yard-calculator': {
-    title: 'Cubic yards',
-    fields: [
-      lengthField(),
-      widthField(),
-      { kind: 'number', id: 'depth', label: 'Depth', unit: 'in', unitSpoken: 'inches', default: '4', rule: 'positive' },
-    ],
-    compute: (v) => {
-      const r = cubicYards(n(v.length), n(v.width), n(v.depth));
-      return {
-        hero: { label: 'Cubic yards', value: fmtYd(r.cuYdOrder), unit: 'yd³' },
-        stats: [{ label: 'Exact', value: `${fmt(r.cuYd, 3)} yd³`, sub: `${fmt(r.cuFt, 1)} cu ft` }],
-        summary: `That's ${fmtYd(r.cuYd)} cubic yards before waste.`,
-      };
-    },
-  },
 };

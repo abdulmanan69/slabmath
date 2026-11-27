@@ -1,0 +1,193 @@
+export const meta = {
+  title: 'Paycheck Tax Calculator 2026: Take-Home Pay by State',
+  description:
+    'Free paycheck tax calculator for 2026. See take-home pay after federal income tax, Social Security, Medicare, state tax, 401(k) and pre-tax health deductions.',
+  h1: 'Paycheck Tax Calculator',
+  subhead:
+    'See take-home pay per check after 2026 federal, Social Security, Medicare and state taxes. Everything runs in your browser.',
+  dataYear: 2026,
+};
+
+export const faqs = [
+  {
+    q: 'How much tax comes out of a $2,500 paycheck?',
+    a: 'Paid every two weeks as a single filer in Illinois, with $150 to a 401(k) and $100 to pre-tax health, taxes take $481.13 a check in 2026. That is $186.15 federal income tax, $148.80 Social Security, $34.80 Medicare and $111.38 Illinois tax. Your $250 of deductions comes out too, so you take home $1,768.87.',
+  },
+  {
+    q: 'What is the Social Security wage base for 2026?',
+    a: 'It is $184,500. You pay 6.2% Social Security tax on wages up to that amount in 2026, a maximum of $11,439. Past it, Social Security withholding stops for the rest of the year. Medicare has no cap: 1.45% applies to every dollar, plus 0.9% Additional Medicare once your employer has paid you more than $200,000.',
+  },
+  {
+    q: 'What is the 2026 standard deduction?',
+    a: 'For 2026 it is $16,100 for single filers and married filing separately, $32,200 for married couples filing jointly and $24,150 for heads of household, per IRS Rev. Proc. 2025-32. The calculator subtracts it from your yearly pay before it applies the 2026 brackets. If you itemize, your real federal tax can come in lower than the estimate.',
+  },
+  {
+    q: 'Does a 401(k) contribution lower Social Security and Medicare tax?',
+    a: 'No. A traditional 401(k) or 403(b) contribution cuts federal income tax, and the calculator takes it out of state wages too, but Social Security and Medicare still apply to that money. Section 125 deductions, like pre-tax health premiums or an FSA or HSA through payroll, cut income tax and payroll tax both. Roth contributions cut neither one.',
+  },
+  {
+    q: 'What are the 2026 federal tax brackets for single filers?',
+    a: 'For 2026, single filers pay 10% on taxable income up to $12,400, 12% to $50,400, 22% to $105,700, 24% to $201,775, 32% to $256,225, 35% to $640,600 and 37% above that. Those are taxable-income figures, after the $16,100 standard deduction. Only the dollars inside each band pay that band rate.',
+  },
+  {
+    q: 'Why is my actual withholding different from this estimate?',
+    a: 'Your employer uses IRS Publication 15-T and your W-4. This calculator runs a simpler annual estimate on the 2026 brackets. Dependent credits, extra withholding you asked for, the multiple-jobs box, bonus checks and itemized deductions all move the real number. Use the estimate to plan, then compare it with one real pay stub and adjust your W-4 if needed.',
+  },
+  {
+    q: 'Which states have no income tax on wages?',
+    a: 'In this calculator, Alaska, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington and Wyoming show $0 state tax, each checked on a state site for 2026. Washington taxes some capital gains, not wages. Florida is not built in yet, so pick it and enter the rate you confirm with the Florida Department of Revenue.',
+  },
+  {
+    q: 'How do I find my state tax rate if it is not built in?',
+    a: 'Divide last year’s state income tax, from your return, by your wages. That effective rate goes in the rate box, and it beats a top bracket rate because it already reflects your deductions. For official 2026 withholding tables, reach your state revenue department through the IRS list of state government websites. States with several brackets need that number.',
+  },
+];
+
+export const sources = [
+  { label: 'IRS Rev. Proc. 2025-32: 2026 tax rate tables and standard deduction', href: 'https://www.irs.gov/pub/irs-drop/rp-25-32.pdf' },
+  { label: 'Social Security Administration, 2026 COLA Fact Sheet: $184,500 maximum taxable earnings, 6.2% and 1.45% rates', href: 'https://www.ssa.gov/news/en/cola/factsheets/2026.html' },
+  { label: 'IRS Topic no. 560, Additional Medicare Tax', href: 'https://www.irs.gov/taxtopics/tc560' },
+  { label: 'IRS, State government websites (state tax agency directory)', href: 'https://www.irs.gov/businesses/small-businesses-self-employed/state-government-websites' },
+  { label: 'Illinois DOR, IL-700-T withholding tables effective January 1, 2026', href: 'https://tax.illinois.gov/forms/withholding/currentyear/il-700-t-withholding-guide-tables.html' },
+  { label: 'Arizona Revised Statutes 43-1011', href: 'https://www.azleg.gov/ars/43/01011.01.htm' },
+  { label: 'Colorado DOR, DR 1098, 2026 withholding worksheet', href: 'https://tax.colorado.gov/sites/default/files/documents/DR_1098_Colorado_Withholding_Worksheet_for_Employees.pdf' },
+  { label: 'Georgia DOR, Important tax updates (2026 rate)', href: 'https://dor.georgia.gov/taxes/important-tax-updates' },
+  { label: 'Indiana DOR, Rates, fees and penalties', href: 'https://www.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties/' },
+  { label: 'Iowa Department of Revenue, 2026 individual income tax rate', href: 'https://revenue.iowa.gov/press-release/2025-10-21/idr-announces-2026-individual-income-tax-and-interest-rates' },
+  { label: 'Kentucky DOR, 2026 Withholding Formula', href: 'https://revenue.ky.gov/Forms/2026%20Withholding%20Formula.pdf' },
+  { label: 'Louisiana DOR, Revenue Information Bulletin 25-012', href: 'https://dam.ldr.la.gov/lawspolicies/RIB-25-012-Louisiana-Individual-Income-Tax-Reform-1.pdf' },
+  { label: 'Massachusetts DOR, Tax rates', href: 'https://www.mass.gov/info-details/tax-rates' },
+  { label: 'Michigan Treasury, 4.25% rate for the 2026 tax year', href: 'https://www.michigan.gov/treasury/reference/taxpayer-notices/2026/04/15/425-income-tax-rate-for-individuals-and-fiduciaries-in-2026-tax-year' },
+  { label: 'Mississippi DOR, Tax rates', href: 'https://www.dor.ms.gov/individual/tax-rates' },
+  { label: 'North Carolina DOR, Tax rate schedules', href: 'https://www.ncdor.gov/taxes-forms/individual-income-tax/tax-rate-schedules' },
+  { label: 'Ohio Department of Taxation, 2026 IT 1040 booklet (draft)', href: 'https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/DRAFTS/2026/it1040-booklet-draft.pdf' },
+  { label: 'Pennsylvania DOR, Current tax rates', href: 'https://www.pa.gov/agencies/revenue/resources/tax-rates' },
+  { label: 'Utah State Tax Commission, Pub 14 withholding schedules', href: 'https://tax.utah.gov/forms-pubs/pub-14/' },
+  { label: 'Nevada Department of Taxation, Income tax in Nevada', href: 'https://tax.nv.gov/about-nevada-department-of-taxation/income-tax-in-nevada/' },
+  { label: 'Washington DOR, Income tax', href: 'https://dor.wa.gov/taxes-rates/income-tax' },
+  { label: 'New Hampshire DRA, Interest and Dividends Tax', href: 'https://www.revenue.nh.gov/taxes-glance/interest-dividends-tax' },
+  { label: 'South Dakota DOR, Individual taxes', href: 'https://dor.sd.gov/individuals/taxes/' },
+  { label: 'Tennessee DOR, GEN-34 Income Tax Withholding', href: 'https://revenue.support.tn.gov/hc/en-us/articles/360057595051-GEN-34-Income-Tax-Withholding' },
+];
+
+## How to use this
+
+1. **Enter one check's gross pay and how often you're paid.** Use the amount before deductions. It's the top line of your pay stub.
+2. **Add your pre-tax deductions.** A traditional 401(k) or 403(b) goes in the first box. Pre-tax health, FSA or HSA money goes in the second. Leave Roth money out.
+3. **Pick your filing status and work state.** If the state says "enter your rate," type your effective state rate. The big number is what hits your bank account.
+
+## How the paycheck math works
+
+The calculator turns one check into a year, figures each tax for the year, then divides back to one check.
+
+1. **Yearly pay.** Gross per check times checks per year.
+2. **Payroll taxes.** Subtract Section 125 deductions. Social Security is 6.2% up to $184,500. Medicare is 1.45% of all of it.
+3. **Federal income tax.** Subtract the 401(k), the Section 125 money and the standard deduction. Run the rest through the 2026 brackets.
+4. **State tax.** The state rate times wages after pre-tax deductions.
+5. **Take-home.** Gross minus deductions and taxes, divided by checks per year.
+
+Worked example: $2,500 every two weeks is $65,000 a year. Payroll taxes apply to $62,400, so Social Security is $148.80 a check and Medicare $34.80. Federal taxable income is $42,400 and the tax is $4,840, or $186.15 a check. Illinois takes 4.95% of $58,500, $111.38 a check. You keep $1,768.87.
+
+## 2026 federal tax brackets
+
+These are the tops of each bracket in taxable income, after the standard deduction, from IRS Rev. Proc. 2025-32.
+
+| Rate | Single     | Married filing jointly | Head of household |
+| ---- | ---------- | ---------------------: | ----------------: |
+| 10%  | $12,400    |                $24,800 |           $17,700 |
+| 12%  | $50,400    |               $100,800 |           $67,450 |
+| 22%  | $105,700   |               $211,400 |          $105,700 |
+| 24%  | $201,775   |               $403,550 |          $201,750 |
+| 32%  | $256,225   |               $512,450 |          $256,200 |
+| 35%  | $640,600   |               $768,700 |          $640,600 |
+| 37%  | Above that |             Above that |        Above that |
+
+Married filing separately matches single until the 35% bracket, which stops at $384,350.
+
+Your bracket is not your tax rate. In the example you sit in the 12% bracket, but federal income tax is only 7.4% of gross pay. The first $16,100 isn't taxed at all, and the next $12,400 is taxed at 10%. Only dollars past $50,400 of taxable income would pay 22%.
+
+That's why a raise never shrinks a paycheck. Only the new dollars land in the higher band. If your take-home drops after a raise, look at a new deduction, a benefits change or a W-4 edit.
+
+<AdSlot variant="in-content" />
+
+## 401(k) vs Section 125 vs Roth: which one cuts more tax
+
+**Traditional 401(k): the good.** Every dollar skips federal income tax at your top rate. At 12%, $150 a check saves $18 in federal tax. The calculator takes it out of state wages too, so Illinois saves another $7.43.
+
+**Traditional 401(k): the bad.** Social Security and Medicare still take 7.65% of it. The money is locked up until retirement, with penalties for most early withdrawals, and you pay income tax when it comes out.
+
+**Section 125: the good.** Pre-tax health premiums, an FSA and payroll HSA money skip income tax and the 7.65% payroll tax. A $100 deduction saves $12 federal, $7.65 payroll and $4.95 Illinois tax at the default settings.
+
+**Section 125: the bad.** FSA money you don't spend can be lost. Lower Social Security wages also mean slightly lower earnings on your Social Security record.
+
+**Roth 401(k): the good.** Qualified withdrawals in retirement are tax-free, which wins if your rate later is higher than today.
+
+**Roth 401(k): the bad.** No tax cut now. A $150 Roth contribution cuts take-home by the full $150, not $124.57.
+
+## What the estimate assumes
+
+The federal line is an annualized estimate, not the IRS Publication 15-T percentage method your payroll system runs. It assumes a W-4 with no dependent credits, no extra withholding and no second job. It assumes you take the standard deduction and your pay is the same every check.
+
+Change the inputs when your situation differs:
+
+- **Bonus or commission checks** often withhold at a different rate. Run your regular check here.
+- **Two jobs, or two working spouses,** share one set of brackets. Each job's estimate runs low.
+- **Itemizing** or big credits make your real tax lower than this.
+- **Starting mid-year** means payroll still withholds as if you earned the full year. Expect a refund.
+
+Social Security stops once you pass $184,500, and Additional Medicare starts past $200,000. The calculator spreads both evenly across the year, while your actual checks change when you cross each line.
+
+## Paycheck taxes by situation
+
+| Situation                      | What to enter                | What changes                            |
+| ------------------------------ | ---------------------------- | --------------------------------------- |
+| Single, one job                | Defaults                     | Nothing                                 |
+| Married, one income            | Married filing jointly       | $32,200 deduction, wider brackets       |
+| Married, both work             | Run each job                 | Shared brackets, so add a little tax    |
+| Pre-tax health plan            | Section 125 box              | Payroll tax drops too                   |
+| Wages over $184,500            | Defaults                     | Social Security stops mid-year          |
+| Wages over $200,000            | Defaults                     | 0.9% Additional Medicare withheld       |
+| State marked "enter your rate" | Your effective rate          | State line uses your number             |
+
+The biggest swing is filing status. Married filing jointly doubles the deduction and widens every bracket, but only if one paycheck carries the household. When both of you work, each job withholds as if its pay were the only pay, so you can owe at tax time. Fix that with the multiple-jobs step on the W-4.
+
+## 2026 withholding rules
+
+IRS Rev. Proc. 2025-32 sets the 2026 brackets and standard deduction. It reflects the One, Big, Beautiful Bill Act, which made the seven rates from 10% to 37% permanent.
+
+Payroll taxes come from the Social Security Administration's 2026 figures. You pay 6.2% Social Security up to $184,500 and 1.45% Medicare on everything. Your employer pays a matching 7.65%.
+
+Your employer must withhold the 0.9% Additional Medicare Tax once your wages pass $200,000 in a year, whatever your filing status. There's no employer match on it. The tax you actually owe starts at $250,000 for joint filers and $125,000 for married filing separately, and the difference settles on your return.
+
+State rules come from each state's own revenue department. The calculator builds in eight states with no tax on wages and 15 flat-rate states. Every other state, plus DC and Florida, uses the rate you enter.
+
+## 2026 state rates built in
+
+| State          | 2026 rate                  |
+| -------------- | -------------------------- |
+| Arizona        | 2.5%                       |
+| Colorado       | 4.40%                      |
+| Georgia        | 4.99%                      |
+| Illinois       | 4.95%                      |
+| Indiana        | 2.95%, plus county tax     |
+| Iowa           | 3.8%                       |
+| Kentucky       | 3.5%                       |
+| Louisiana      | 3%                         |
+| Massachusetts  | 5%, plus 4% over $1,107,750 |
+| Michigan       | 4.25%                      |
+| Mississippi    | 4% over $10,000            |
+| North Carolina | 3.99%                      |
+| Ohio           | $332 + 2.75% over $26,050  |
+| Pennsylvania   | 3.07%                      |
+| Utah           | 4.45%                      |
+
+The calculator applies the rate only. Illinois's 2026 withholding tables use a $2,925 exemption allowance, so the default Illinois line runs about $5.57 a check high. Ohio's figure comes from its draft 2026 booklet.
+
+## Common mistakes
+
+- **Entering net pay as gross.** Use the top line of the stub, before any deductions.
+- **Putting Roth money in the 401(k) box.** Roth doesn't cut today's tax.
+- **Picking married filing jointly for two big incomes.** Each job withholds too little.
+- **Using your top state bracket as your rate.** Use last year's state tax divided by wages.
+- **Forgetting local tax.** Indiana counties and Michigan cities like Detroit add their own.
+- **Treating the estimate as your W-4 answer.** Check one real pay stub before you change withholding.

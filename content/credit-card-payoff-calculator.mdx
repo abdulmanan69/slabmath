@@ -1,0 +1,171 @@
+export const meta = {
+  title: 'Credit Card Payoff Calculator: Months and Interest',
+  description:
+    'Free credit card payoff calculator. Enter your balance and APR with a fixed payment or a deadline to get your payoff date, monthly payment and total interest.',
+  h1: 'Credit Card Payoff Calculator',
+  subhead:
+    'See how long a fixed payment takes, or what to pay to hit a deadline, plus the total interest. It runs in your browser.',
+  dataYear: 2026,
+};
+
+export const faqs = [
+  {
+    q: 'How long does it take to pay off $5,000 on a credit card?',
+    a: 'At 22.36%, the 2026 Q3 Federal Reserve average for cards that charge interest, $200 a month clears $5,000 in 2 years 10 months with $1,792.96 in interest. At $100 a month it takes 12 years 2 months and costs $9,534.81 in interest. At $300 it takes 1 year 9 months. Those figures assume no new charges.',
+  },
+  {
+    q: 'How much do I need to pay to clear my card in one year?',
+    a: 'Enter the balance and APR, pick the deadline option and type 12. For $5,000 at 22.36%, the 2026 Q3 average, that is $468.84 a month and $626.06 in total interest. The payment is rounded up to the cent, so the last month comes in a little short and the card is clear on time.',
+  },
+  {
+    q: 'Why does my credit card balance barely go down?',
+    a: 'Interest comes out of each payment first. On $5,000 at 22.36%, the 2026 Q3 average rate, $93.17 of the first month goes to interest. A $200 payment knocks only $106.83 off the balance. As the balance falls, interest falls with it, so more of the same payment hits principal every month.',
+  },
+  {
+    q: 'Should I pay the minimum or a fixed amount each month?',
+    a: 'A fixed amount. Most minimums are a small slice of the balance, so they shrink as you pay and the payoff stretches for years. Pick a number you can hold, then keep paying it as the balance falls. Your statement shows how long minimums alone would take, which is usually enough to change your mind.',
+  },
+  {
+    q: 'Does paying my credit card twice a month save interest?',
+    a: 'A little. Most cards charge interest on the average daily balance, so money that lands earlier in the cycle lowers that average. On $5,000 at 22.36%, sending half of a $200 payment mid-cycle saves about $11 a year. It helps more if paying with each paycheck gets you to pay more in total.',
+  },
+  {
+    q: 'Is a balance transfer worth it?',
+    a: 'Only if you can clear most of the balance before the promo ends. Add the transfer fee to the balance, divide by the promo months, and see if you can pay that. Under the Regulation Z rules in force in 2026, a promotional rate has to last at least six months. Stop using the old card, or you carry two balances.',
+  },
+  {
+    q: 'What happens if my payment only covers the interest?',
+    a: 'The balance never moves. On $5,000 at 22.36%, the 2026 Q3 average, the interest is $93.17 a month, so a $93 payment leaves you exactly where you started. The calculator flags any payment at or under the monthly interest. Even $25 above it makes progress, but slowly, so aim well past the line.',
+  },
+  {
+    q: 'How is credit card interest calculated?',
+    a: 'Most issuers divide the APR by 365 to get a daily rate, apply it to each day’s balance and add it up over the billing cycle. This calculator uses APR divided by 12 on the monthly balance. Over a full payoff, the two methods land within a few dollars, which is close enough to set a plan.',
+  },
+];
+
+export const sources = [
+  {
+    label: 'Federal Reserve, G.19 Consumer Credit release, Nov. 6, 2026: interest rate on credit card plans, 2026 Q3',
+    href: 'https://www.federalreserve.gov/releases/g19/current/default.htm',
+  },
+  {
+    label: 'CFPB, Regulation Z, 12 CFR 1026.7(b)(12): minimum payment warning and 36-month repayment disclosure',
+    href: 'https://www.consumerfinance.gov/rules-policy/regulations/1026/7/',
+  },
+  {
+    label: 'CFPB, Regulation Z, 12 CFR 1026.53: allocation of payments above the minimum',
+    href: 'https://www.consumerfinance.gov/rules-policy/regulations/1026/53/',
+  },
+  {
+    label: 'CFPB, Regulation Z, 12 CFR 1026.55: limits on rate increases, promotional rates and penalty APRs',
+    href: 'https://www.consumerfinance.gov/rules-policy/regulations/1026/55/',
+  },
+];
+
+## How to use this
+
+1. **Enter the balance and APR.** Both are on your statement. Use the purchase APR unless the balance is mostly a cash advance.
+2. **Pick how you want to plan.** Choose a fixed monthly payment to see your payoff date, or a number of months to see the payment you need.
+3. **Read the interest.** The big number is the payoff time. Total interest is the cost of that plan. Change the payment and watch both move.
+
+## The formula behind it
+
+The calculator runs the card month by month.
+
+1. **Monthly rate.** APR divided by 12. At 22.36% that's 1.863% a month.
+2. **Interest.** The balance times the monthly rate.
+3. **Payment.** Your payment covers that interest first. The rest cuts the balance.
+4. **Repeat** until the balance hits zero. The last payment is only what's left.
+
+For a deadline, it solves for the level payment instead: balance times the monthly rate, divided by one minus (1 + rate) to the power of minus the months. It rounds up to the cent so you finish on time.
+
+Worked example: $5,000 at 22.36% and $200 a month. Month one's interest is $93.17, so $106.83 comes off the balance. Keep it up and the card is clear in 34 payments, or 2 years 10 months. Total interest: $1,792.96.
+
+## What your payment buys
+
+$5,000 balance at 22.36%. Only the payment changes.
+
+| Monthly payment | Paid off in | Total interest |
+| --------------: | ----------- | -------------: |
+|            $100 | 12 yr 2 mo  |      $9,534.81 |
+|            $125 | 6 yr 3 mo   |      $4,261.08 |
+|            $150 | 4 yr 5 mo   |      $2,885.61 |
+|            $200 | 2 yr 10 mo  |      $1,792.96 |
+|            $250 | 2 yr 2 mo   |      $1,314.50 |
+|            $300 | 1 yr 9 mo   |      $1,043.11 |
+|            $500 | 1 yr        |        $585.26 |
+
+The bottom of the table is where people get hurt. At $100 a month, only $6.83 of the first payment touches the balance. You pay almost twice the original balance in interest and spend 12 years doing it.
+
+Going from $100 to $125 cuts the time by nearly half and saves $5,273.73. Going from $200 to $250 saves $478.46. The first dollars above the interest line are worth the most. If you can only find $25 more a month, put it here first.
+
+<AdSlot variant="in-content" />
+
+## Pay it down vs a 0% balance transfer
+
+**Paying it down: the good.** No application, no fee, no new account. Every extra dollar goes straight at a 22% rate, which is a guaranteed return you won't find anywhere else.
+
+**Paying it down: the bad.** You pay the full APR the whole way. On $5,000 at $200 a month, that's $1,792.96.
+
+**Balance transfer: the good.** A 0% promo means every payment hits principal. Clear the balance before the promo ends and the interest is close to zero.
+
+**Balance transfer: the bad.** Most transfers charge a fee, added to the new balance on day one. You need approval, and a new account. When the promo ends, whatever is left gets the card's regular APR. And if you keep using the old card, you now owe on two.
+
+Here's the test. Add the fee to the balance and divide by the promo months. At a hypothetical 3% fee on $5,000, that's $5,150. Over 18 months it's $286.12 a month. If you can pay that, the transfer wins. If you can only pay $200, you'll still owe $1,550 when the rate jumps.
+
+## What the calculator assumes
+
+The defaults assume a steady card. Change them when yours isn't.
+
+**The APR stays the same.** Most card APRs are variable and move with the prime rate. If yours changes, run it again with the new rate.
+
+**No new charges.** On most cards, carrying a balance means new purchases start charging interest right away. Stop using the card while you pay it off.
+
+**A fixed payment.** Your issuer's minimum will shrink as the balance falls. The calculator keeps your payment level, because that's what gets you out.
+
+**Monthly interest.** Issuers compute interest daily on the average balance. Monthly math lands within a few dollars over a full payoff.
+
+The default APR is the Federal Reserve's 2026 Q3 average for card accounts that paid interest. Swap in your own rate from the statement. A store card at 29.99% on the same $5,000 and $200 takes 40 months and $2,942.93 in interest.
+
+## Payment needed for each deadline
+
+$5,000 at 22.36%. Pick the payoff date, get the payment.
+
+| Deadline | Monthly payment | Total interest |
+| -------- | --------------: | -------------: |
+| 12 months |        $468.84 |        $626.06 |
+| 24 months |        $260.29 |      $1,246.68 |
+| 36 months |        $191.89 |      $1,907.77 |
+| 48 months |        $158.51 |      $2,608.42 |
+| 60 months |        $139.12 |      $3,347.19 |
+
+Every year you add to the deadline lowers the payment by less and adds more interest. Stretching from 3 years to 5 saves $52.77 a month and costs $1,439.42 more. Pick the shortest deadline you can afford without going back to the card for groceries. If a raise or a tax refund comes in mid-plan, send it to the card and re-run with the new balance.
+
+## Rules on your statement
+
+Regulation Z sets these card rules, and they apply in 2026.
+
+**The minimum payment warning.** Every statement must show how long minimums alone would take, what they would cost in total, and the payment that clears the balance in 36 months, with the savings (12 CFR 1026.7). The 36-month stat in this calculator mirrors that disclosure.
+
+**Extra payments go to the highest rate.** On a card with a cash advance and purchases at different APRs, anything above the minimum goes to the highest-rate balance first (12 CFR 1026.53).
+
+**Rate increases need notice.** Most increases need 45 days written notice, and promo rates must last at least six months. After you are more than 60 days late, a penalty APR can apply to your existing balance. Six straight on-time payments bring it back down (12 CFR 1026.55).
+
+## Numbers to know
+
+The Federal Reserve's G.19 release of November 6, 2026 reports a 2026 Q3 average APR of 22.36% on card accounts that paid interest, and 21.19% across all accounts. In 2021 the same average was 16.45%.
+
+The rate has stayed high all year. The same series shows 21.52% for Q1 2026 and 22.15% for Q2. It averaged 22.89% for 2024 and 22.32% for 2025.
+
+The two averages differ because people who pay in full each month still have an APR on their account. They just never pay it. If you carry a balance, the 22.36% figure is the one that describes you.
+
+At 22.36%, every $1,000 you carry costs $18.63 a month. A $5,000 balance costs $93.17 a month, or $1,118 a year if you only hold it steady. That's money that buys nothing.
+
+## Common mistakes
+
+- **Paying the shrinking minimum.** Pick a fixed amount and hold it.
+- **Paying just above the interest.** $100 on $5,000 takes 12 years.
+- **Charging while you pay down.** New purchases reset your progress and may lose the grace period.
+- **Missing a payment.** Late fees, then a penalty APR after 60 days.
+- **Transferring without a plan.** The promo ends. Divide the balance by the promo months first.
+- **Using an average APR.** Your card's rate decides your date. Check the statement.

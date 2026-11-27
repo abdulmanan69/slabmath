@@ -1,6 +1,6 @@
 # DECISIONS
 
-Judgment calls made while building SlabMath, with the reason for each. Numbered so code comments can point here.
+Judgment calls made while building ToolCrate (first released as SlabMath), with the reason for each. Numbered so code comments can point here.
 
 ---
 
@@ -26,7 +26,10 @@ Next 14's App Router runtime (React DOM + router) is **87.4 KB gzipped before an
 Every page is far under the 400 KB page-weight budget. Initial JS is ~36 KB over the 60 KB target.
 
 What I did instead:
-- `scripts/postbuild.mjs` measures every page after each build and **fails the build** if a page goes over 400 KB total or 100 KB initial JS. That's a regression gate set just above today's floor, so bloat can't creep in.
+- `scripts/postbuild.mjs` measures every page after each build and **fails the build** if a page goes over 400 KB total or 110 KB initial JS. That's a regression gate set just above today's floor, so bloat can't creep in.
+- The gate was 100 KB for the concrete-only site. It went to 110 KB on 2026-11-28 because the family-law pages carry per-state guideline tables of about 14 KB.
+- Heaviest page today: 108.6 KB. Severance pay, child support and alimony share one chunk. Pay and tax pages are about 103 KB, and home pages 98–100 KB.
+- If the gate trips, the first fix is to split `lib/math/legal.ts` and `lib/data/legal-state-links-2026.ts` per tool. That saves about 8 KB on the severance page.
 - Kept the app's own JS small. The flagship calculator adds ~10 KB over the framework.
 
 If 60 KB is a hard requirement, the options are:
@@ -109,7 +112,7 @@ Pinning the whole results panel would cover the inputs. Instead, after the first
 ## Content and SEO
 
 ### 16. Reviewer line
-The spec asks for a named reviewer. I didn't invent a person or a credential. `lib/site.ts → SITE.reviewer` currently says "SlabMath Editorial". **Before applying to AdSense, replace it with a real person**, ideally a working concrete contractor, along with their role.
+The spec asks for a named reviewer. I didn't invent a person or a credential. `lib/site-config.ts → SITE.reviewer` currently says "ToolCrate Editorial" (see #47). **Before applying to AdSense, replace it with a real person**, ideally a working concrete contractor, along with their role.
 
 ### 17. Fonts
 - Archivo, a variable font on the wght axis, served through `next/font/google` (self-hosted at build), latin subset, `font-display: swap`. CSS uses only 400 and 700. Tabular figures were verified in the browser.
@@ -156,7 +159,7 @@ Next 14 App Router can't inline CSS (`experimental.inlineCss` arrived in Next 15
 No cookie wall, per spec. When ads go live, turn on Google's own certified CMP (AdSense → Privacy & messaging) for EEA/UK/CH traffic and the US state-privacy message. AdSense requires a certified CMP for EEA/UK traffic, and Google's is free. The privacy policy already describes this.
 
 ### 26. Contact address
-`hello@slabmath.com` is set in `lib/site.ts`. Before launch, create it (Cloudflare Email Routing is free) and forward it to a monitored inbox. The contact page promises a reply within 2 business days.
+`hello@toolcrate.cloud` is set in `lib/site-config.ts`. Before launch, create it (Cloudflare Email Routing is free) and forward it to a monitored inbox. The contact page promises a reply within 2 business days.
 
 ### 27. Legal text
 The privacy policy, terms and disclaimer are plain-English drafts covering:
@@ -211,3 +214,51 @@ The hero number is 48 px. The six secondary cards use 24 px tabular figures. At 
 - Paint: a door is 21 sq ft and a window 15 sq ft.
 - Drywall: openings not subtracted.
 - Fence posts: 50 lb fast-setting bags at 0.375 cu ft, 80 lb standard bags at 0.60.
+
+---
+
+## ToolCrate expansion (2026-11-28)
+
+### 37. Rebrand to ToolCrate, nine hubs instead of eleven
+The user owns toolcrate.cloud, and a concrete brand can't carry tax and family-law tools. The cluster table had 12 rows, but the spec's done condition says 9 hubs. So:
+- roofing and decks (cluster 8) fold into home-improvement, as the spec says;
+- HSA/FSA (7) and life/umbrella (11) share an **Insurance** hub;
+- payroll (5) and crypto tax (10) share **Pay & Taxes**.
+
+Result: 9 hubs, 52 tools, and home-improvement at 20/52 = 38.5%, under the 40% cap.
+
+### 38. One config file per tool, generated routes
+A tool is a registry entry, a config at `tools/<cluster>/configs/<slug>.ts`, and an MDX file. Routes are generated, never hand-written. Per-tool configs plus a generated per-page wrapper keep each page's JS to its own tool. One shared config per cluster put every tool's math on every page and broke the JS gate. Parallel work streams could also add tools without touching the same file.
+
+### 39. Sod cost is its own page
+`sod-cost-calculator` prices the job, and `sod-calculator` stays a quantity tool, with links between the two. "How much sod" and "sod cost" are different searches, and one page would serve neither well.
+
+### 40. Family-law tools output numbers only where the formula is verified
+- **Child support:** numbers for TX, NY, NV, MS and WI, implemented from each state's statute or guideline.
+- **Alimony:** a formula for IL and CO. TX, MA and FL get statutory caps only, labeled as ceilings, not awards.
+- **Every other state:** "no estimate", plus the official state calculator or statute link. A wrong child-support number is worse than none.
+- **New York alimony:** no number, because the 2026 payer cap couldn't be verified on nycourts.gov, which is blocked from the build machine.
+
+### 41. State tax coverage
+- **Paycheck tax** builds in 8 no-wage-tax states and 15 flat-rate states, each verified against 2026 state sources. Every other state uses a rate the user enters, with a link to the state agency directory. That includes Florida and Idaho, whose sites refused connections.
+- **Overtime** implements FLSA plus the four daily-overtime states DOL lists: CA, AK, CO and NV.
+
+### 42. Solar sun-hours for 19 states
+PVWatts values come from live API calls for 19 states, and the public key's rate limit stopped the rest. Other states ask for sun hours and link to PVWatts. To do: fill `lib/data/solar-resource-2020.ts` for the remaining states and DC.
+
+### 43. When a .gov site blocked the build machine
+studentaid.gov, hud.gov, codes.iccsafe.org and several state legislatures refused automated fetches. In those cases, figures were verified against the statute or regulation itself (Cornell LII, uscode.house.gov, eCFR) or a Wayback capture of the official URL. Figures that couldn't be verified that way were left out or turned into labeled inputs. Each work stream's report lists them, and data-module `note` fields record the source used.
+
+### 44. Prices are labeled inputs, not facts
+Big-box retail sites block automated reads, so bag, lumber, shingle and panel prices are inputs whose defaults are labeled as examples. Market ranges in the copy cite dated cost guides that were opened (LawnStarter, Fixr, This Old House, Ergeon, Lawn Love, Berkeley Lab). The slab page's ready-mix range was corrected to $120–$150 a yard to match the cost-per-yard page and its sources.
+
+### 45. Disclaimers widened
+- Tool pages outside home-improvement end with "Estimates only, not financial, tax, legal or insurance advice."
+- Legal pages carry an "estimate, not legal advice" sentence in the copy.
+- The disclaimer and terms now cover financial decisions.
+
+### 46. Site config split from the registry
+`SITE` lives in `lib/site-config.ts`, so client components can import it without bundling all 60 tool definitions (5–10 KB per page).
+
+### 47. Reviewer, still a placeholder
+"ToolCrate Editorial" is not a person. Tax, insurance and family-law pages are YMYL. Before AdSense, name real reviewers per hub. At minimum: a CPA or EA for Pay & Taxes, and an attorney for Severance & Family Law.

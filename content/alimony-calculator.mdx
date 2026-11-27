@@ -1,0 +1,171 @@
+export const meta = {
+  title: 'Alimony Calculator by State — 2026 Formulas & Caps',
+  description:
+    'Free alimony calculator. Get the 2026 statutory amount and term for Illinois and Colorado, the caps in Texas, Massachusetts and Florida, and every statute.',
+  h1: 'Alimony Calculator',
+  subhead:
+    'Get the statutory alimony formula or cap for your state, with the term, and the statute for every state. Runs in your browser.',
+  dataYear: 2026,
+};
+
+export const faqs = [
+  {
+    q: 'How is alimony calculated?',
+    a: 'In most states a judge weighs factors like the length of the marriage, each spouse’s income and earning ability, and need. A few states write a formula into the statute. Illinois uses one for amount and length, and Colorado has an advisory version. Texas, Massachusetts and Florida set hard caps. Everywhere, the court first decides whether alimony is owed at all.',
+  },
+  {
+    q: 'How long does alimony last?',
+    a: 'It depends on the state and the marriage length. In 2026, Illinois multiplies the marriage length by .20 to .80, and at 20 years or more the court picks the full length or indefinite. Texas caps it at 5, 7 or 10 years. Massachusetts allows 50% to 80% of the months married, and Florida 50% to 75%.',
+  },
+  {
+    q: 'What is the Illinois alimony formula?',
+    a: 'Take 33⅓% of the payer’s net income and subtract 25% of the recipient’s net income. Then cap it so the recipient’s net income plus maintenance stays at or below 40% of the couple’s combined net. The 2026 guideline applies only if combined gross income is under $500,000 and the payer owes no support from an earlier relationship.',
+  },
+  {
+    q: 'Is alimony taxable in 2026?',
+    a: 'Not under a divorce or separation agreement signed after 2018. The IRS says the payer can’t deduct those payments, and the recipient doesn’t count them as income. Agreements from before 2019 can keep the old rules, where the payer deducted and the recipient paid tax. That change is why Colorado trims its 2026 guideline amount by 20% to 25%.',
+  },
+  {
+    q: 'What is the maximum alimony in Texas?',
+    a: 'A Texas court can’t order more than the lesser of $5,000 a month or 20% of the paying spouse’s average monthly gross income. Length is capped at 5 years for marriages up to 20 years, 7 years for 20 to 30, and 10 years past 30. Those 2026 limits are ceilings, and the spouse must first qualify under Section 8.051.',
+  },
+  {
+    q: 'Does Florida still have permanent alimony?',
+    a: 'No. The 2026 Florida statute lists only temporary, bridge-the-gap, rehabilitative and durational alimony. Durational alimony can’t follow a marriage under 3 years, can’t exceed 35% of the difference in net incomes, and is capped at 50%, 60% or 75% of the marriage length for short, moderate and long marriages. Bridge-the-gap tops out at 2 years.',
+  },
+  {
+    q: 'Does remarriage end alimony?',
+    a: 'In many states, yes. Texas ends maintenance when either spouse dies or the recipient remarries, and also when the recipient lives with a new partner. Massachusetts ends general term alimony on the recipient’s remarriage, and Florida ends durational alimony the same way. Check your own state’s statute, linked in the calculator, and the wording of your decree.',
+  },
+  {
+    q: 'Why doesn’t the calculator give a number for my state?',
+    a: 'Because most states have no formula to apply. Their statutes list factors, and the judge decides. New York does have a formula, but its payer income cap resets every two years and we couldn’t confirm the 2026 figure from an official source. In those states you get the statute link so you can read the factors yourself.',
+  },
+];
+
+export const sources = [
+  { label: '750 ILCS 5/504(b-1), Illinois maintenance guidelines (P.A. 103-967)', href: 'https://www.ilga.gov/Documents/legislation/ilcs/documents/075000050K504.htm' },
+  { label: 'C.R.S. 14-10-114, Colorado spousal maintenance advisory guidelines', href: 'https://leg.colorado.gov/sites/default/files/images/olls/crs2024-title-14.pdf' },
+  {
+    label: 'Colorado Judicial Branch, FCF 425 advisory maintenance guidelines and duration table (rev. 10/14/2025)',
+    href: 'https://www.coloradojudicial.gov/sites/default/files/2026-01/FCF%20425%20Spousal_Partner%20Advisory%20Maintenance%20Guidelines%20Information.pdf',
+  },
+  { label: 'Tex. Fam. Code ch. 8, sections 8.051, 8.054, 8.055, 8.056', href: 'https://tcss.legis.texas.gov/resources/FA/htm/FA.8.htm' },
+  { label: 'Mass. Gen. Laws ch. 208, section 53 (amount)', href: 'https://malegislature.gov/Laws/GeneralLaws/PartII/TitleIII/Chapter208/Section53' },
+  { label: 'Mass. Gen. Laws ch. 208, section 49 (length)', href: 'https://malegislature.gov/Laws/GeneralLaws/PartII/TitleIII/Chapter208/Section49' },
+  { label: 'Fla. Stat. 61.08 (2026), alimony', href: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0061/Sections/0061.08.html' },
+  { label: 'IRS Tax Topic 452, alimony and separate maintenance', href: 'https://www.irs.gov/taxtopics/tc452' },
+  { label: 'N.Y. Domestic Relations Law 236(B)(6), maintenance guidelines', href: 'https://www.nysenate.gov/legislation/laws/DOM/236' },
+];
+
+This is an estimate, not legal advice. A judge decides whether any alimony is owed, and how much.
+
+## How to use this
+
+1. **Pick your state.** Illinois and Colorado return a guideline amount and term. Texas, Massachusetts and Florida return the most the statute allows. Other states return the statute to read.
+2. **Enter both spouses' incomes.** Gross for every state, net for Illinois and Florida.
+3. **Enter the marriage length.** Count from the wedding to the filing date. Colorado counts to the decree, and months matter there and in Massachusetts.
+
+## The formula behind it
+
+Illinois is the default because its statute spells out both amount and length:
+
+1. **Payer side.** One-third of the higher earner's net income.
+2. **Recipient side.** Subtract a quarter of the lower earner's net income.
+3. **Cap.** The recipient's net plus maintenance can't top 40% of combined net.
+4. **Length.** Multiply the years married by the factor for that bracket, from .20 under 5 years to .80 at 19.
+
+Worked example: net incomes of $90,000 and $34,000, married 12 years. One-third of $90,000 is $30,000, minus $8,500 is $21,500. But 40% of the $124,000 combined is $49,600, and the recipient already has $34,000, so the cap is $15,600 a year. That's $1,300 a month for 144 months times .52, about 75 months.
+
+## Alimony rules by state
+
+Only a handful of states put numbers in the statute. Here's what each one sets for 2026.
+
+| State         | Amount rule                                         | Length rule                                  |
+| ------------- | --------------------------------------------------- | -------------------------------------------- |
+| Illinois      | 33⅓% of payer net minus 25% of recipient net, 40% cap | Years × .20 to .80; 20+ years full or indefinite |
+| Colorado      | 40% of combined minus lower income, × 0.8 or 0.75  | Table, 11 to 120 months                      |
+| Texas         | Cap: lesser of $5,000 or 20% of gross               | Cap: 5, 7 or 10 years                        |
+| Massachusetts | Cap: 30% to 35% of the gross income gap             | Cap: 50% to 80% of months married            |
+| Florida       | Cap: 35% of the net income gap                      | Cap: 50%, 60% or 75% of the marriage         |
+| New York      | Formula with a payer income cap reset every 2 years | Advisory: 15% to 50% of the marriage         |
+
+Illinois and Colorado give you a starting number the judge works from. Texas, Massachusetts and Florida give you a ceiling. The judge can award less. Massachusetts and Florida both limit the award to the recipient's need when need is lower.
+
+The Illinois formula only runs when combined gross income is under $500,000. Colorado's amount formula stops above $240,000 combined, though the term table still guides length.
+
+<AdSlot variant="in-content" />
+
+## Monthly alimony vs a lump-sum buyout: which one
+
+Many couples can choose monthly payments or a one-time settlement. Florida's statute allows lump-sum payments, and Colorado allows maintenance in gross.
+
+**Monthly: the good.** The payer spreads the cost over time from income. Under many statutes, payments end if the recipient remarries or either spouse dies. That's how Texas, Massachusetts general term and Florida durational alimony work.
+
+**Monthly: the bad.** The recipient depends on the payer's job and willingness for years. Enforcement costs money, and either side can ask a court to modify it when income changes.
+
+**Lump sum: the good.** A clean break. The recipient gets certainty and the payer is done. It can come out of the marital property split, such as a larger share of a retirement account.
+
+**Lump sum: the bad.** The payer needs the cash or assets now. The recipient gives up any increase if the payer's income rises. And there's no tax angle either way: for agreements after 2018, the IRS says alimony isn't deductible to the payer or taxable to the recipient.
+
+Price it out. Multiply the monthly figure by the term, then compare that total to what's offered today.
+
+## Assumptions and when to change them
+
+**The higher earner pays.** Every formula here sends money from the higher earner to the lower.
+
+**Net income here means after income tax and FICA, the main deductions.** Illinois and Florida use net. Illinois uses its child support definition of net income, and Florida uses its child support rules too. If you have big pre-tax deductions, ask how your state counts them.
+
+**Marriage length runs to filing.** Illinois counts to the date the action began, and Florida to the filing date. Colorado counts whole months to the decree.
+
+**No prior support obligation in Illinois.** If the payer already pays support from an earlier relationship, set that field to yes. The guideline then drops out.
+
+**New orders, not modifications.** Colorado's amount assumes a non-deductible order, the rule for agreements after 2018. Illinois has a separate rule for modifying orders entered before 2019.
+
+## What happens by situation
+
+| Situation                                | Result                                                  |
+| ---------------------------------------- | ------------------------------------------------------- |
+| Married under 3 years                    | Colorado and Florida: no guideline or durational amount |
+| Married 20 years or more                 | Illinois: full length or indefinite; Massachusetts: indefinite allowed |
+| Combined gross $500,000+ in Illinois     | No guideline; the court uses factors                    |
+| Combined gross over $240,000 in Colorado | No amount formula; term table still shown               |
+| Married under 10 years in Texas          | Only with family violence or a disability               |
+| Payer already pays prior support (IL)    | No guideline; the court uses factors                    |
+
+The pattern: short marriages get little or nothing by formula, and long ones open the door to indefinite awards in Illinois and Massachusetts. Florida never goes indefinite now. Its long-marriage cap is 75% of the marriage.
+
+## Rules and requirements for 2026
+
+**Illinois, 750 ILCS 5/504(b-1).** Current through P.A. 103-967, effective January 1, 2025. The court must first find maintenance appropriate, then apply the guideline or explain why not.
+
+**Colorado, C.R.S. 14-10-114.** The guideline is advisory and creates no presumption. Maintenance requires a finding that the spouse can't meet reasonable needs.
+
+**Texas, Family Code 8.051 to 8.055.** The spouse must lack property for minimum reasonable needs and meet a statutory ground, such as 10 years married plus inability to earn enough.
+
+**Massachusetts, chapter 208.** General term alimony ends at the payer's full retirement age unless the court finds good cause.
+
+**Florida, section 61.08.** The 2023 rewrite ended permanent alimony. The court must find need and ability to pay before any award.
+
+## 2026 numbers to know
+
+| Figure                                  | 2026 amount           |
+| --------------------------------------- | --------------------- |
+| Illinois guideline income limit         | Under $500,000 combined gross |
+| Illinois recipient cap                  | 40% of combined net   |
+| Colorado guideline income limit         | $240,000 combined     |
+| Colorado non-deductible factor          | 80% at $10,000 a month or less, 75% above |
+| Texas monthly cap                       | $5,000 or 20% of gross |
+| Massachusetts amount guide              | 30% to 35% of the gross gap |
+| Florida durational amount cap           | 35% of the net gap    |
+
+These come straight from each statute as of November 2026. None of them is indexed to inflation, unlike New York's payer cap, which resets every two years.
+
+## Common mistakes
+
+- **Treating a cap as an award.** Texas, Massachusetts and Florida limits are ceilings.
+- **Using gross where the statute says net.** Illinois and Florida work from net income.
+- **Counting to the wrong date.** Length runs to filing or the decree, not today.
+- **Assuming alimony is deductible.** Not for agreements signed after 2018.
+- **Skipping the eligibility step.** The court first decides whether alimony is owed at all.
+- **Ignoring child support.** Illinois lets the court go off-guideline if both top 50% of the payer's net.

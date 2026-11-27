@@ -3,7 +3,8 @@ export const meta = {
   description:
     'Free fence post concrete calculator. Enter post count, hole size and post size to get 50 lb fast-setting or 80 lb bags of concrete, per hole and in total.',
   h1: 'Fence Post Concrete Calculator',
-  subhead: 'Bags of concrete for fence and deck posts, per hole and in total. Enter post count, hole size and post size.',
+  subhead:
+    'Bags of concrete for fence and deck posts, per hole and in total, plus gravel. The math runs in your browser.',
 };
 
 export const faqs = [
@@ -13,23 +14,154 @@ export const faqs = [
   },
   {
     q: 'How deep should a fence post hole be?',
-    a: 'A common rule is one-third of the post length in the ground, so a 6-foot fence on an 8-foot post gets a hole about 2 to 3 feet deep. Add 6 inches for gravel at the bottom. In cold climates, go below the frost line so the post does not heave. Your building department knows your frost depth.',
+    a: "QUIKRETE's rule is one-third of the post's overall height, so an 8-foot post for a 6-foot fence goes about 32 inches into the ground. Add 6 inches if you put gravel in the bottom. In cold climates, go below the frost line so the post does not heave. Your building department knows your frost depth.",
+  },
+  {
+    q: 'How wide should a fence post hole be?',
+    a: 'About three times the width of the post. A 4x4 is really 3.5 inches square, so dig 10 to 12 inches. A 6x6 is 5.5 inches, so dig 16 to 18 inches. Wider holes hold the post better in soft soil but eat concrete fast, since volume grows with the square of the diameter.',
   },
   {
     q: 'Should I use fast-setting or regular concrete for fence posts?',
-    a: 'Fast-setting mix is made for posts. You pour it dry into the hole and add water, and it sets in about 20 to 40 minutes, so you can hang rails the same day. Regular 80 lb mix costs less per cubic foot but you mix it wet first and brace the post longer. Both hold a fence post fine.',
+    a: 'Fast-setting mix is made for posts. You pour it dry into the hole and add water, and it sets in 20 to 40 minutes, so you can hang rails the same day. Regular 80 lb mix gets mixed wet first and needs the post braced for a day. Both hold a fence post fine. Compare price per cubic foot.',
+  },
+  {
+    q: 'Do you put gravel at the bottom of a fence post hole?',
+    a: 'A common approach is about 6 inches of gravel under the post so water drains away from the end grain. QUIKRETE’s method for standard Concrete Mix puts 6 inches of dry concrete mix in the bottom instead. Either works. If you skip the gravel, enter 0 and the calculator fills that depth with concrete.',
+  },
+  {
+    q: 'How long before I can attach fence rails to new posts?',
+    a: 'With QUIKRETE Fast-Setting Concrete Mix, wait 4 hours before you put any strain on the post. With standard Concrete Mix, the data sheet says to wait 24 hours. Brace the post plumb in two directions until then. Hanging a heavy gate deserves longer, so give gate posts a few extra days.',
+  },
+  {
+    q: 'Do I need to call 811 before digging fence post holes?',
+    a: 'Yes. The 811 Before You Dig service is free and specifically names fences and mailboxes as projects to call about. Contact it a few business days before you dig and wait for the utilities to mark their lines. A post-hole digger goes deep enough to hit buried gas, electric and cable lines.',
+  },
+  {
+    q: 'How much water do you add to fast-setting concrete in a post hole?',
+    a: 'About 1 gallon per 50 lb bag, depending on the soil, per the QUIKRETE data sheet. Pour the dry mix to within 3 to 4 inches of the top, then soak it until the powder is saturated. For holes deeper than 30 inches, fill and water in stages so the water reaches the bottom.',
   },
 ];
 
-## How it works
+export const sources = [
+  {
+    label: 'QUIKRETE Fast-Setting Concrete Mix No. 1004 data sheet (revised November 2025): 0.375 cu ft per 50 lb bag, set time, post method',
+    href: 'https://www.quikrete.com/pdfs/DATA_SHEET-Fast%20Setting%20Concrete%20Mix%201004-50.pdf',
+  },
+  {
+    label: 'QUIKRETE Concrete Mix No. 1101 data sheet: 0.60 cu ft per 80 lb bag, fence post method',
+    href: 'https://www.quikrete.com/pdfs/DATA_SHEET-Concrete%20Mix%201101.pdf',
+  },
+  {
+    label: 'Town of Easton, MD, Deck Packet (2021 IRC): R507.3.2 footing depth, R507.3.3 frost, R507.4.1 post embedment',
+    href: 'https://eastonmd.gov/DocumentCenter/View/1806/Deck-Packet---2021-IRC',
+  },
+  { label: 'Common Ground Alliance, 811 Before You Dig', href: 'https://811beforeyoudig.com/' },
+];
 
-Each hole is a cylinder. The calculator takes the hole's area, subtracts the post, and multiplies by the concrete depth, which is the hole depth minus the gravel at the bottom. Divide by 1,728 cubic inches per cubic foot and you have the concrete per hole. Multiply by the post count, divide by the bag yield, and round up.
+## How to use this
 
-A 50 lb bag of fast-setting mix yields about 0.375 cubic feet. An 80 lb bag of standard mix yields 0.60.
+1. **Enter the post count and hole size.** Depth runs from the ground surface to the bottom of the hole.
+2. **Enter the gravel depth and pick the post size.** Use 0 for gravel if you won't put any in. Pick "Solid pier" for a footing with no post in it.
+3. **Read the bag count.** The big number is 50 lb fast-setting bags. The 80 lb standard count and the gravel volume sit below it.
 
-## Tips
+## The formula behind it
 
-- **Hole size: about 3 times the post width.** That's 10 to 12 inches for a 4x4 and 16 to 18 inches for a 6x6.
-- **Gravel first.** Six inches of gravel under the post lets water drain away from the end grain.
-- **Crown the top.** Slope the concrete away from the post so rain runs off instead of pooling at the wood.
-- **Buy one extra bag.** One hole always comes out wider than the rest.
+Each hole is a cylinder with a post in the middle.
+
+1. **Hole area.** 3.1416 times the radius squared, in square inches.
+2. **Fill area.** Hole area minus the post. A 4x4 is 3.5 x 3.5 inches, or 12.25 square inches.
+3. **Concrete depth.** Hole depth minus the gravel.
+4. **Volume per hole.** Fill area times concrete depth, divided by 1,728 cubic inches per cubic foot.
+5. **Bags.** Volume per hole times post count, divided by 0.375 for fast-setting or 0.60 for 80 lb, rounded up.
+
+Worked example with the defaults: a 10-inch hole is 78.5 square inches. Minus the 4x4, that's 66.3. Times 24 inches of concrete, it's 0.92 cubic feet per hole. Ten posts take 9.2 cubic feet: 25 bags of fast-setting mix, about 2.5 per hole, or 16 bags of 80 lb mix. The gravel adds up to 2.7 cubic feet.
+
+## Bags per hole by post and hole size
+
+| Post         | Hole diameter | 50 lb fast-set per hole | 80 lb standard per hole |
+| ------------ | ------------: | ----------------------: | ----------------------: |
+| 4x4          |          8 in |                    1.41 |                    0.88 |
+| 4x4          |         10 in |                    2.46 |                    1.53 |
+| 4x4          |         12 in |                    3.74 |                    2.33 |
+| 4 in round   |         10 in |                    2.44 |                    1.53 |
+| 6x6          |         12 in |                    3.07 |                    1.92 |
+| 6x6          |         16 in |                    6.33 |                    3.95 |
+| 6x6          |         18 in |                    8.30 |                    5.19 |
+| Solid pier   |         12 in |                    4.19 |                    2.62 |
+
+Every row assumes 24 inches of concrete, which is a 30-inch hole over 6 inches of gravel. The numbers are per hole and unrounded. Multiply by your post count first, then round up once.
+
+Hole width drives everything. Going from a 10-inch to a 12-inch hole for a 4x4 adds about 50% more concrete.
+
+For comparison, QUIKRETE says two 50 lb bags set a 3-inch post in a 9-inch hole 30 inches deep. Filled to the top, the math for that hole says about 2.5 bags. Their figure stops a few inches short of the surface, so the calculator runs a little high.
+
+<AdSlot variant="in-content" />
+
+## Fast-setting vs standard concrete: which one
+
+**Fast-setting: the good.** No mixing. You set the post, pour the dry mix to within 3 to 4 inches of the top, and soak it with about a gallon of water per bag. It sets in 20 to 40 minutes, and QUIKRETE says the post can take strain after 4 hours.
+
+**Fast-setting: the bad.** Each 50 lb bag yields only 0.375 cubic feet, so you buy and carry more bags. Holes deeper than 30 inches need to be filled and watered in stages, or the bottom stays dry. And it sets fast, so a post that's out of plumb stays that way.
+
+**Standard: the good.** An 80 lb bag yields 0.60 cubic feet, so you need fewer bags. You get working time to tweak each post. QUIKRETE's method also tapers the top away from the post so rain runs off.
+
+**Standard: the bad.** You mix every batch wet. QUIKRETE says to wait 24 hours before the post takes strain, so every post needs braces overnight.
+
+For a few posts or a same-day job, buy fast-setting. For a long fence run, standard mix and a mixer save bags and trips.
+
+## What the calculator assumes
+
+**Concrete fills the hole to the top.** QUIKRETE's fast-setting method stops 3 to 4 inches short and finishes with soil or sod. If you do that, you'll have a little left over.
+
+**Straight-sided holes.** A hole that flares at the top or bells at the bottom takes more. Measure the widest point.
+
+**Actual post sizes.** A 4x4 is 3.5 inches square and a 6x6 is 5.5. A 4-inch round post is a 4-inch circle.
+
+**Gravel under the full hole.** The gravel line covers the whole hole bottom, post included, at the depth you enter.
+
+**No waste factor.** Buy one extra bag for the hole that comes out wide.
+
+## Hole sizes by job
+
+| Job                                | Post | Hole width | Depth in ground |
+| ---------------------------------- | ---- | ---------: | --------------: |
+| 4 ft picket fence, 6 ft post       | 4x4  |  10–12 in  |           24 in |
+| 6 ft privacy fence, 8 ft post      | 4x4  |  10–12 in  |           32 in |
+| 8 ft fence, 10 ft post             | 6x6  |  16–18 in  |           40 in |
+| Gate post on a 6 ft fence          | 6x6  |  16–18 in  |    32 in or more |
+
+Width follows the rule of three times the post width. Depth follows QUIKRETE's rule of one-third of the post's overall height. Add your gravel depth on top of the depth column.
+
+Frost can override both. In cold climates, go below the frost line so posts don't heave. Gate posts carry the most load, so size them up.
+
+## Code and legal rules
+
+**Call 811 first.** The 811 Before You Dig service is free. Contact it a few business days before you dig, and wait for the lines to be marked. It names fences and mailboxes as projects to call about.
+
+**Deck posts follow the IRC.** Section R507.3.2 of the 2021 IRC puts deck footings at least 12 inches below undisturbed ground. Where a deck attaches to the house, R507.3.3 requires frost protection, such as going below the local frost line. R507.4.1 wants posts restrained by connectors or at least 12 inches of embedment.
+
+**Fences follow local rules.** Height limits, setbacks from the property line and permit needs come from your city, county or HOA, not the building code. Find the line before you set posts on it.
+
+## Numbers to know
+
+| Item                                 | Number            |
+| ------------------------------------ | ----------------- |
+| 50 lb fast-setting yield             | 0.375 cu ft       |
+| 60 lb fast-setting yield             | 0.45 cu ft        |
+| 80 lb standard yield                 | 0.60 cu ft        |
+| Fast-setting set time                | 20 to 40 minutes  |
+| Wait before strain, fast-setting     | 4 hours           |
+| Wait before strain, standard         | 24 hours          |
+
+All six figures come from QUIKRETE's data sheets. The Fast-Setting sheet is dated November 2025. Both mixes test at 4,000 psi at 28 days.
+
+Check the bag in your hand. Other brands and specialty post mixes print their own yields, and the bag count changes with them.
+
+## Common mistakes
+
+- **Skipping 811.** A shallow line can sit right where your post goes.
+- **Digging the hole too narrow.** A 6-inch hole for a 4x4 leaves almost no concrete around the post.
+- **Backfilling with loose dirt.** It lets the post lean.
+- **Leaving a dish at the top.** Crown the concrete away from the post so water runs off.
+- **Not bracing the post.** Check plumb on two faces before the mix sets.
+- **Buying the exact count.** One hole always comes out wider than the rest.

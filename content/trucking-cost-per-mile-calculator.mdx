@@ -1,0 +1,161 @@
+export const meta = {
+  title: 'Trucking Cost Per Mile Calculator: Break-Even Rate',
+  description:
+    'Free trucking cost per mile calculator. Enter fixed costs, fuel, maintenance, tires and pay to get cost per mile, break-even per loaded mile and a target rate.',
+  h1: 'Trucking Cost Per Mile Calculator',
+  subhead:
+    'Get your cost per mile, break-even per loaded mile and the rate to quote at your margin. It runs in your browser.',
+  dataYear: 2026,
+};
+
+export const faqs = [
+  {
+    q: 'What is a good cost per mile for an owner-operator?',
+    a: 'There is no good number, only your number. A truck that runs 12,000 miles a month spreads its payment and insurance thinner than one that runs 6,000. With this page’s example costs, that gap is $1.91 against $2.68 a mile. Pull 3 months of bills and logs, enter them, and quote off the result, not a forum average.',
+  },
+  {
+    q: 'How do I calculate cost per mile for my truck?',
+    a: 'Add up a month of fixed bills: truck and trailer payments, insurance, permits, ELD, parking. Divide by the miles you drove that month, loaded and empty. Then add fuel per mile, which is diesel price divided by MPG, plus maintenance, tires, tolls and driver pay per mile. The total is what every mile costs, before profit.',
+  },
+  {
+    q: 'What is the difference between cost per mile and break-even rate?',
+    a: 'Cost per mile covers every mile the truck turns. Break-even rate is what a broker has to pay per loaded mile to cover those costs, because nobody pays for empty miles. At $2.06 a mile and 10% deadhead, break-even is $2.06 divided by 0.90, or $2.30 a loaded mile once you round up.',
+  },
+  {
+    q: 'Should I include my own pay in cost per mile?',
+    a: 'Yes. If your pay isn’t in the cost, every load looks profitable until you try to live on it. Enter what you need to take home each month as a cost. Then the margin on top is real profit for repairs, a down payment on the next truck and slow months. Set it to 0 only to see what the truck alone costs.',
+  },
+  {
+    q: 'How much does fuel cost per mile in 2026?',
+    a: 'Divide the diesel price by your MPG. EIA put the U.S. average for diesel at $5.695 a gallon for the week of November 23, 2026. At 6.5 MPG that is about $0.876 a mile. At 6 MPG it is $0.949. Use what you pay at the pump after fuel card discounts, not the posted price.',
+  },
+  {
+    q: 'How many miles a month does an owner-operator drive?',
+    a: 'It depends on the freight and how much you run. Use your own logs, averaged over at least 3 months, and count empty miles too. This calculator defaults to 10,000 a month as an example. Hours-of-service limits cap you at 11 hours of driving a day, so a month of 15,000 miles is hard to repeat solo.',
+  },
+  {
+    q: 'Does the per diem deduction lower my cost per mile?',
+    a: 'Not directly. Per diem is a tax deduction, not a cash cost, so leave it out of this calculator. For travel on or after October 1, 2026, the IRS special rate for transportation workers is $80 a day inside the continental U.S. Drivers under DOT hours-of-service rules deduct 80% of it. It lowers your tax bill, not your diesel bill.',
+  },
+  {
+    q: 'What profit margin should a trucking company aim for?',
+    a: 'Pick a margin that covers a bad month and a big repair. This calculator defaults to 15% of revenue, after your pay, as an example. Margin is profit divided by revenue, so a 15% margin means dividing break-even by 0.85, not multiplying it by 1.15. The second way leaves you short on every load.',
+  },
+];
+
+export const sources = [
+  {
+    label: 'U.S. Energy Information Administration, Weekly U.S. No 2 Diesel Retail Prices, week of Nov 23, 2026: $5.695 per gallon',
+    href: 'https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EMD_EPD2D_PTE_NUS_DPG&f=W',
+  },
+  { label: 'U.S. EIA, Gasoline and Diesel Fuel Update, released Nov 24, 2026', href: 'https://www.eia.gov/petroleum/gasdiesel/' },
+  { label: 'IRS Notice 2026-60, 2026-2027 Special Per Diem Rates (Internal Revenue Bulletin 2026-43)', href: 'https://www.irs.gov/irb/2026-43_irb' },
+  { label: 'IRS Publication 463, Travel, Gift, and Car Expenses: 80% meal limit under hours-of-service rules', href: 'https://www.irs.gov/publications/p463' },
+  { label: 'IRS Instructions for Form 2290 (Rev. July 2026), heavy highway vehicle use tax', href: 'https://www.irs.gov/instructions/i2290' },
+  { label: 'Colorado Department of Revenue, IFTA filing information: quarterly due dates', href: 'https://tax.colorado.gov/IFTA-filing-information' },
+  {
+    label: '49 CFR 395.3, maximum driving time for property-carrying vehicles',
+    href: 'https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-395/section-395.3',
+  },
+];
+
+## How to use this
+
+1. **Enter a month of fixed bills.** Truck and trailer payments, insurance, permits, ELD and parking. Add or remove lines to match yours.
+2. **Enter miles, MPG and running costs.** Use a 3-month average of all miles, loaded and empty. The diesel price defaults to this week’s EIA average.
+3. **Add your pay and the margin you want.** The two orange numbers are your floor and your quote, per loaded mile.
+
+## The formula behind it
+
+1. **Fixed per mile.** Monthly fixed bills divided by all miles.
+2. **Fuel per mile.** Diesel price divided by MPG.
+3. **Running costs.** Add maintenance, tires, tolls and any hired driver pay, per mile.
+4. **Your pay.** Monthly pay divided by all miles.
+5. **Break-even.** Total cost per mile divided by the loaded share of miles, rounded up to the cent.
+6. **Target.** Break-even divided by one minus your margin.
+
+Worked example with the defaults: $4,250 in fixed bills over 10,000 miles is $0.425 a mile. Fuel at $5.695 and 6.5 MPG is $0.876. Maintenance, tires and tolls add $0.26, and $5,000 of pay adds $0.50. That’s $2.06 a mile. At 10% empty, break-even is $2.30 a loaded mile. A 15% margin puts the quote at $2.70.
+
+## Cost per mile by monthly miles
+
+Fixed costs don’t care how far you drive. Your payment, insurance and pay stay the same at 6,000 miles or 12,000, so more miles spread them thinner. Fuel, tires and maintenance stay about the same per mile. This table uses the default costs, 10% deadhead and a 15% margin.
+
+| Miles per month | Fixed + your pay per mile | Total cost per mile | Break-even per loaded mile | Target at 15% |
+| --------------- | ------------------------: | ------------------: | -------------------------: | ------------: |
+| 6,000           |                     $1.54 |               $2.68 |                      $2.98 |         $3.51 |
+| 8,000           |                     $1.16 |               $2.29 |                      $2.55 |         $3.00 |
+| 10,000          |                     $0.93 |               $2.06 |                      $2.30 |         $2.70 |
+| 12,000          |                     $0.77 |               $1.91 |                      $2.12 |         $2.50 |
+
+Read it two ways. A slow month raises your cost per mile even if nothing else changes. And chasing miles has a ceiling: hours-of-service rules cap driving at 11 hours a day, and every mile adds wear. If a cheap load only fills a gap, compare it to your running cost alone.
+
+<AdSlot variant="in-content" />
+
+## Leased on vs your own authority: which one
+
+This choice changes half the lines in this calculator.
+
+**Leased to a carrier: the good.** You run under the carrier’s authority and liability policy, often with its fuel discounts. Freight comes to you, and some carriers run your IFTA and IRP under their accounts. Fixed costs drop, so break-even drops with them.
+
+**Leased to a carrier: the bad.** You keep a percentage of the load or a set rate per mile, never the full rate. Chargebacks for trailer rent, insurance and plates come out of settlements. Enter each chargeback here as a fixed cost.
+
+**Own authority: the good.** You keep the whole rate and pick your freight, lanes and brokers. When the market is good, the upside is yours.
+
+**Own authority: the bad.** Every bill is yours: primary liability and cargo insurance, your own IFTA and IRP accounts, load boards. Factoring fees come out of every invoice if you need fast pay. First-year insurance can be your biggest line. Slow months are yours too.
+
+Run this calculator both ways with real quotes. Pick the lower break-even you can actually keep loaded.
+
+## What the defaults assume
+
+The defaults describe one solo truck you drive yourself: 10,000 miles a month, 10% empty, 6.5 MPG and $5,000 a month of your own pay. Maintenance at $0.20 and tires at $0.04 a mile are examples, not averages. Replace them with your own records.
+
+**Change the miles** to a 3-month average from your ELD. One great month makes every rate look good.
+
+**Change deadhead** if you run regional with long repositioning, or dedicated lanes with planned backhauls.
+
+**Change the diesel price** to what you pay after discounts. The default is the EIA U.S. average for the week of November 23, 2026, and your region can run well above or below it.
+
+**Change maintenance** upward on an older truck past warranty. A big repair spread over a year of miles is still a cost per mile.
+
+## Cost lines by setup
+
+| Setup             | Lines that change                     | Watch for                       |
+| ----------------- | ------------------------------------- | ------------------------------- |
+| Leased on         | Lower insurance, lease chargebacks    | Escrow and plate deductions     |
+| Own authority     | Full insurance, permits, factoring    | First-year insurance premiums   |
+| Hired driver      | Driver pay per mile replaces your pay | Downtime between drivers        |
+| Team              | Two drivers’ pay, far more miles      | Faster tire and brake wear      |
+| Reefer            | Reefer fuel, unit maintenance         | Reefer hours that MPG hides     |
+| Local or regional | Fewer miles, more tolls               | Fixed costs per mile climb fast |
+
+The pattern holds everywhere. Fewer miles raise your fixed cost per mile, and more miles raise wear. A hired driver turns your pay line into a per-mile line, but the truck still has to earn a margin on top.
+
+## Rules and requirements in 2026
+
+**Hours of service.** Under 49 CFR 395.3, a property-carrying driver gets 11 hours of driving inside a 14-hour window after 10 hours off. A 30-minute break is due after 8 hours of driving, and on-duty time stops at 60 hours in 7 days or 70 in 8.
+
+**IFTA.** Fuel tax returns are due quarterly: April 30, July 31, October 31 and January 31. You file even in a quarter with no miles.
+
+**Heavy vehicle use tax.** Form 2290 covers July 1, 2026 through June 30, 2027. An 80,000-pound truck owes $550 for the period. A truck first used in July files by August 31, 2026. Spread it over 12 months as a fixed cost.
+
+**Per diem.** For travel from October 1, 2026, the IRS special meal rate for transportation workers is $80 a day in the continental U.S. Drivers under DOT hours-of-service rules deduct 80% of it. It cuts tax, not cash cost, so it stays out of this math.
+
+## Numbers to know
+
+- **Diesel:** $5.695 a gallon, the EIA U.S. average for the week of November 23, 2026. That’s $1.864 above the same week a year earlier.
+- **Fuel per mile at that price:** $1.035 at 5.5 MPG, $0.949 at 6, $0.876 at 6.5, $0.814 at 7.
+- **One MPG:** going from 6 to 7 saves $0.136 a mile, about $1,356 a month at 10,000 miles.
+- **Every $0.10 on diesel** adds about $0.015 a mile at 6.5 MPG, or $154 a month at 10,000 miles.
+- **HVUT:** $550 for an 80,000-pound truck, July 2026 to June 2027. About $46 a month.
+- **Per diem:** $80 a day from October 1, 2026, 80% deductible.
+
+Fuel moves every week. Update the diesel price before you quote a contract that runs for months.
+
+## Common mistakes
+
+- **Leaving your own pay out.** Every load looks good until rent is due.
+- **Counting deadhead twice.** Spread costs over all miles, then divide once by the loaded share.
+- **Adding margin as a markup.** A 15% margin means dividing by 0.85. Multiplying by 1.15 comes up short.
+- **Using your best month.** Average 3 months of miles, slow weeks included.
+- **Forgetting annual bills.** Plates, 2290, UCR and insurance down payments go in monthly fixed cost.
+- **Ignoring deadhead.** Ten percent empty raises break-even by 11%.

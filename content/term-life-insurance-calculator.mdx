@@ -1,0 +1,156 @@
+export const meta = {
+  title: 'Term Life Insurance Calculator: DIME and Income Methods',
+  description:
+    'Free term life insurance calculator. Get your coverage need by the DIME method and by income replacement with inflation, then the gap after what you have.',
+  h1: 'Term Life Insurance Calculator',
+  subhead:
+    'See how much term life to buy by two methods, minus the coverage and savings you already have. It runs in your browser.',
+  dataYear: 2026,
+};
+
+export const faqs = [
+  {
+    q: "How much life insurance do I need?",
+    a: "Enough to cover what your family would owe and lose if you died. The DIME method adds your debts, years of income, the mortgage and education costs. The income method values the paychecks they'd lose, adjusted for inflation. Subtract the coverage and savings you already have. With this calculator's defaults, that comes to a $1,050,000 policy.",
+  },
+  {
+    q: "What is the DIME method for life insurance?",
+    a: "DIME stands for Debt, Income, Mortgage and Education. Add debts and final expenses, your income times the years your family needs it, the mortgage balance, and what you want set aside for school. It's simple and conservative because it doesn't count investment earnings on the payout. Subtract existing coverage and savings to get the gap to buy.",
+  },
+  {
+    q: "Is 10 times my income enough life insurance?",
+    a: "Sometimes, but it's a shortcut. Ten times a $75,000 income is $750,000. With a $250,000 mortgage and $100,000 for college on top, the DIME method says $1,120,000 before existing coverage. If your kids are nearly grown and the house is paid off, ten times may be more than you need. Run your own numbers instead of a multiple.",
+  },
+  {
+    q: "Should I count life insurance through work?",
+    a: "Count it only if you expect to keep the job. Group life through work can end when you leave, so you could lose it right when you'd struggle to buy a new policy. Employer-paid coverage over $50,000 also creates taxable income for 2026, per IRS Publication 15-B. Treat it as a bonus and buy your own term policy for the core need.",
+  },
+  {
+    q: "How long should a term life policy last?",
+    a: "Match the term to the longest need. If your youngest is 5 and you want income replaced until they turn 22, that's about 17 years, so a 20-year term fits. If the mortgage runs 25 more years, consider a longer term or a second, smaller policy. The years input in this calculator should match the term you shop for.",
+  },
+  {
+    q: "Is a life insurance payout taxable?",
+    a: "Generally no. The IRS says life insurance proceeds a beneficiary receives because the insured person died aren't included in gross income and don't have to be reported. Interest paid on the proceeds is taxable, for example if the insurer holds the money and pays it out over time. Federal estate tax is separate and applies only to large estates.",
+  },
+  {
+    q: "Does Social Security pay survivors benefits?",
+    a: "Yes, if you worked and paid Social Security taxes long enough. As of 2026, the SSA says eligible children generally get 75% of the parent's benefit, and a surviving spouse gets 71.5% to 100% depending on age, subject to a family maximum. A spouse or some minor children can also get a one-time $255 payment. This calculator doesn't subtract those benefits.",
+  },
+  {
+    q: "Does a stay-at-home parent need life insurance?",
+    a: "Usually, yes. If that parent died, the family would pay for childcare, transportation and household work they now do for free. Enter the yearly cost to replace that work as the income figure, and set the years to when the youngest no longer needs care. The DIME and income methods then work the same way.",
+  },
+];
+
+export const sources = [
+  { label: 'Social Security Administration: what you could get from survivor benefits', href: 'https://www.ssa.gov/survivor/amount' },
+  { label: 'IRS FAQ: life insurance and disability insurance proceeds', href: 'https://www.irs.gov/faqs/interest-dividends-other-types-of-income/life-insurance-disability-insurance-proceeds' },
+  { label: 'IRS Publication 15-B (2026): group-term life insurance $50,000 exclusion', href: 'https://www.irs.gov/publications/p15b' },
+  { label: 'IRS Rev. Proc. 2025-32, section 3.14: 2026 estate tax basic exclusion amount', href: 'https://www.irs.gov/pub/irs-drop/rp-25-32.pdf' },
+];
+
+## How to use this
+
+1. **Enter what your family would owe.** Debts and final expenses, the mortgage balance, and the education you want funded.
+2. **Enter your income and how many years to replace it.** Most people pick the years until the youngest child is through school.
+3. **Subtract what you have.** Group life at work, policies you own, and savings your family would use. The big number is the policy to shop for, rounded up to the next $50,000.
+
+## The formula behind it
+
+1. **DIME.** Debt plus income times years, plus mortgage, plus education.
+2. **Income replacement.** Each year's income, raised by inflation, discounted by what the unspent payout earns, added up. Income is paid at the start of each year.
+3. **Gap.** Each need minus existing coverage and savings.
+4. **Policy.** The larger gap, rounded up to the next $50,000.
+
+Worked example with the defaults: debts of $20,000, income of $75,000 for 10 years ($750,000), a $250,000 mortgage and $100,000 for education give a DIME need of $1,120,000. Income replacement at 3% inflation and a 5% return comes to $688,873. You have $75,000 of coverage and $25,000 of savings, so the gaps are $1,020,000 and $588,873. The larger one rounds up to a $1,050,000 policy.
+
+## Income replacement on a $75,000 salary
+
+| Years | Return equals inflation | Return 2 points higher | Return 4 points higher |
+| ---: | ---: | ---: | ---: |
+| 5 | $375,000 | $360,984 | $347,991 |
+| 10 | $750,000 | $688,873 | $635,622 |
+| 15 | $1,125,000 | $986,702 | $873,363 |
+| 20 | $1,500,000 | $1,257,227 | $1,069,866 |
+| 25 | $1,875,000 | $1,502,950 | $1,232,285 |
+| 30 | $2,250,000 | $1,726,146 | $1,366,532 |
+
+Inflation is 3% in every column. The middle column is the calculator's default 5% return.
+
+When the payout earns exactly the inflation rate, the math collapses to income times years, the same figure DIME uses. Every point the return beats inflation shrinks the need, and the effect compounds with time. At 10 years the gap between the first and last columns is $114,378. At 30 years it's $883,468.
+
+That's why the return input matters more than it looks. A family that keeps the payout in a savings account may barely beat inflation. One that invests it may do better, with more risk. If you aren't sure, set the return equal to inflation. You'll get a bigger, safer number.
+
+<AdSlot variant="in-content" />
+
+## DIME vs income replacement: which one
+
+**DIME: the good.** It's simple and hard to get wrong. It puts lump sums on the table: the mortgage paid off, the car loan gone, college set aside. That's what most families want on day one.
+
+**DIME: the bad.** It ignores inflation and what the payout earns. It can double count, too: if the income replacement already covers the mortgage payment, paying off the mortgage as well asks for the same dollars twice.
+
+**Income replacement: the good.** It models what your family actually loses, a paycheck every year, and it accounts for rising costs over a long horizon.
+
+**Income replacement: the bad.** It depends on two guesses, inflation and return. It leaves out lump sums like the mortgage and college unless the income stream would cover them. A high return assumption can understate the need badly.
+
+The calculator suggests the higher of the two by default. Pick one method if you trust its assumptions more.
+
+## What the calculator assumes
+
+**Your full income.** Your family may need less, since your own costs stop. Enter the share they'd actually need, or your take-home pay.
+
+**Inflation and return are your guesses.** The 3% and 5% defaults are placeholders, not forecasts.
+
+**Savings means money your family would spend.** Leave out retirement accounts your spouse will need later.
+
+**No Social Security.** Survivor benefits can cover part of the gap, so the result leans high.
+
+**Group life stays.** If your coverage through work would end with the job, enter only the policies you own.
+
+**Rounded up to $50,000** so the result is a clean amount to quote.
+
+## Starting points by situation
+
+| Situation | Where to start |
+| --- | --- |
+| Single, no dependents | Debts and final expenses only |
+| Young family with a mortgage | DIME |
+| Kids nearly grown | Income replacement, short horizon |
+| Stay-at-home parent | Replacement cost of their work as income |
+| Two incomes | Run it once for each spouse |
+| Retired, savings cover the spouse | Little or none |
+
+Two-income households need two policies, because either paycheck can disappear. A stay-at-home parent's coverage is about replacing childcare and household work, so price that out honestly. When the kids are older, the income horizon shortens and the need drops, which is why a shorter term or a smaller second policy often fits later.
+
+## Rules and figures for 2026
+
+**Payouts aren't income.** The IRS says life insurance proceeds paid to a beneficiary because of the insured's death generally aren't taxable income. Interest on the proceeds is.
+
+**Group life at work.** For 2026, IRS Publication 15-B says employers can exclude the cost of up to $50,000 of group-term life coverage from your wages. Employer-paid coverage above that shows up as taxable income on your W-2.
+
+**Estate tax.** The 2026 federal basic exclusion amount is $15,000,000, set by Rev. Proc. 2025-32 after the One, Big, Beautiful Bill Act. If your estate could approach that, talk to an estate attorney about how the policy is owned.
+
+**Social Security.** The SSA pays eligible children generally 75% of the parent's benefit and a surviving spouse 71.5% to 100%, subject to a family maximum. The one-time death payment is $255.
+
+This is an estimate, not financial advice.
+
+## 2026 numbers to know
+
+These figures apply to deaths and coverage in 2026. Survivor benefit percentages come from the SSA and depend on the age and work record involved, so get your own estimate from Social Security before you subtract anything.
+
+- **Social Security lump-sum death payment:** $255, to a spouse or some minor children.
+- **Child survivor benefit:** generally 75% of the parent's benefit.
+- **Spouse survivor benefit:** 71.5% at the earliest age, up to 100% at full retirement age.
+- **Group-term life exclusion:** $50,000 of coverage.
+- **Federal estate tax basic exclusion:** $15,000,000.
+- **Life insurance payout:** not taxable income; interest on it is.
+
+## Common mistakes
+
+- **Using a rule of thumb instead of your numbers.** Ten times income misses the mortgage and college.
+- **Counting work coverage as permanent.** It can end with the job.
+- **Forgetting the stay-at-home parent.** Their work has a replacement cost.
+- **Buying a term that ends too soon.** Match it to the youngest child's needs or the mortgage.
+- **Assuming a high return.** A rosy return assumption understates the need.
+- **Forgetting the beneficiary form.** A divorce or a new child doesn't update it for you.

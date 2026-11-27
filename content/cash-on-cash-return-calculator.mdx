@@ -1,0 +1,177 @@
+export const meta = {
+  title: 'Cash-on-Cash Return Calculator for Rental Property',
+  description:
+    'Free cash-on-cash return calculator. Enter price, down payment, loan rate, rent and expenses to get annual cash flow, cash invested and your CoC return.',
+  h1: 'Cash-on-Cash Return Calculator',
+  subhead:
+    'Get the yearly cash flow your rental pays on the cash you put in. It runs in your browser, so nothing leaves your device.',
+  dataYear: 2026,
+};
+
+export const faqs = [
+  {
+    q: 'How do you calculate cash-on-cash return?',
+    a: 'Divide your annual pre-tax cash flow by the total cash you put in. Cash flow is rent collected minus operating expenses minus the mortgage payment. Cash in is the down payment, closing costs and rehab. A rental that pays $2,966 a year on $75,000 of cash returns 3.95%. Principal paydown and appreciation stay out of it.',
+  },
+  {
+    q: 'What is a good cash-on-cash return?',
+    a: 'There is no official number. Compare it to what the same cash earns with no tenants, no repairs and no 2 a.m. calls. If a savings account or bond fund pays close to your rental, the rental is underpaying you for the work and the risk. Run the deal at a higher vacancy and a higher rate before you call it good.',
+  },
+  {
+    q: 'What is the difference between cash-on-cash return and cap rate?',
+    a: 'Cap rate is NOI divided by price. It ignores the loan, so it rates the property. Cash-on-cash is cash flow after the mortgage divided by your cash in, so it rates your deal with your financing. The same $250,000 rental is a 7.17% cap rate either way, but 3.95% cash-on-cash at 25% down and 6.83% paid in cash.',
+  },
+  {
+    q: 'Does cash-on-cash return include appreciation and loan paydown?',
+    a: "No. It counts only cash that lands in your account during the year. Principal paydown builds equity and appreciation raises value, but you can't spend either until you sell or refinance. That is why a deal can show a thin cash-on-cash return and still build wealth. Use the rental property calculator to see equity year by year.",
+  },
+  {
+    q: 'Is cash-on-cash return before or after taxes?',
+    a: 'Before taxes. Your tax bill depends on your bracket and on depreciation, which spreads the cost of a residential rental building over 27.5 years under the tax code in 2026. Depreciation and mortgage interest can push taxable rental income below your cash flow, so the after-tax return can beat the pre-tax number. Have your tax preparer run it.',
+  },
+  {
+    q: 'What counts as cash invested?',
+    a: "Every dollar you spend to get the property rented: down payment, closing costs, loan fees, points, inspection, and repairs before the first tenant moves in. If you set aside an upfront reserve you won't touch, adding it gives a more conservative return. Don't count money the lender gave you. That is the loan, and its cost shows up in the payment.",
+  },
+  {
+    q: 'Can cash-on-cash return be infinite?',
+    a: 'Yes. If a refinance hands back all the cash you put in and the rental still has positive cash flow, you are earning money on zero dollars of your own. The math divides by zero, so the return is infinite. That is the goal of the BRRRR method. It depends on the appraisal coming in high enough, which you do not control.',
+  },
+  {
+    q: 'Does a bigger down payment raise cash-on-cash return?',
+    a: 'Only when the loan costs more than the property earns. In this example, payments run 7.98% of the loan each year and the cap rate is 7.17%, so borrowing drags the return down: 3.15% at 20% down, 3.95% at 25% and 6.83% all cash. When the cap rate beats the loan payment rate, borrowing more raises the return instead.',
+  },
+];
+
+export const sources = [
+  {
+    label: 'IRS Publication 527 (2025 edition, the latest), Residential Rental Property: Schedule E, depreciation, improvements vs repairs, points, $25,000 special allowance',
+    href: 'https://www.irs.gov/publications/p527',
+  },
+  {
+    label: '26 U.S.C. §168: 27.5-year recovery period, mid-month convention, 80% dwelling-unit test',
+    href: 'https://www.law.cornell.edu/uscode/text/26/168',
+  },
+  {
+    label: '26 U.S.C. §469(i): $25,000 rental real estate allowance and $100,000 phase-out',
+    href: 'https://www.law.cornell.edu/uscode/text/26/469',
+  },
+  {
+    label: 'FHFA, Conforming Loan Limit Values for 2026 (released November 25, 2025)',
+    href: 'https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-values-for-2026',
+  },
+  {
+    label: 'FHFA, Calculating 2026 Conforming Loan Limit Values Under HERA: two- to four-unit limits',
+    href: 'https://www.fhfa.gov/document/d/cll/fhfa-cll-addendum-cy2026.pdf',
+  },
+];
+
+## How to use this
+
+1. **Enter the price and how you're paying.** Down payment as a percent, plus closing costs and any rehab before the first tenant. Use 100% down for all cash.
+2. **Enter the loan.** Rate and term set the principal and interest payment.
+3. **Enter rent and expenses.** Taxes and insurance go in per year. One percentage covers management, repairs and reserves. The big number is your year-one return on the cash you put in.
+
+## The formula behind it
+
+Cash-on-cash return answers one question: what does each dollar you put in pay you this year?
+
+1. **Cash invested.** Down payment plus closing costs plus rehab.
+2. **Collected rent.** Monthly rent times 12, minus vacancy.
+3. **Net operating income (NOI).** Collected rent minus taxes, insurance, management, repairs and reserves.
+4. **Cash flow.** NOI minus 12 mortgage payments.
+5. **Return.** Cash flow divided by cash invested, times 100.
+
+Worked example: a $250,000 rental at 25% down is $62,500 down, plus $7,500 closing and $5,000 rehab, for $75,000 in. Rent of $2,400 is $28,800 a year, or $27,360 after 5% vacancy. Taxes of $3,000, insurance of $1,500 and 18% of collected rent ($4,924.80) leave an NOI of $17,935.20. The $187,500 loan at 7% for 30 years costs $1,247.44 a month, or $14,969 a year. That leaves $2,966 of cash flow, and $2,966 divided by $75,000 is 3.95%.
+
+## How the down payment changes the return
+
+Same property, same 7% rate, different amounts down:
+
+| Down payment | Cash invested | Monthly payment | Annual cash flow | Cash-on-cash |
+| ------------ | ------------: | --------------: | ---------------: | -----------: |
+| 20%          |       $62,500 |       $1,330.60 |           $1,968 |        3.15% |
+| 25%          |       $75,000 |       $1,247.44 |           $2,966 |        3.95% |
+| 30%          |       $87,500 |       $1,164.28 |           $3,964 |        4.53% |
+| 40%          |      $112,500 |         $997.95 |           $5,960 |        5.30% |
+| 50%          |      $137,500 |         $831.63 |           $7,956 |        5.79% |
+| 100% (cash)  |      $262,500 |              $0 |          $17,935 |        6.83% |
+
+Here, every extra dollar down raises the return. That's negative leverage. A year of payments is 7.98% of the loan, higher than the 7% rate because it includes principal. The property earns a 7.17% cap rate. Borrowed money that costs more than it earns pulls your return down.
+
+Flip the numbers and the table flips. At a 5% rate, the payment drops to $1,006.54 and 25% down returns 7.81%, more than paying cash. At 8%, it falls to 1.90%. At 9%, the deal loses $169 a year. Compare the loan payment rate to the cap rate before you chase a smaller down payment.
+
+<AdSlot variant="in-content" />
+
+## Cash-on-cash vs cap rate: which one
+
+Use both. They answer different questions, and each misleads on its own.
+
+**Cap rate: the good.** It rates the building, not your loan, so you can compare a duplex to a fourplex across town. Price offers with it. The [cap rate calculator](/cap-rate-calculator) does that math.
+
+**Cap rate: the bad.** You don't pay bills with a cap rate. A 7% cap rate with a 7% loan can still lose money every month, because the payment includes principal.
+
+**Cash-on-cash: the good.** It's your money and your loan: what your cash earns in this rental, this year, before taxes.
+
+**Cash-on-cash: the bad.** It sees one year only. It ignores principal paydown, appreciation and tax savings, so a deal that builds equity fast can look weak. It also rewards leverage blindly. Shrink the cash in and the percentage jumps while the risk climbs.
+
+Decide with cap rate, then check with cash-on-cash. If both beat what your cash earns elsewhere, keep going. For the full picture, run the [rental property calculator](/rental-property-calculator).
+
+## What the defaults assume
+
+The result is a year-one, pre-tax snapshot. Change any default that doesn't match your deal.
+
+**Vacancy at 5%.** That's about 18 days empty a year. Use 8 to 10% for high turnover or a student rental. At 10%, this example falls to 2.38%.
+
+**18% for management, repairs and capex.** That's an 8% manager fee plus 10% for repairs and big replacements like a roof. Self-manage and set it to 10%, and the return rises to 6.87%. An older house needs more.
+
+**Taxes and insurance as entered.** Pull taxes from the county assessor and ask whether the sale changes the assessment. Get a landlord insurance quote. Raise taxes alone to $6,000 and this example goes slightly negative.
+
+**The 7% rate.** It's a placeholder, not a quote. Use your lender's rate for an investment property.
+
+## Returns by deal type
+
+| Situation               | What drives it         | What to watch                     |
+| ----------------------- | ---------------------- | --------------------------------- |
+| All cash                | Cash flow equals NOI   | Closing and rehab drag it down    |
+| 20–25% down             | Payment vs rent        | Each rate point moves it ~2 points |
+| Owner-occupied 2–4 unit | Your unit pays no rent | Housing cost, not return          |
+| BRRRR after refinance   | Cash left in           | Appraisal decides                 |
+| Seller financing        | Negotiated terms       | Balloon date                      |
+
+The formula never changes. The denominator does. All cash makes it big, so the return is modest but steady. A small down payment makes it small, so the percent swings with every repair bill. A BRRRR refinance can shrink it to zero; see the [BRRRR calculator](/brrrr-calculator). Living in one unit? Use the [house hacking calculator](/house-hacking-calculator).
+
+## Tax rules that change the real return
+
+Cash-on-cash is pre-tax. The IRS sees a different number. Here are the 2026 rules in brief, not tax advice.
+
+**Reporting.** Rental income and expenses go on Schedule E, per IRS Publication 527 (2025 edition, the latest).
+
+**Depreciation.** Under 26 U.S.C. §168, a residential rental building is depreciated straight-line over 27.5 years with a mid-month convention. It qualifies only if 80% or more of its gross rental income comes from dwelling units. Land can't be depreciated.
+
+**Rehab.** You must capitalize improvements and depreciate them. Repairs are deductible. So rehab counts in cash invested but doesn't come off this year's taxes in one shot.
+
+**Points.** Points on a rental loan are deducted over the loan term.
+
+**Losses.** With active participation, up to $25,000 of rental loss can offset other income. The allowance shrinks by 50% of modified AGI over $100,000 and is gone at $150,000.
+
+## Numbers to know for 2026
+
+| Figure                                 | 2026 value                           | Source             |
+| -------------------------------------- | ------------------------------------ | ------------------ |
+| Residential rental recovery period     | 27.5 years                           | 26 U.S.C. §168(c)  |
+| Active participation loss allowance    | $25,000                              | 26 U.S.C. §469(i)  |
+| Allowance phase-out, MAGI              | $100,000 to $150,000                 | IRS Pub 527        |
+| Conforming loan limit, 1 unit          | $832,750                             | FHFA               |
+| Conforming loan limit, 2 / 3 / 4 units | $1,066,250 / $1,288,800 / $1,601,750 | FHFA               |
+
+FHFA announced the 2026 conforming limits on November 25, 2025. They cap the loan size Fannie Mae and Freddie Mac can buy in most of the country. High-cost areas run higher, up to $1,249,125 for one unit. Above your county's limit, you need a jumbo loan. Married couples filing separately get a smaller loss allowance, phased out between $50,000 and $75,000.
+
+## Common mistakes
+
+- **Leaving out closing costs and rehab.** Cash invested is everything you paid to get the first rent check.
+- **Counting principal paydown as return.** It's equity, not cash.
+- **Trusting the seller's rent roll.** Check the leases and market rent first.
+- **Zero vacancy and zero reserves.** Every unit turns over and every roof wears out.
+- **Treating leveraged and all-cash returns as equals.** A higher return on less cash down is riskier, not better.
+- **Running a teaser rate.** Use the rate you'll lock, then run it 1 point higher.

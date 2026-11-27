@@ -3,7 +3,8 @@ export const meta = {
   description:
     'Free concrete steps calculator. Enter steps, rise, run and width to get cubic yards, 80 and 60 lb bag counts and total rise for poured stairs and stoops.',
   h1: 'Concrete Steps Calculator',
-  subhead: 'Cubic yards and bags for poured concrete steps, with an optional top landing. Enter your step count, rise, run and width.',
+  subhead:
+    'Cubic yards and bags for poured concrete steps, with an optional top landing. The math runs in your browser.',
 };
 
 export const faqs = [
@@ -13,7 +14,27 @@ export const faqs = [
   },
   {
     q: 'What is the standard rise and run for concrete steps?',
-    a: 'The IRC allows a maximum riser of 7.75 inches and a minimum tread of 10 inches for residential stairs. A 7-inch rise with an 11-inch tread is a comfortable outdoor step. Keep every riser the same height. The code allows no more than 3/8 inch of difference between the tallest and shortest riser in a flight.',
+    a: 'The 2021 IRC allows a maximum riser of 7.75 inches and a minimum tread of 10 inches for residential stairs. A 7-inch rise with an 11-inch tread is a comfortable outdoor step. Keep every riser the same height. The code allows no more than 3/8 inch of difference between the tallest and shortest riser in a flight.',
+  },
+  {
+    q: 'How do I figure the rise for each step?',
+    a: 'Measure the total height from the ground to the top surface, then divide by your step count. A 21-inch drop splits into 3 steps of 7 inches. A 24-inch drop at 3 steps is 8 inches each, over the 7.75-inch limit, so use 4 steps of 6 inches. Measure at the bottom step, because ground slopes.',
+  },
+  {
+    q: 'Do concrete steps need a handrail?',
+    a: 'Under the 2021 IRC, yes once a flight has four or more risers. The rail goes on at least one side, 34 to 38 inches above the tread nosing. Three steps at 7 inches, the calculator default, have three risers and need no rail by code. A rail still helps on icy steps, and local rules can be stricter.',
+  },
+  {
+    q: 'How big does the landing at the top of steps need to be?',
+    a: 'The 2021 IRC wants a landing at the top and bottom of each stairway. It must be at least as wide as the stairs and at least 36 inches deep in the direction you walk. Some exterior doors have exceptions, so ask your building department. Enter the landing depth in inches and the calculator adds it.',
+  },
+  {
+    q: 'What strength concrete should I use for outdoor steps?',
+    a: 'The IRC strength table, as adopted in states like Minnesota, sets 2,500 psi for steps in mild climates, 3,000 psi where weathering is moderate and 3,500 psi where it is severe. The last two must be air-entrained at 5 to 7%. Standard bagged mix tests at 4,000 psi at 28 days. Check the bag for air entrainment.',
+  },
+  {
+    q: 'Can I fill the inside of concrete steps with rubble?',
+    a: 'Yes, on a big stoop it can save a lot of concrete. Use clean broken concrete or compacted gravel in the core, keep it away from the forms, and keep at least 4 inches of concrete over it and around the edges. The calculator assumes solid steps, so subtract the fill volume yourself before you order.',
   },
   {
     q: 'Can I pour concrete steps against an existing slab or wall?',
@@ -23,17 +44,130 @@ export const faqs = [
 
 export const sources = [
   { label: 'International Code Council, International Residential Code, Section R311.7 (stairways)', href: 'https://codes.iccsafe.org/' },
+  {
+    label: 'Town of Easton, MD, Deck Packet (2021 IRC): R311.7.5 risers and treads, R311.7.6 landings, R311.7.7 slope, R311.7.8 handrails',
+    href: 'https://eastonmd.gov/DocumentCenter/View/1806/Deck-Packet---2021-IRC',
+  },
+  {
+    label: 'Minnesota Rules 1309.0402, IRC Table R402.2 as adopted: strength and air entrainment for steps',
+    href: 'https://www.revisor.mn.gov/rules/1309.0402/',
+  },
+  {
+    label: 'QUIKRETE Concrete Mix No. 1101 data sheet: bag yields and 4,000 psi at 28 days',
+    href: 'https://www.quikrete.com/pdfs/DATA_SHEET-Concrete%20Mix%201101.pdf',
+  },
 ];
 
-## How it works
+## How to use this
 
-Poured steps on grade are solid. Each step is a block that runs from the ground up to its own tread. Step one is one rise tall, step two is two rises tall, and so on.
+1. **Measure the total rise.** Go from the ground at the bottom step to the door sill or porch. Divide by your step count and enter that rise.
+2. **Enter the tread depth and the step width.** Width is side to side, in feet.
+3. **Add a landing if there's no porch.** Enter its depth in inches, or leave 0. The big number is cubic yards to order. Bag counts sit below it.
 
-So the volume is width times tread depth times rise, times 1 + 2 + 3 for as many steps as you have, divided by 144 to turn square inches into square feet. A top landing adds its depth times the full height times the width. Then the calculator adds waste and rounds up to bags and quarter yards.
+## The formula behind it
 
-## Tips
+Poured steps on grade are solid. Step one is a block one rise tall, step two is two rises tall, and so on.
 
-- **Use 10% waste.** Step forms bow and the base is rarely flat.
-- **Plan the total rise first.** Measure from the ground to the door sill, then divide by your step count. Every riser must match.
-- **Fill big stoops.** On a large landing, clean rubble or compacted gravel in the core cuts the concrete you need. Keep at least 4 inches of concrete over it.
-- **Slope the treads.** About 1/8 inch per foot toward the front sheds water so the steps don't ice over.
+1. **Stair area.** Tread times rise, in inches, times 1 + 2 + 3 for each step you have.
+2. **Landing area.** Landing depth times the full height, in inches.
+3. **Volume.** Add both areas, divide by 144 and multiply by the width in feet. That's cubic feet.
+4. **Waste.** Multiply by 1.10 for 10%.
+5. **Order.** Divide by 27 and round up to the next quarter yard. For 80 lb bags, divide cubic feet by 0.60.
+
+Worked example with the defaults: 3 steps at a 7-inch rise and 11-inch tread is 11 x 7 x 6 = 462 square inches. Over 4 feet of width, that's 12.8 cubic feet. Add 10% and you're at 14.1 cubic feet, or 0.52 yards. Order 0.75 yards, or buy 24 bags of 80 lb mix. Total rise is 21 inches.
+
+## Concrete by number of steps
+
+| Steps | Total rise | Cu ft with 10% | 80 lb bags | Yards to order |
+| ----: | ---------: | -------------: | ---------: | -------------: |
+|     1 |       7 in |            2.4 |          4 |           0.25 |
+|     2 |      14 in |            7.1 |         12 |           0.50 |
+|     3 |      21 in |           14.1 |         24 |           0.75 |
+|     4 |      28 in |           23.5 |         40 |           1.00 |
+|     5 |      35 in |           35.3 |         59 |           1.50 |
+|     6 |      42 in |           49.4 |         83 |           2.00 |
+
+Every row uses a 7-inch rise, an 11-inch tread and a 4-foot width. Volume doesn't grow in a straight line. Each new step sits on top of all the ones below it, so 6 steps take 3.5 times the concrete of 3.
+
+The landing is the bigger surprise. Add a 36-inch landing to the default 3 steps and the pour jumps from 14.1 to 37.2 cubic feet, or 63 bags. That landing holds more concrete than the steps do. It's also where bags stop making sense. Past about 40 bags, price a short load of ready-mix.
+
+<AdSlot variant="in-content" />
+
+## Solid pour vs filled core: which one
+
+Small steps get poured solid. Big stoops are where the choice gets real.
+
+**Solid: the good.** Nothing to settle, nothing to wash out, and one simple form. On a 2- or 3-step run, the concrete you'd save with fill is a few bags. It's not worth the extra work.
+
+**Solid: the bad.** Volume climbs fast with height and landing depth. A tall stoop poured solid can run past a yard, and the extra weight sits on whatever soil is under it.
+
+**Filled core: the good.** Clean broken concrete or compacted gravel can replace much of the concrete in a big landing. That means fewer bags or a smaller truck.
+
+**Filled core: the bad.** The fill has to be compacted in layers, or it settles and the shell cracks. You need at least 4 inches of concrete over the fill and at the faces, and the fill must stay off the forms. It's more labor, and if you get it wrong, the steps sink.
+
+Fill pays off on a deep landing or a tall stoop. On a 2- or 3-step run, pour it solid.
+
+## What the calculator assumes
+
+**Solid steps on grade.** Each step runs from the ground up to its own tread. If you fill the core, subtract the fill volume yourself.
+
+**No footing below the steps.** Stoops attached to a house sometimes need footings below frost depth. Run those on the [footing calculator](/concrete-footing-calculator) and add them.
+
+**The landing spans the full height.** It's a block as tall as the top step, as wide as the steps, and as deep as you enter.
+
+**10% waste.** Step forms bow under the weight, and the ground under the bottom step is never flat. Use 15% for curved or flared sides you measured at the widest point.
+
+**Same rise every step.** Enter the real rise from your total-height math, not a round number.
+
+## Setup by situation
+
+| Situation                       | Landing input | Waste |
+| ------------------------------- | ------------- | ----: |
+| Stoop at a door, no porch       | 36 in or more |   10% |
+| Steps down to an existing patio | 0             |   10% |
+| Steps up to a deck or porch     | 0             |   10% |
+| Wide steps, 6 ft or more        | as needed     |   10% |
+| Curved or flared sides          | as needed     |   15% |
+| Big stoop with a filled core    | full depth    |   10% |
+
+The landing column follows the 36-inch rule for a stair landing. If the top step meets a porch or deck, that surface is your landing, so enter 0.
+
+For a filled core, run the full size here, then subtract the fill. For curves, measure the widest point and let the extra waste cover it.
+
+## Code rules for steps (2021 IRC)
+
+**Risers.** Section R311.7.5.1 caps each riser at 7.75 inches. The tallest and shortest riser in a flight can differ by no more than 3/8 inch.
+
+**Treads.** R311.7.5.2 sets a 10-inch minimum, with the same 3/8-inch limit. Treads under 11 inches need a nosing of 3/4 to 1 1/4 inches. The 11-inch default needs none.
+
+**Landings.** R311.7.6 wants a landing at the top and bottom of each stairway, at least as wide as the stairs and 36 inches deep.
+
+**Slope.** Treads and landings can slope no more than 2%, about 1/4 inch per foot.
+
+**Handrails.** R311.7.8 requires one on four or more risers, 34 to 38 inches high.
+
+**Strength.** The IRC table calls for 3,000 to 3,500 psi air-entrained concrete on steps where weathering is moderate or severe.
+
+## Numbers to know
+
+| Item                    | Number             |
+| ----------------------- | ------------------ |
+| Max riser               | 7.75 in            |
+| Min tread               | 10 in              |
+| Min landing depth       | 36 in              |
+| Handrail trigger        | 4 risers           |
+| 80 lb bag yield         | 0.60 cu ft         |
+| Bagged mix at 28 days   | 4,000 psi          |
+
+The code numbers come from the 2021 IRC. The bag yield and strength come from the QUIKRETE Concrete Mix data sheet.
+
+Strength is easy to hit. Air entrainment is the catch, because steps take salt and freeze-thaw hard. In cold climates, ask the plant for air-entrained ready-mix, or check the bag.
+
+## Common mistakes
+
+- **Rounding the rise.** Divide the real total height. A 7-inch guess on a 22-inch drop leaves a 1-inch lip at the door.
+- **Forgetting the landing.** It often holds more concrete than the steps.
+- **Treads that slope back.** Slope them slightly toward the front so water runs off.
+- **No isolation joint at the house.** Steps and foundations move differently.
+- **Bracing forms too lightly.** Wet concrete pushes hard on a riser board.
+- **Stripping forms too soon.** Wait until the concrete holds an edge.

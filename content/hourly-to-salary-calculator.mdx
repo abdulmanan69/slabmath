@@ -1,0 +1,165 @@
+export const meta = {
+  title: 'Hourly to Salary Calculator: Annual, Monthly, Weekly Pay',
+  description:
+    'Free hourly to salary calculator. Convert an hourly wage to annual, monthly, biweekly and weekly pay, or salary back to hourly, with paid time off and overtime.',
+  h1: 'Hourly to Salary Calculator',
+  subhead:
+    'Turn an hourly rate into yearly, monthly, biweekly and weekly pay, or a salary into an hourly rate. It runs in your browser.',
+  dataYear: 2026,
+};
+
+export const faqs = [
+  {
+    q: 'How much is $25 an hour per year?',
+    a: 'It is $52,000 before taxes if you are paid for 40 hours a week all 52 weeks, counting paid vacation and holidays. That is $4,333.33 a month, $2,000 every two weeks and $1,000 a week. If two of those weeks are unpaid, the year drops to $50,000. Set paid days off in the calculator to see the difference.',
+  },
+  {
+    q: 'How many working hours are in a year?',
+    a: 'There are 2,080 at 40 hours a week: 40 times 52. That count includes paid holidays and vacation, because you are paid for those hours. Someone who works 50 weeks and takes 10 paid days off still gets paid for 2,080 hours. Unpaid days come out of the total, 8 hours each on a 40-hour schedule.',
+  },
+  {
+    q: 'How do I convert a salary to an hourly rate?',
+    a: 'Divide the annual salary by the hours you are paid for in a year. At 40 hours a week with paid time off, that is 2,080, so $60,000 is $28.85 an hour. If you regularly work 45 hours on a salary, divide by 2,340 instead and the real rate drops to $25.64. Long weeks cut a salaried hourly rate fast.',
+  },
+  {
+    q: 'Is biweekly pay the same as twice a month?',
+    a: 'No. Biweekly means every two weeks, 26 checks a year. Twice a month is semimonthly, 24 checks. On a $52,000 salary a biweekly check is $2,000 and a semimonthly check is $2,166.67. Biweekly gives you two months a year with three paychecks, which helps if you budget each month on two checks and save the third.',
+  },
+  {
+    q: 'How is overtime counted in a yearly salary?',
+    a: 'In 2026, federal law still requires time and a half for covered non-exempt workers past 40 hours in a workweek. At $25 an hour, each overtime hour pays $37.50. Five overtime hours every week for 50 weeks adds $9,375 to the year. Exempt salaried employees are not owed overtime under federal law, so leave the box at zero.',
+  },
+  {
+    q: 'What is $20 an hour annually?',
+    a: 'It is $41,600 a year at 40 paid hours a week for 52 weeks. That is $3,466.67 a month, $1,600 every two weeks and $800 a week, all before taxes. Drop to 35 hours a week and the year falls to $36,400. Take two unpaid weeks off at 40 hours and it comes to $40,000.',
+  },
+  {
+    q: 'Does paid time off change my annual pay?',
+    a: 'Paid time off doesn’t change a salary, but it matters a lot for hourly pay. If your days off are paid, they count as hours and your year stays whole. If they are unpaid, each 8-hour day at $25 an hour costs $200. Ten unpaid days cost $2,000, which is why the calculator keeps weeks worked and paid days off separate.',
+  },
+  {
+    q: 'Should I compare job offers by hourly rate or salary?',
+    a: 'Compare pay per hour actually worked, plus benefits. A $55,000 salary that expects 45-hour weeks pays $23.50 an hour. A $26 hourly job at 40 hours with 10 paid days off pays $54,080, plus time and a half past 40. Run both here, then check 2026 take-home pay with the paycheck tax calculator.',
+  },
+];
+
+export const sources = [
+  { label: 'US Department of Labor, Wage and Hour Division: Overtime pay', href: 'https://www.dol.gov/agencies/whd/overtime' },
+  { label: 'US Department of Labor, FLSA frequently asked questions', href: 'https://www.dol.gov/agencies/whd/flsa/faq' },
+  {
+    label: 'IRS, One Big Beautiful Bill Act: tax deductions for working Americans and seniors',
+    href: 'https://www.irs.gov/newsroom/one-big-beautiful-bill-act-tax-deductions-for-working-americans-and-seniors',
+  },
+];
+
+## How to use this
+
+1. **Enter a pay amount and what it's per.** Pick hour to get a salary, or year, month, two weeks or week to get an hourly rate.
+2. **Set your schedule.** Enter regular hours per week and the weeks you actually work. Paid vacation, holidays and sick days go in the paid days off box.
+3. **Add overtime if you get it.** Enter your usual overtime hours per week. The big number is your gross pay before taxes.
+
+## The formula behind it
+
+Everything runs through one number: the hours you're paid for in a year.
+
+1. **Paid hours.** Hours per week times weeks worked.
+2. **Paid days off.** Add paid days times a day's hours. A day is your weekly hours divided by 5.
+3. **Overtime.** Add 1.5 times your overtime hours per week times weeks worked.
+4. **Annual pay.** Hourly rate times that total. Starting from a salary, divide the salary by the total instead.
+5. **Other periods.** Annual pay divided by 12, 24, 26 or 52.
+
+Worked example: $25 an hour at 40 hours a week for 50 weeks is 2,000 hours. Ten paid days off at 8 hours add 80, for 2,080 paid hours. That's $52,000 a year, $4,333.33 a month, $2,166.67 twice a month, $2,000 every two weeks and $1,000 a week. A paid day is worth $200.
+
+## Hourly to salary chart
+
+At 40 paid hours a week for 52 weeks, the quick rule is hourly rate times 2,080.
+
+| Hourly | Annual   | Monthly    | Biweekly | Weekly |
+| -----: | -------: | ---------: | -------: | -----: |
+|    $15 |  $31,200 |  $2,600.00 |   $1,200 |   $600 |
+|    $20 |  $41,600 |  $3,466.67 |   $1,600 |   $800 |
+|    $25 |  $52,000 |  $4,333.33 |   $2,000 | $1,000 |
+|    $30 |  $62,400 |  $5,200.00 |   $2,400 | $1,200 |
+|    $40 |  $83,200 |  $6,933.33 |   $3,200 | $1,600 |
+|    $50 | $104,000 |  $8,666.67 |   $4,000 | $2,000 |
+|    $75 | $156,000 | $13,000.00 |   $6,000 | $3,000 |
+
+The 2,080 rule only holds if every week is paid. Unpaid time off breaks it. Two unpaid weeks at $25 an hour cost $2,000, so $52,000 becomes $50,000. A school-year job, a seasonal job or a contract with a gap between gigs can lose far more.
+
+The reverse rule works the same way. Divide a salary by 2,080 to get its hourly rate, but only if you really work 40-hour weeks. A salaried job that runs 50 hours a week is paid over 2,600 hours, so the same salary is worth 20% less per hour.
+
+Short weeks matter too. At 32 hours a week, $25 an hour is $41,600, not $52,000.
+
+<AdSlot variant="in-content" />
+
+## Hourly vs salaried: which one
+
+The real question is what you get paid for each hour you actually work.
+
+**Hourly: the good.** Every hour counts. If you're non-exempt under federal law, hours past 40 in a workweek pay at least time and a half. A busy season pays more, and you can see the cost of staying late.
+
+**Hourly: the bad.** A slow week pays less. Unpaid holidays and sick days come straight out of the year. Some hourly jobs cut hours with little notice, so budget on your low weeks, not your best ones.
+
+**Salaried: the good.** The check is the same every period, which makes rent and loans easy to plan. Paid holidays and vacation don't change the check.
+
+**Salaried: the bad.** If you're exempt, nobody owes you overtime. A $55,000 salary at 45 hours a week is $23.50 an hour, below a $25 hourly job at 40 hours. Long weeks quietly cut your rate.
+
+Compare offers on pay per hour worked, then add the value of benefits on top.
+
+## What the default assumes
+
+The default is a full-time hourly schedule: 40 hours a week, 50 weeks worked and 10 paid days off. That adds up to 52 paid weeks and 2,080 hours.
+
+A paid day is one fifth of your weekly hours. On a 40-hour week that's 8 hours. On a 4-day, 40-hour schedule your days are 10 hours, so convert days off to hours yourself if the numbers look off.
+
+Change the defaults when:
+
+- **Your time off is unpaid.** Keep weeks worked at 50 and set paid days off to 0.
+- **You work part-time.** Enter your real weekly hours.
+- **You have regular overtime.** Enter the weekly average, not your worst week.
+- **You're salaried.** Enter the salary per year and the hours you really work.
+
+All figures are gross pay. Taxes, insurance and retirement money come out after this, so run the result through the paycheck tax calculator next.
+
+## Annual pay by situation
+
+| Situation                        | Hours/week | Weeks worked | Paid days off | $25/hr becomes |
+| -------------------------------- | ---------: | -----------: | ------------: | -------------: |
+| Full-time, paid time off         |         40 |           50 |            10 |        $52,000 |
+| Full-time, no paid time off      |         40 |           50 |             0 |        $50,000 |
+| Part-time                        |         25 |           50 |             0 |        $31,250 |
+| 32-hour week, paid time off      |         32 |           50 |            10 |        $41,600 |
+| Full-time plus 5 overtime hours  |         40 |           50 |            10 |        $61,375 |
+| Seasonal, 30 weeks               |         40 |           30 |             0 |        $30,000 |
+
+Paid time off and steady hours move the year more than a dollar or two of hourly rate. Five overtime hours a week add $9,375 at $25 an hour, the same as a raise to about $29.50 with no overtime. Ten unpaid days cost $2,000. When you weigh two offers, run both schedules here, not just both rates.
+
+## Federal overtime rules
+
+The Fair Labor Standards Act sets the federal floor. Covered non-exempt employees must get at least 1.5 times their regular rate for hours over 40 in a workweek. That rule stands in 2026.
+
+Each workweek counts on its own. Fifty hours one week and 30 the next still owes 10 hours of overtime for the first week. Federal law doesn't require daily overtime or double time, and it doesn't cap the hours you can work. California, Alaska, Colorado and Nevada add daily rules, which the overtime calculator handles.
+
+Salary alone doesn't make you exempt. A salaried, non-exempt worker is still owed overtime past 40 hours.
+
+For tax years 2025 through 2028, a federal deduction covers the half-time premium on that overtime. It's capped at $12,500 a year, or $25,000 for joint filers, and it phases out above $150,000 of modified adjusted gross income ($300,000 joint).
+
+## Numbers to know
+
+- **2,080:** paid hours in a 40-hour, 52-week year.
+- **1.5x:** the federal overtime multiplier past 40 hours a week, in force for 2026.
+- **26 vs 24:** biweekly checks versus semimonthly checks in a year.
+- **52:** weeks used to turn a year into weekly pay.
+- **$12,500:** the 2026 cap on the federal overtime premium deduction, $25,000 for joint filers.
+- **$150,000:** where that deduction starts to phase out, $300,000 joint.
+
+On a $52,000 salary, the gap between 24 and 26 checks is $166.67 a check. Get that wrong and every monthly budget line is off. The 2,080 rule and the 1.5x multiplier cover most of the math you'll ever need for a job offer.
+
+## Common mistakes
+
+- **Using 2,080 hours with unpaid time off.** Subtract the unpaid weeks first.
+- **Mixing up biweekly and semimonthly.** 26 checks is not 24.
+- **Dividing a salary by 40-hour weeks you don't work.** Use your real hours.
+- **Counting overtime you get only some weeks.** Use the yearly average.
+- **Comparing gross pay to take-home.** Taxes and benefits come out of the gross.
+- **Forgetting benefits.** Paid health coverage and a 401(k) match are part of the offer.

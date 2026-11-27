@@ -3,7 +3,8 @@ export const meta = {
   description:
     'Free gravel calculator. Enter length, width and depth to get cubic yards and tons of gravel or crushed stone, with extra for compaction for a base or driveway.',
   h1: 'Gravel Calculator',
-  subhead: 'Cubic yards and tons of gravel or crushed stone for a slab base, path or driveway. Compaction extra included.',
+  subhead:
+    'Cubic yards and tons of gravel or crushed stone for a base, path or driveway, compaction included. The math runs in your browser.',
 };
 
 export const faqs = [
@@ -13,28 +14,159 @@ export const faqs = [
   },
   {
     q: 'How much does a cubic yard of gravel weigh?',
-    a: 'Most gravel and crushed stone weighs about 1.3 to 1.5 tons per cubic yard, or roughly 2,600 to 3,000 lb. Wet gravel and dense crushed rock sit at the high end, while pea gravel and clean stone sit lower. Your supplier knows the weight of what they sell, so ask when you order.',
+    a: "It depends on the rock and on whether it's loose or packed. Missouri DOT's tables put loose crushed limestone or granite at about 2,400 to 2,600 lb per cubic yard, and compacted at about 3,060 to 3,300 lb. That's roughly 1.2 to 1.65 tons. Ask your supplier what their product weighs.",
   },
   {
     q: 'How thick should a gravel base be under a slab or patio?',
-    a: 'Four inches of compacted gravel is the standard base under a residential concrete slab, and it is what the IRC calls for under floor slabs on most soils. Paver patios usually get 4 inches, and driveways 6 to 8 inches or more. Compact in 2 to 3 inch layers with a plate compactor, not all at once.',
+    a: 'Four inches of compacted gravel is the standard base under a residential concrete slab, and it is what the IRC calls for under floor slabs on most soils. Paver walks and patios get 4 to 6 inches and paver driveways 6 to 8, per ICPI guidance. Compact it in layers with a plate compactor, not all at once.',
+  },
+  {
+    q: 'How much area does a ton of gravel cover?',
+    a: 'At 1.4 tons per cubic yard, one ton covers about 58 square feet at 4 inches deep, 77 square feet at 3 inches and 116 square feet at 2 inches. At 6 inches it covers about 39. Your rock may weigh more or less than 1.4 tons a yard, so enter the supplier’s number for a closer answer.',
+  },
+  {
+    q: 'How much gravel do I need for a driveway?',
+    a: 'A 12 x 50 foot driveway at 6 inches deep, with 10% extra for compaction, takes 12.22 cubic yards. Order 12.25 yards, or 17.5 tons at 1.4 tons per yard. That is a big load, so ask the yard what their trucks carry. Build it in layers and compact each one before the next.',
+  },
+  {
+    q: 'Should I buy gravel by the ton or by the yard?',
+    a: 'By the ton if you can. Tons come off a certified scale, so you get exactly what you pay for. Yards are usually measured by the loader bucket, and a heaped bucket and a flat one are not the same. If the yard only sells by volume, ask how big their bucket is.',
+  },
+  {
+    q: 'What size gravel is best for drainage?',
+    a: 'Clean, washed stone with no fines, such as #57 stone, which is roughly 3/4-inch rock. Water runs through the gaps. Crusher run and other dense-grade mixes have stone dust that packs tight, so they make a firm base but drain slowly. Use clean stone for French drains, dry wells and the bottom of post holes.',
+  },
+  {
+    q: 'Do I need landscape fabric under gravel?',
+    a: 'On soft, fine or wet soil, a geotextile under the base keeps the gravel from sinking into the mud and extends its life. ICPI recommends it under paver bases over fine, moist subgrade soil. On firm, well-drained ground you can usually skip it. Weed fabric under decorative gravel is a separate choice.',
   },
 ];
 
-## How it works
+export const sources = [
+  {
+    label: 'Missouri DOT Engineering Policy Guide, Highway Maintenance Tables and Conversion Factors: loose and compacted weights of aggregates',
+    href: 'https://epg.modot.org/files/a/ad/Highway_Maintenance_Tables_and_Conversion_Factors.pdf',
+  },
+  {
+    label: 'ICPI Tech Spec 10, Application Guide for Interlocking Concrete Pavements (revised June 2004): base thickness, lifts, geotextile',
+    href: 'https://images.thdstatic.com/catalog/pdfImages/9b/9bd64158-3fcc-4d0e-a70c-132350410bbf.pdf',
+  },
+  {
+    label: 'International Code Council, International Residential Code, Section R506 (concrete floors on ground): 4 in base course',
+    href: 'https://codes.iccsafe.org/',
+  },
+  {
+    label: 'U.S. DOE Building America Solution Center (PNNL): IRC 2% slope for impervious surfaces within 10 ft of a foundation',
+    href: 'https://basc.pnnl.gov/resource-guides/patio-slabs-porch-slabs-walkways-and-driveways-slope-away-house',
+  },
+  { label: 'Common Ground Alliance, 811 Before You Dig', href: 'https://811beforeyoudig.com/' },
+];
 
-Volume is length times width times depth. The calculator converts depth from inches to feet, adds your compaction extra, and divides by 27 for cubic yards. Yards round up to the next quarter. Tons are cubic yards times the weight per yard, rounded up to the next half ton.
+## How to use this
 
-Gravel packs down when you compact it, so you need more loose gravel than the finished depth suggests. Ten percent extra covers most bases. Use 15% for a soft or uneven subgrade.
+1. **Enter the length and width in feet.** For an odd shape, split it into rectangles and add the results.
+2. **Enter the finished depth in inches.** That's the depth after compaction, not the loose pile.
+3. **Enter your supplier's weight per yard and pick the compaction extra.** Leave 1.4 tons and 10% if you don't know. The big number is cubic yards. Tons sit below it for yards that sell by weight.
 
-## Which gravel to ask for
+## The formula behind it
 
-- **Crusher run or dense-grade aggregate** for a compacted base under concrete or pavers. The fines lock it together.
-- **#57 stone** for drainage, French drains and the bottom of post holes. Clean, about 3/4 inch, drains fast.
-- **Pea gravel** for paths and play areas. It rolls underfoot, so it's not a base.
+Gravel is sold by the cubic yard or the ton, so you need both.
 
-## Tips
+1. **Area.** Length times width, in square feet.
+2. **Volume.** Area times depth in inches, divided by 12. That's cubic feet.
+3. **Compaction.** Multiply by 1.10 for 10% extra.
+4. **Yards.** Divide by 27 and round up to the next quarter yard.
+5. **Tons.** Exact yards times the weight per yard, rounded up to the next half ton.
 
-- **Buy by weight if you can.** Tons are measured on a scale. Yards are measured by the bucket.
-- **Ask about the minimum.** Many yards charge a delivery fee that's the same for 1 ton or 10.
-- **Edge it.** Loose gravel spreads unless you have a border.
+Worked example with the defaults: a 10 x 10 foot area is 100 square feet. At 4 inches, that's 33.3 cubic feet. Add 10% and it's 36.7 cubic feet, or 1.36 yards. Order 1.50 yards. By weight, 1.36 yards at 1.4 tons is 1.90 tons, so order 2 tons.
+
+## Coverage per yard and per ton
+
+| Depth | Sq ft per cubic yard | Sq ft per ton (1.4 t/yd) |
+| ----- | -------------------: | -----------------------: |
+| 2 in  |                  162 |                      116 |
+| 3 in  |                  108 |                       77 |
+| 4 in  |                   81 |                       58 |
+| 6 in  |                   54 |                       39 |
+| 8 in  |                 40.5 |                       29 |
+| 12 in |                   27 |                       19 |
+
+These are finished, compacted numbers with no extra. The quick formula for the middle column is 324 divided by the depth in inches.
+
+Depth eats gravel fast. Going from a 4-inch base to a 6-inch base on the same area takes 50% more stone. A driveway at 8 inches takes twice what a patio base at 4 inches does.
+
+Weight matters as much as volume. A tandem dump truck has a legal load limit, and small trailers fill up by weight long before they fill by volume. Two tons of crushed stone is about 1.4 yards, which looks like a small pile and is more than many utility trailers should carry. Ask the yard what fits your truck before you drive over.
+
+<AdSlot variant="in-content" />
+
+## Crusher run vs clean stone: which one
+
+Most gravel orders come down to these two. They do opposite jobs.
+
+**Crusher run: the good.** Also sold as dense-grade aggregate, road base or crushed stone with fines. The stone dust fills the gaps, so it compacts into a hard, flat layer that barely moves. It's the right base under concrete, pavers and gravel driveways.
+
+**Crusher run: the bad.** Those same fines slow drainage. Water sits on top or runs off instead of going through. It's messy when wet and tracks into the house. It's a base, not a finished surface for a walkway you care about.
+
+**Clean stone: the good.** Washed stone like #57 has no fines, so water drains straight through. It's the choice for French drains, dry wells, the bottom of post holes, and as a drainage layer under some slabs. It doesn't turn to mud.
+
+**Clean stone: the bad.** It doesn't lock together the way crusher run does, so it shifts underfoot and won't make a firm base on its own. Round stones like pea gravel roll even more and make a poor driveway.
+
+Need it firm? Crusher run. Need water to move? Clean stone. A driveway often uses both: crusher run for the base, a clean stone topping for looks and drainage.
+
+## Compaction and what the defaults assume
+
+**1.4 tons per yard.** That's a middle value for crushed stone. Missouri DOT's tables put loose crushed limestone or granite at about 1.2 to 1.3 tons a yard and compacted at about 1.5 to 1.65. Ask for your rock's real number.
+
+**10% extra.** Loose gravel packs down when you run a plate compactor over it. Use 15% for a soft or uneven subgrade.
+
+**Buy by weight for compacted bases.** At the defaults, the calculator orders 1.54 tons for every finished cubic yard. That's close to the compacted weight in the MoDOT tables, so a tonnage order lands about right. A loose bucket-yard is lighter, so if you buy by volume for a compacted base, raise the extra to 15% or more.
+
+**Rounding.** Yards round up to the next quarter, tons to the next half. Many yards have a minimum order, so check before you pay for a delivery.
+
+## Depth and type by job
+
+| Job                          | Depth     | Type                    | Extra |
+| ---------------------------- | --------- | ----------------------- | ----: |
+| Base under a concrete slab   | 4 in      | Crusher run             |   10% |
+| Base under a paver walk      | 4–6 in    | Crusher run             |   10% |
+| Base under a paver driveway  | 6–8 in    | Crusher run             |   10% |
+| French drain or dry well     | Trench    | Clean #57               |    5% |
+| Bottom of a post hole        | 6 in      | Clean #57               |    0% |
+| Path or play area            | 2–3 in    | Pea gravel              |    5% |
+
+The slab and paver depths come from the IRC and ICPI guidance. Clean stone barely compacts, so it needs little extra.
+
+Soft soil changes the base rows. On clay or wet ground, go deeper and lay geotextile under the base so the stone doesn't sink into the mud.
+
+## Code and site rules
+
+**Slab bases.** The IRC calls for a 4-inch base course of gravel or crushed stone under concrete floor slabs, unless the native soil is well-drained sand or gravel.
+
+**Drainage at the house.** The IRC wants the ground to fall away from the foundation, and paved surfaces within 10 feet to slope at least 2%, about 1/4 inch per foot. Grade your base to that slope before the stone goes down.
+
+**Paver bases.** ICPI calls for base compacted in lifts of 6 inches or less, to at least 98% standard Proctor density for walks and residential driveways.
+
+**Dig safely.** Call 811 a few business days before you excavate. The service is free.
+
+## Numbers to know
+
+| Item                               | Number                |
+| ---------------------------------- | --------------------- |
+| Cubic feet per cubic yard          | 27                    |
+| Loose crushed limestone            | about 2,500 lb per yd |
+| Compacted crushed limestone        | about 3,180 lb per yd |
+| Coverage, 1 yard at 4 in           | 81 sq ft              |
+| Default order per finished yard    | 1.54 tons             |
+
+The limestone weights are mid-range values from Missouri DOT's maintenance tables. Granite falls in the same range.
+
+Prices vary by quarry, rock type and haul distance. Get a delivered price per ton, and ask whether delivery is a flat fee. A flat fee hits a 1-ton order much harder than a 10-ton one.
+
+## Common mistakes
+
+- **Ordering the finished depth with no extra.** Gravel compacts, and you'll be short.
+- **Dumping it all and compacting once.** Compact in layers or the bottom stays loose.
+- **Using pea gravel as a base.** Round stone rolls and never locks up.
+- **Using crusher run for drainage.** The fines clog the gaps.
+- **Skipping the edging.** Loose gravel spreads into the lawn without a border.
+- **Overloading a trailer.** Two tons is a small pile and a heavy load.

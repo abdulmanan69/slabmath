@@ -1,0 +1,166 @@
+export const meta = {
+  title: 'Roofing Calculator: Squares, Bundles and Underlayment',
+  description:
+    'Free roofing calculator. Enter your house footprint and pitch to get roof area, squares, shingle bundles, underlayment rolls, drip edge and a 2026 cost range.',
+  h1: 'Roofing Calculator',
+  subhead:
+    'Roof area, squares, shingle bundles, underlayment and drip edge from your footprint and pitch. The math runs in your browser.',
+};
+
+export const faqs = [
+  {
+    q: 'How many bundles of shingles do I need for a 2,000 square foot roof?',
+    a: 'Sixty-six, if that 2,000 is roof surface and you use 3-bundle shingles. That is 20 squares, plus 10% waste makes 22, times 3 bundles. If 2,000 is your floor area, you are not done: add the overhangs and multiply by the pitch factor first. A 6 in 12 roof over a 2,000 sq ft footprint is about 2,236 sq ft of roof.',
+  },
+  {
+    q: 'How do I find my roof pitch?',
+    a: 'Hold a level flat against a rafter or the roof deck, mark 12 inches along it, and measure straight down from that mark to the roof. That drop in inches is the rise, so 6 inches means a 6 in 12 pitch. You can do this from the attic on a rafter. Most homes fall between 4 and 9.',
+  },
+  {
+    q: 'How many square feet does a bundle of shingles cover?',
+    a: 'Most 3-tab and architectural shingles cover about 33.3 square feet a bundle, so 3 bundles make a 100 sq ft square. Owens Corning lists Duration at 98.4 sq ft per 3 bundles. Heavier lines pack fewer feet per bundle: IKO rates Crowne Slate at 25 sq ft, 4 a square, and Armourshake at 20, 5 a square. Read the wrapper.',
+  },
+  {
+    q: 'How much does a new shingle roof cost in 2026?',
+    a: 'This Old House put installed asphalt shingles at $3.44 to $12 per square foot of roof in March 2026, with labor about 60% of the bill. Fixr put shingle roofs at $400 to $1,800 per square in January 2026. Tear-off of the old roof runs $1 to $5 per square foot. Get three written quotes for the same scope.',
+  },
+  {
+    q: 'Can I put new shingles over my old roof?',
+    a: 'Often, if there is only one layer now and the deck is sound. Many building codes cap a roof at two layers total. Hopkins, Minnesota, for one, says new roofing over an existing roof is limited to two layers. An overlay hides soft decking, adds weight, and the second tear-off later costs more. Ask your building department first.',
+  },
+  {
+    q: 'What is the lowest pitch you can put shingles on?',
+    a: 'Two in 12. The International Residential Code allows asphalt shingles only on slopes of 2 in 12 or steeper. From 2 in 12 up to 4 in 12, it calls for two layers of underlayment instead of one. Below 2 in 12, use a low-slope roof such as a membrane. This calculator stops you under 2 in 12 for that reason.',
+  },
+  {
+    q: 'How many rolls of underlayment do I need?',
+    a: 'Divide the roof area, plus waste for laps, by the roll coverage. Synthetic rolls such as IKO Stormtite cover 1,000 square feet, or 10 squares, so a 1,342 sq ft roof with 10% added takes 2 rolls. Felt rolls cover far less. Between 2 in 12 and 4 in 12, double the count, because code wants two layers there.',
+  },
+  {
+    q: 'Is drip edge required on a shingle roof?',
+    a: 'Under the IRC, yes. Section R905.2.8.5 calls for drip edge at eaves and rake edges on asphalt shingle roofs, lapped at least 2 inches and nailed no more than 12 inches apart. Some states and cities amend that rule. Hopkins, Minnesota says roof edging is not required by its code. Check what your town adopted before you skip it.',
+  },
+];
+
+export const sources = [
+  { label: 'City of Hopkins, MN, Asphalt Shingles (R905.2): 2:12 minimum slope, double underlayment to 4:12, 4 nails per strip shingle', href: 'https://hopkinsmn.com/615/Asphalt-Shingles-R9052' },
+  { label: 'City of Hopkins, MN, Roof Replacement Installation: two-layer limit, permits', href: 'https://hopkinsmn.com/608/Roof-Replacement-Installation' },
+  { label: 'Jaspector, IRC 2021 drip edge code (R905.2.8.5) summary', href: 'https://www.jaspector.com/codes/irc-2021/ch09-roof-assemblies/roof-drip-edge-code/' },
+  { label: 'IKO, How many shingles in a bundle: bundles per square, starter and cap coverage, waste', href: 'https://www.iko.com/na/blog/how-many-shingles-in-a-bundle/' },
+  { label: 'IKO Stormtite synthetic underlayment: 1,000 sq ft per roll', href: 'https://iko.com/na/residential-roofing-accessories/synthetic-underlayments/stormtite' },
+  { label: 'Owens Corning TruDefinition Duration specifications', href: 'https://www.owenscorning.com/en-us/roofing/shingles/trudefinition-duration' },
+  { label: 'This Old House, shingle roof cost (updated March 12, 2026)', href: 'https://www.thisoldhouse.com/roofing/shingle-roof-cost' },
+  { label: 'Fixr, cost to shingle a roof (updated January 30, 2026)', href: 'https://www.fixr.com/costs/install-roof-shingles' },
+];
+
+## How to use this
+
+1. **Measure the footprint, overhangs included.** Length runs along the ridge. Width runs eave to eave.
+2. **Enter the pitch and pick the shape.** A gable has two slopes and rake edges. A hip slopes on all four sides.
+3. **Set waste and bundles per square.** The big number is the bundle count to order. Add prices for a material total.
+
+## The formula behind it
+
+Roofers buy by the square, and a square is 100 square feet of roof surface.
+
+1. **Footprint.** Length times width.
+2. **Pitch factor.** The square root of rise squared plus 144, divided by 12. A 6 in 12 roof is 1.118.
+3. **Roof area.** Footprint times pitch factor.
+4. **Squares.** Area divided by 100, then add waste.
+5. **Bundles.** Squares times bundles per square, rounded up.
+6. **Edges.** Drip edge and starter run the eaves and rakes. Cap runs the ridge and hips.
+
+Worked example: a 40 x 30 ft gable at 6 in 12 is 1,200 sq ft of footprint and 1,342 sq ft of roof. That's 13.4 squares, or 14.8 with 10% waste. At 3 bundles a square, buy 45 bundles, 2 rolls of 1,000 sq ft underlayment and 15 pieces of drip edge for 147 feet of edge.
+
+## Pitch factor table
+
+Pitch changes the order more than most people expect. A 12 in 12 roof has 41% more surface than the flat footprint under it.
+
+| Pitch    | Pitch factor | Roof sq ft per 1,000 sq ft of footprint | Bundles at 10% waste |
+| -------- | -----------: | --------------------------------------: | -------------------: |
+| 3 in 12  |        1.031 |                                   1,031 |                   35 |
+| 4 in 12  |        1.054 |                                   1,054 |                   35 |
+| 5 in 12  |        1.083 |                                   1,083 |                   36 |
+| 6 in 12  |        1.118 |                                   1,118 |                   37 |
+| 7 in 12  |        1.158 |                                   1,158 |                   39 |
+| 8 in 12  |        1.202 |                                   1,202 |                   40 |
+| 9 in 12  |        1.250 |                                   1,250 |                   42 |
+| 10 in 12 |        1.302 |                                   1,302 |                   43 |
+| 12 in 12 |        1.414 |                                   1,414 |                   47 |
+
+The bundle column assumes 3 bundles per square. The same factor works for hip roofs, because every plane of an equal-pitch roof slopes the same amount. Mixed pitches are different: run a 6 in 12 main roof and a 3 in 12 porch separately, then add them. Don't guess pitch from the street. Going from 6 to 8 in 12 adds 7.5% to the roof.
+
+<AdSlot variant="in-content" />
+
+## Tear-off vs overlay: which one
+
+This fork moves both the price and the life of the job.
+
+**Overlay: the good.** No tear-off labor, no dumpster full of old shingles, and a faster job. Tear-off runs $1 to $5 a square foot, per This Old House in 2026, so on a 1,342 sq ft roof you skip roughly $1,300 to $6,700.
+
+**Overlay: the bad.** Nobody sees the deck, so soft sheathing and failed flashing stay buried. The new shingles show the bumps of the old ones. Many codes allow two layers at most, so the next roof is a forced double tear-off.
+
+**Tear-off: the good.** The crew sees and replaces bad decking. You get new underlayment, drip edge and ice barrier where code wants them, all lapped right. The roof lies flat and you start the clock fresh.
+
+**Tear-off: the bad.** It costs more, makes a mess, and leaves the house open to weather for a day or two. Rotten decking found mid-job is billed per sheet, so get that price in writing first.
+
+If you already have two layers, the decision is made: tear off. If you have one layer in good shape and plan to sell soon, an overlay can make sense.
+
+## Waste factor and bundles: what the defaults assume
+
+The default is 10% waste and 3 bundles per square. IKO puts typical shingle waste at 10 to 15 percent, and smaller roofs run higher because each cut is a bigger share of the job.
+
+**Use 5%** only for a plain gable with long, unbroken runs.
+
+**Use 10%** for a typical gable with a few vents and a chimney.
+
+**Use 15%** for a hip roof or any roof with valleys. Every hip and valley gets cut on both sides.
+
+**Use 20%** for dormers, turrets and roofs that change direction every few feet.
+
+Bundles per square is printed on the wrapper. Three covers most 3-tab and architectural shingles. Some heavy designer and shake-look lines take 4 or 5. Starter and cap are rated in linear feet per bundle, so read those wrappers too.
+
+## Materials by roof type
+
+| Roof type             | Waste  | Drip edge runs  | Cap runs        | Underlayment layers |
+| --------------------- | ------ | --------------- | --------------- | ------------------- |
+| Simple gable          | 5–10%  | Eaves and rakes | Ridge           | 1                   |
+| Gable with valleys    | 15%    | Eaves and rakes | Ridge           | 1                   |
+| Hip                   | 15%    | All eaves       | Ridge and 4 hips | 1                   |
+| Cut-up, dormers       | 20%    | Eaves and rakes | Ridges and hips | 1                   |
+| Low slope, 2 to 4 in 12 | 10%  | Eaves and rakes | Ridge           | 2                   |
+
+A hip roof has more cap and no rakes. On the 40 x 30 example, the gable needs 40 feet of cap and the hip needs 100. A steep roof costs more to install even when the material math is the same, because crews work slower.
+
+## Code rules for shingle roofs
+
+These are International Residential Code rules as of November 2026. Most states adopt the IRC with changes, so your building department has the final word.
+
+- **Slope.** Asphalt shingles go only on roofs of 2 in 12 or steeper.
+- **Underlayment.** From 2 in 12 up to 4 in 12, code calls for two layers.
+- **Nails.** Strip shingles take at least 4 nails each. Follow the wrapper's high-wind pattern where it applies.
+- **Drip edge.** R905.2.8.5 calls for it at eaves and rakes, lapped 2 inches and nailed no more than 12 inches on center. Some places amend this out. Hopkins, Minnesota says its code doesn't require roof edging.
+- **Ice barrier.** Many cold-climate towns require it at the eaves. Hopkins, Minnesota requires it on every roof.
+- **Permits.** Most cities want a reroof permit, and many inspect the deck before shingles go on.
+
+## Roofing costs in 2026
+
+Use the bundle count to price materials at your supplier. Use the range below to sanity-check a contractor's bid.
+
+| Item                          | 2026 range                 | Source               |
+| ----------------------------- | -------------------------- | -------------------- |
+| Asphalt shingles, installed   | $3.44–$12 per sq ft        | This Old House, Mar. |
+| Shingle roof, installed       | $400–$1,800 per square     | Fixr, Jan.           |
+| Tear-off of the old roof      | $1–$5 per sq ft            | This Old House, Mar. |
+| Labor share of the job        | About 60%                  | This Old House, Mar. |
+
+Prices checked November 2026. A bid should say whether tear-off, decking repair and disposal are included.
+
+## Common mistakes
+
+- **Using floor area.** The listing's square footage is living space, not roof. Measure the footprint plus overhangs.
+- **Skipping the pitch factor.** A steep roof can be 25% bigger than its footprint.
+- **Forgetting starter and cap.** Buy the matching starter for the edges and cap for the ridge.
+- **One layer of underlayment on a 3 in 12 roof.** Code wants two between 2 and 4 in 12.
+- **Ordering with zero waste.** You'll run short on the last slope, and the new lot may not match the color.
+- **Overlaying a second layer on a sagging deck.** Fix the deck first. New shingles won't hide it.

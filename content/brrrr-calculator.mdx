@@ -1,0 +1,150 @@
+export const meta = {
+  title: 'BRRRR Calculator: Cash Left In, Cash-Out and Cash Flow',
+  description:
+    'Free BRRRR calculator. See the cash left in your deal, cash-out at refinance, the new loan payment, post-refi cash flow and cash-on-cash return in seconds.',
+  h1: 'BRRRR Calculator',
+  subhead:
+    'See how much cash stays in the deal after the refinance, your new payment and your cash flow. The math runs in your browser.',
+  dataYear: 2026,
+};
+
+export const faqs = [
+  {
+    q: 'What does BRRRR stand for?',
+    a: 'Buy, rehab, rent, refinance, repeat. You buy a property that needs work, fix it, put a tenant in, then refinance against the higher after-repair value. The refinance pays back some or all of your cash, and you use that cash on the next deal. The goal is to keep owning the rental with little of your own money left in it.',
+  },
+  {
+    q: 'How do you calculate cash left in a BRRRR deal?',
+    a: 'Add the purchase price, closing costs, rehab and holding costs. Subtract any purchase loan to get your cash in. Then take the new loan, minus refinance closing costs and the purchase-loan payoff. That is your cash out. Cash in minus cash out is what stays in the deal. In the default example, $200,000 in and $182,500 out leaves $17,500.',
+  },
+  {
+    q: 'What is the 70% rule in BRRRR?',
+    a: 'It is a rule of thumb, not a law. Pay no more than 70% of the after-repair value minus the rehab budget. On a $250,000 ARV with a $40,000 rehab, that caps the price at $135,000. The default example pays $150,000 and still leaves only $17,500 in, so treat the rule as a quick screen, then run the real numbers.',
+  },
+  {
+    q: 'How long do you have to wait to do a cash-out refinance?',
+    a: 'Lenders call it seasoning, and each lender and loan program sets its own period. Some count from the purchase date, others from when the rehab is done. Ask your lender for the seasoning rule and the maximum cash-out loan-to-value in writing before you buy. Then budget holding costs for every month you wait.',
+  },
+  {
+    q: 'What loan-to-value can you get on a rental cash-out refinance?',
+    a: 'Your lender sets the cap, and caps differ by lender, loan program and unit count. The calculator starts at 75% as an example, not a rule. In 2026, a one-unit loan above $832,750 in most of the US is over the conforming limit, so it falls under different lending rules and pricing. Get the cap in writing first.',
+  },
+  {
+    q: 'What does an infinite return mean in BRRRR?',
+    a: 'It means the refinance gave back every dollar you put in and the rental still cash flows. Cash-on-cash divides cash flow by cash left in, and dividing by zero has no ceiling. In the example, an ARV of $280,000 returns all $200,000 plus $5,000 extra. But cash flow drops to about $100 a year, so one bad month erases it.',
+  },
+  {
+    q: 'What happens if the appraisal comes in low on a BRRRR?',
+    a: 'The lender lends against the appraised value, not your estimate. At 75% loan-to-value, every $10,000 the appraisal drops costs you $7,500 of cash-out. In the example, a $230,000 appraisal leaves $32,500 in the deal instead of $17,500. Run the low case before you buy, and keep enough cash to live with it.',
+  },
+  {
+    q: 'Can you deduct BRRRR rehab costs on your taxes?',
+    a: 'Not all at once if the work improves the property. IRS Publication 527 says you must capitalize improvements and depreciate them. For 2026, residential rental property is depreciated over 27.5 years under 26 U.S.C. 168(c). Repairs and maintenance can be deducted in the year paid. Ask a tax pro to sort your rehab invoices into the right bucket.',
+  },
+];
+
+export const sources = [
+  { label: 'IRS Publication 527 (2025 edition, latest), Residential Rental Property: improvements, repairs, points, Schedule E, $25,000 allowance', href: 'https://www.irs.gov/publications/p527' },
+  { label: '26 U.S.C. 168(c), (d)(2) and (e)(2): 27.5-year recovery period, mid-month convention, 80% dwelling-unit test', href: 'https://www.law.cornell.edu/uscode/text/26/168' },
+  { label: '26 U.S.C. 469(i): $25,000 rental real estate offset and $100,000 phase-out', href: 'https://www.law.cornell.edu/uscode/text/26/469' },
+  { label: 'FHFA, Conforming Loan Limit Values for 2026 (released November 25, 2025)', href: 'https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-values-for-2026' },
+  { label: 'FHFA, Calculating 2026 Conforming Loan Limit Values: two- to four-unit limits', href: 'https://www.fhfa.gov/document/d/cll/fhfa-cll-addendum-cy2026.pdf' },
+];
+
+## How to use this
+
+1. **Enter the buy side.** Purchase price, closing costs, rehab budget and holding costs until the refinance. If a hard-money loan funds the buy, enter what you'll owe on it at the refinance.
+2. **Enter the refinance.** Use a conservative after-repair value, the loan-to-value your lender quotes, and its closing costs, rate and term.
+3. **Enter rent and expenses.** The big number is cash left in the deal. Cash out, the new payment and cash flow sit under it.
+
+## The formula behind it
+
+1. **All-in cost.** Price plus closing costs, rehab and holding costs.
+2. **Cash in.** All-in cost minus any purchase loan.
+3. **New loan.** ARV times the refinance loan-to-value.
+4. **Cash out.** New loan minus refinance closing costs and the purchase-loan payoff.
+5. **Cash left in.** Cash in minus cash out.
+6. **Cash flow.** Net operating income minus the new loan payments. Cash-on-cash is cash flow divided by cash left in.
+
+Worked example: $150,000 plus $4,000 closing, $40,000 rehab and $6,000 holding is $200,000, all cash. At 75% of a $250,000 ARV, the new loan is $187,500. Take off $5,000 in closing costs and $182,500 comes back. You leave $17,500 in. Rent of $2,200 nets $16,865.60 a year. The new payment is $1,247.44 a month at 7% over 30 years, so cash flow is $1,896 a year, or $158 a month. That's 10.84% cash-on-cash.
+
+## How the appraisal moves cash left in
+
+Same deal, same 75% loan-to-value, four appraisals. Only the ARV changes.
+
+| Appraised ARV | New loan | Cash left in | Cash flow per year | Cash-on-cash |
+| ------------- | -------: | -----------: | -----------------: | -----------: |
+| $230,000      | $172,500 |      $32,500 |             $3,094 |        9.52% |
+| $250,000      | $187,500 |      $17,500 |             $1,896 |       10.84% |
+| $270,000      | $202,500 |       $2,500 |               $699 |       27.95% |
+| $280,000      | $210,000 |           $0 |               $100 |     Infinite |
+
+At 75%, every $10,000 of appraised value is $7,500 of loan. A higher appraisal pulls more cash out, but the bigger loan carries a bigger payment, so cash flow shrinks.
+
+Look at the last row. The refinance hands back all $200,000 plus $5,000 extra, and the return reads infinite. The rental clears about $100 a year. One vacant month or one water heater puts you in the red. The $230,000 row leaves more cash stuck, but debt service coverage is 1.22 instead of 1.01, and the property carries itself.
+
+The appraiser picks the ARV from recent sales, not your rehab receipts. Run the low row before you buy.
+
+<AdSlot variant="in-content" />
+
+## BRRRR vs buying a rent-ready rental: which one
+
+**BRRRR: the good.** You buy below market because the place needs work, and the rehab forces equity you can borrow against. In the example, $17,500 stays in a rental with $62,500 of equity. That recycled cash funds the next deal.
+
+**BRRRR: the bad.** Two closings, two sets of fees. Rehab runs over. Holding costs pile up every month the place sits empty. The appraisal can come in low, and the lender's seasoning period can stretch the wait. Pulling more cash out also means a bigger loan and thinner cash flow.
+
+**Rent-ready: the good.** Rent starts in month one. One loan, one closing, no contractor.
+
+**Rent-ready: the bad.** You pay retail, so there's no forced equity. A $250,000 rental at 25% down ties up $62,500 before closing costs, and that cash stays in. Your cash-on-cash return is usually lower. Run it on the [cash-on-cash return calculator](/cash-on-cash-return-calculator).
+
+Pick BRRRR if you can manage a rehab and have cash to cover a low appraisal. Pick rent-ready if you can't.
+
+## What the defaults assume
+
+The refinance happens after the rehab, with a tenant in place. Cash flow is year one after the refinance, before income tax.
+
+Management, repairs and capital-expense reserves are 18% of collected rent. Vacancy is 5%. Holding costs are one total you enter: purchase-loan interest, taxes, insurance and utilities for every month until the refinance closes. Refinance closing costs come out of the loan proceeds.
+
+Change these when they don't fit. Raise holding costs if your lender's seasoning period is long or the rehab runs late. Raise the 18% on an older building with old systems. If your county reassesses after a sale or permitted work, raise the property tax line to match the new value.
+
+## Inputs by situation
+
+| Situation                        | What to change                | Why                                 |
+| -------------------------------- | ----------------------------- | ----------------------------------- |
+| All-cash purchase                | Purchase loan at $0           | Every dollar in is yours            |
+| Hard-money purchase              | Enter the payoff at refinance | The refinance pays it off first     |
+| Rehab running late               | Raise holding costs           | Each month adds interest and bills  |
+| Old roof, HVAC or plumbing       | Raise the 18% to 20% or more  | Big repairs come due sooner         |
+| You manage it yourself           | Lower the 18%                 | You trade your time for the fee     |
+| Appraiser comps look thin        | Lower the ARV                 | Plan on the low appraisal           |
+
+A hard-money loan doesn't change cash left in. It shrinks cash in and cash out by the same amount. Its interest does raise holding costs, so pad the timeline.
+
+## Rules and requirements
+
+**Lender rules.** Cash-out refinances on rentals carry a loan-to-value cap and often a seasoning period. Each lender and program sets its own. Get both in writing before you buy.
+
+**Taxes for 2026.** IRS Publication 527 says you must capitalize money spent to improve a rental. Repairs and maintenance are deducted in the year paid. Under 26 U.S.C. 168(c), residential rental property is depreciated over 27.5 years with a mid-month convention. A building counts as residential rental if 80% or more of its gross rental income comes from dwelling units. Land can't be depreciated, so split the price between land and building.
+
+Points on the refinance loan are deducted over the life of the loan, not all at once. Rental income and expenses go on Schedule E. If the rental shows a loss and you actively participate, 26 U.S.C. 469(i) lets you deduct up to $25,000 against other income. That allowance shrinks by 50% of income over $100,000. This is an estimate, not tax advice.
+
+## Numbers to know for 2026
+
+| Figure                                   | 2026 value                 |
+| ---------------------------------------- | -------------------------- |
+| Residential rental depreciation          | 27.5 years, mid-month      |
+| Rental loss allowance, active owners     | Up to $25,000              |
+| Allowance phase-out (MAGI)               | $100,000 to $150,000       |
+| Conforming loan limit, 1 unit, most areas | $832,750                  |
+| Conforming loan limit, 2 to 4 units      | $1,066,250 to $1,601,750   |
+
+The loan limits come from FHFA's 2026 release. A refinance above the limit for your unit count isn't a conforming loan, so expect different rules and pricing. High-cost counties in the lower 48 go up to $1,249,125 for one unit. The tax figures are statutory and apply to 2026 returns.
+
+## Common mistakes
+
+- **Using your ARV instead of the appraiser's.** Recent sales set value, not your receipts.
+- **Leaving out holding costs.** They run every month the place sits empty.
+- **Buying before you know the refinance terms.** Get the seasoning rule and loan-to-value cap first.
+- **Chasing an infinite return.** Pulling every dollar out can kill the cash flow.
+- **Skipping a rehab contingency.** Old houses hide rot and bad wiring.
+- **Deducting the whole rehab in year one.** Improvements are depreciated over 27.5 years.

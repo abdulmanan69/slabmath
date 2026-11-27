@@ -1,0 +1,151 @@
+export const meta = {
+  title: 'Overtime Calculator: Time and a Half and Double Time',
+  description:
+    'Free overtime calculator. Get weekly gross pay, time-and-a-half and double-time hours under federal FLSA rules or California, Alaska, Colorado and Nevada law.',
+  h1: 'Overtime Calculator',
+  subhead: 'Get weekly gross pay, overtime and double-time hours under federal or state 2026 rules. The math runs in your browser.',
+  dataYear: 2026,
+};
+
+export const faqs = [
+  {
+    q: 'How is overtime calculated under federal law?',
+    a: 'The FLSA requires at least 1.5 times your regular rate for every hour over 40 in a workweek. It has no daily overtime and no double-time requirement, so a 12-hour day in a 40-hour week earns no premium federally. At $22 an hour, overtime pays $33. Those are the rules in force for 2026 unless your state adds more.',
+  },
+  {
+    q: 'Which states have daily overtime in 2026?',
+    a: 'Four states require daily overtime for most private-sector workers: California, Alaska, Colorado and Nevada. California and Alaska start it after 8 hours in a workday. Nevada uses 8 hours in a 24-hour period, but only for workers paid under $18.00 an hour. Colorado starts after 12 hours in a workday or 12 consecutive hours. Most other workers follow the federal 40-hour week.',
+  },
+  {
+    q: 'When do you get double time in California?',
+    a: 'California pays double the regular rate for hours over 12 in a workday, and for hours over 8 on the seventh consecutive day worked in a workweek. The first 8 hours of that seventh day pay 1.5 times. Federal law never requires double time, so these 2026 rules come from California law and the Labor Commissioner, not the FLSA.',
+  },
+  {
+    q: 'Is overtime tax-free in 2026?',
+    a: 'Partly. For 2025 through 2028, a federal deduction covers qualified overtime: only the half-time premium the FLSA requires, not your whole overtime check. The 2026 cap is $12,500, or $25,000 on a joint return, and it phases out above $150,000 of modified adjusted gross income, $300,000 joint. It is an income tax deduction, so Social Security and Medicare still apply.',
+  },
+  {
+    q: 'How do you calculate time and a half?',
+    a: 'Multiply your regular hourly rate by 1.5. At $22 an hour, time and a half is $33 and double time is $44. Then multiply by the overtime hours. Seven hours over 40 at $22 is 7 times $33, or $231, on top of $880 for the first 40. Those multipliers hold for 2026 under federal law and every state rule here.',
+  },
+  {
+    q: 'Does Alaska require daily overtime?',
+    a: 'Yes, for most employers with 4 or more employees. Alaska law requires 1.5 times the regular rate for hours over 8 in a day or over 40 in a workweek. Hours already paid as daily overtime are not counted again toward the 40, so you never get paid twice for one hour. Alaska has no double-time rule in 2026.',
+  },
+  {
+    q: 'How does Nevada daily overtime work in 2026?',
+    a: 'From July 1, 2026, Nevada workers who earn less than $18.00 an hour get 1.5 times pay for hours over 8 in any 24-hour period. That cutoff is 1.5 times the $12.00 state minimum wage. Workers at $18.00 or more get overtime only after 40 hours in a week. The rule applies unless your job is exempt under NRS 608.018.',
+  },
+  {
+    q: 'How does Colorado overtime work?',
+    a: 'Colorado COMPS Order #40, in effect since February 1, 2026, requires 1.5 times pay for work over 40 hours in a workweek, over 12 hours in a workday, or over 12 consecutive hours. The employer uses whichever count pays you more, not all three added together. Colorado has no double-time rule. Its 2026 minimum wage is $15.16 an hour.',
+  },
+];
+
+export const sources = [
+  { label: 'US Department of Labor, Wage and Hour Division: Overtime pay', href: 'https://www.dol.gov/agencies/whd/overtime' },
+  { label: 'US Department of Labor, FLSA FAQ: no double-time or daily overtime requirement', href: 'https://www.dol.gov/agencies/whd/flsa/faq' },
+  { label: 'US Department of Labor, State minimum wage and overtime laws', href: 'https://www.dol.gov/agencies/whd/minimum-wage/state' },
+  { label: 'California Department of Industrial Relations, Labor Commissioner: Overtime FAQ', href: 'https://www.dir.ca.gov/dlse/faq_overtime.htm' },
+  { label: 'Alaska Statutes 23.10.060, overtime compensation', href: 'https://www.akleg.gov/basis/statutes.asp?media=print&secStart=23.10.060&secEnd=23.10.060' },
+  { label: 'Nevada Labor Commissioner, Annual Bulletin: Daily Overtime, effective July 1, 2026', href: 'https://labor.nv.gov/uploadedFiles/labornvgov/content/Employer/26.06.29%20Annual%20Bulletin%20-%20Daily%20Overtime.pdf' },
+  { label: 'Colorado CDLE, COMPS Order #40 (7 CCR 1103-1), effective February 1, 2026', href: 'https://cdle.colorado.gov/sites/cdle/files/adopted_2026_comps_order_%2340_7_ccr_1103-1_12.8.25.docx' },
+  { label: 'IRS, One Big Beautiful Bill Act: tax deductions for working Americans and seniors', href: 'https://www.irs.gov/newsroom/one-big-beautiful-bill-act-tax-deductions-for-working-americans-and-seniors' },
+];
+
+## How to use this
+
+1. **Enter your hourly rate and pick the rule.** Pick your state if it's California, Alaska, Colorado or Nevada. Everyone else uses the federal rule.
+2. **Enter hours day by day.** Day 1 is the first day of your workweek. Put 0 on days off. If you only know the weekly total, type it in the last box instead.
+3. **Read the gross pay.** The big number is the week before taxes. The stats split regular, time-and-a-half and double-time hours.
+
+## The formula behind it
+
+1. **Each day.** Hours up to 8 are regular. Hours over 8, up to 12, are time and a half. Hours over 12 are double time.
+2. **Seventh straight day.** If you work all seven days of the workweek, the first 8 hours on day 7 are time and a half and the rest double time.
+3. **The week.** Add up the regular hours. Any regular hours over 40 move to time and a half.
+4. **Pay.** Regular hours times your rate, plus 1.5x hours times 1.5 times the rate, plus 2x hours times twice the rate.
+
+The federal rule is one step: hours over 40 in the workweek at 1.5 times.
+
+Worked example: $22 an hour, five days of 8, 10, 8, 13 and 8 hours. That's 47 hours. Day 2 adds 2 hours at time and a half. Day 4 adds 4 at time and a half and 1 at double time. Pay is $880 for 40 regular hours, $198 for 6 hours at $33 and $44 for 1 hour at $44: $1,122. Under the federal rule it's $1,111, so California adds $11.
+
+## Overtime rules by state, 2026
+
+| Rule         | Daily overtime             | Weekly overtime | Double time                                  | Who it covers                       |
+| ------------ | -------------------------- | --------------- | -------------------------------------------- | ----------------------------------- |
+| Federal FLSA | None                       | Over 40 at 1.5x | None                                         | Covered nonexempt employees         |
+| California   | Over 8 at 1.5x             | Over 40 at 1.5x | Over 12 a day; over 8 on the 7th straight day | Alternative workweeks differ        |
+| Alaska       | Over 8 at 1.5x             | Over 40 at 1.5x | None                                         | Employers with 4 or more employees  |
+| Nevada       | Over 8 in 24 hours at 1.5x | Over 40 at 1.5x | None                                         | Daily rule only under $18.00 an hour |
+| Colorado     | Over 12 at 1.5x            | Over 40 at 1.5x | None                                         | Also over 12 consecutive hours      |
+
+The state rules stack on top of federal law. You get whichever pays more, never both on the same hour. Alaska's statute says it outright: weekly hours are counted without the hours already paid as daily overtime. California works the same way.
+
+Only these four states have daily overtime for most private employees, per the Department of Labor's state table. Oregon has a daily rule after 10 hours, but only in nonfarm canneries, driers and packing plants. Kansas (46 hours) and Minnesota (48 hours) set weekly lines above 40, so the federal 40-hour rule controls wherever the FLSA covers the job.
+
+<AdSlot variant="in-content" />
+
+## Daily vs weekly overtime: which one helps you
+
+**Weekly overtime: the good.** It's simple. Every hour past 40 pays time and a half, however the days fall.
+
+**Weekly overtime: the bad.** Long days earn nothing extra. Four 10-hour days or three 13-hour shifts total 40 or less, so federal law pays straight time. If your employer can squeeze your hours into fewer, longer days, you lose the premium you'd get in a daily-overtime state.
+
+**Daily overtime: the good.** Long days pay more even in a short week. In California, a single 13-hour shift pays 4 hours at time and a half and 1 at double time.
+
+**Daily overtime: the bad.** Employers can schedule around it, for example by capping shifts at 8 hours. A California alternative workweek can make a 4-by-10 week pay no daily overtime. Nevada's daily rule disappears the moment your rate hits $18.00.
+
+## What the default assumes
+
+The default is $22 an hour in California, five days in a row, 47 hours. It treats the rate you enter as your regular rate. If your pay mixes rates, ask payroll what regular rate it uses and enter that.
+
+It assumes you're a nonexempt employee.
+
+Each row is one workday. Colorado also counts 12 consecutive hours across the start and end of the workday, so a shift that crosses midnight can earn overtime this misses. Nevada counts any 24-hour period, which the rows treat as one day.
+
+California's seventh-day rule fires only when all seven rows have hours. Leave a 0 in any row and the week has no seventh straight day.
+
+## Hours by situation
+
+| Situation                                  | Rule       | Overtime result                         |
+| ------------------------------------------ | ---------- | --------------------------------------- |
+| Four 10-hour days in Texas                 | Federal    | None, 40 hours is the line              |
+| Four 10-hour days in California            | California | 8 hours at 1.5x, unless alternative week |
+| Six 8-hour days anywhere                   | Federal    | 8 hours at 1.5x                         |
+| Seven 8-hour days in California            | California | 16 hours at 1.5x                        |
+| One 10-hour day at $17 in Nevada           | Nevada     | 2 hours at 1.5x                         |
+| One 13-hour day in a 39-hour Colorado week | Colorado   | 1 hour at 1.5x                          |
+
+The seven-day row surprises people. Day 7's first 8 hours are time and a half, and days 1 to 6 still total 48 regular hours, so 8 more move over.
+
+## Rules and requirements
+
+Federal overtime comes from the Fair Labor Standards Act. Covered, nonexempt employees get at least 1.5 times the regular rate for hours over 40 in a workweek. The FLSA has no daily overtime and no double time.
+
+California's alternative workweek schedules change its daily lines. Alaska's rule is AS 23.10.060. It exempts employers with fewer than 4 employees and lists other exemptions, including agriculture. Nevada's Labor Commissioner sets the $18.00 daily line in an annual bulletin, effective July 1, 2026. Colorado's COMPS Order #40 took effect February 1, 2026 and exempts some jobs, including agriculture. It also bans averaging hours across workweeks.
+
+For tax years 2025 through 2028, the federal overtime deduction covers only the half portion of time and a half the FLSA requires. This is an estimate, not legal advice.
+
+## 2026 numbers to know
+
+| Item                                   | 2026 figure                       |
+| -------------------------------------- | --------------------------------- |
+| Federal overtime line                  | Over 40 hours a week, 1.5x        |
+| California daily lines                 | Over 8 at 1.5x, over 12 at 2x     |
+| Nevada daily-overtime wage cutoff      | Under $18.00 an hour              |
+| Nevada minimum wage                    | $12.00 an hour                    |
+| Colorado minimum wage                  | $15.16 an hour                    |
+| Overtime deduction cap                 | $12,500, or $25,000 joint         |
+| Deduction phase-out starts             | $150,000 MAGI, or $300,000 joint  |
+
+At the $22 default, the FLSA premium on 7 hours over 40 is $77. That's the part of the week's pay the federal deduction can cover.
+
+## Common mistakes
+
+- **Averaging two weeks.** A 50-hour week and a 30-hour week still owe 10 hours of overtime.
+- **Counting daily overtime twice.** Hours paid at time and a half for the day don't count again toward 40.
+- **Expecting daily overtime under federal law.** Outside four states, a 12-hour day in a 40-hour week pays straight time.
+- **Entering a weekly total in California.** The total can't see daily overtime. Enter the days.
+- **Calling overtime tax-free.** The deduction covers only the FLSA half-time premium, up to the cap.
+- **Missing the seventh day.** In California, a seventh straight workday changes the whole day's rate.

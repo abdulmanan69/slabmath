@@ -1,0 +1,160 @@
+export const meta = {
+  title: 'Debt Avalanche Calculator: Highest APR First',
+  description:
+    'Free debt avalanche calculator. List your debts and an extra payment to get your payoff date, total interest, the order debts clear and a snowball comparison.',
+  h1: 'Debt Avalanche Calculator',
+  subhead:
+    'Get your payoff date, total interest and payoff order, highest APR first, with a snowball comparison. It runs in your browser.',
+  dataYear: 2026,
+};
+
+export const faqs = [
+  {
+    q: 'What is the debt avalanche method?',
+    a: 'You pay the minimum on every debt and send all extra money to the one with the highest APR. When it is gone, its minimum and the extra move to the next highest rate. Because the most expensive balance always shrinks first, avalanche pays the least total interest of any order that uses the same monthly budget.',
+  },
+  {
+    q: 'How much money does the debt avalanche method save?',
+    a: 'It depends on how far apart your rates are. On the default debts the savings over snowball is $276.45. With one $12,000 card at 28.99% and three small low-rate debts, the gap grows to $1,140.46 and two months. The bigger and pricier your largest balance, the more avalanche saves.',
+  },
+  {
+    q: 'Should I rank debts by APR or by interest rate?',
+    a: 'Use the APR on each statement. On a credit card the APR is the periodic rate times 12, so it is the number to compare. On installment loans, the APR includes some fees, which is fine for ranking. If two debts tie, this calculator pays the smaller balance first, which gets you a closed account sooner.',
+  },
+  {
+    q: 'Where do 0% APR balances go in the avalanche?',
+    a: 'Last, while the 0% rate lasts. They cost nothing, so just pay the minimum. Watch the end date. A deferred-interest store card can bill all the interest back to the purchase date if any balance is left. Move that balance to the front a few months before the promo ends.',
+  },
+  {
+    q: 'What if my highest-rate debt is also my biggest?',
+    a: 'Avalanche still saves the most interest, but your first payoff may take a year or more. If that long stretch would make you quit, clear one tiny balance first for a quick win, then switch to avalanche. Run the calculator both ways and look at the snowball stat to see what the detour costs.',
+  },
+  {
+    q: 'Can I use the avalanche method with a debt consolidation loan?',
+    a: 'Yes. A consolidation loan replaces several debts with one, so enter it as a single debt at its APR. It only helps if the new rate is lower than the rates it pays off and you stop using the cards. Compare the loan against your current list in the calculator before you sign.',
+  },
+  {
+    q: 'What happens to my plan if a card raises my APR?',
+    a: 'Re-rank. Under the 2026 Regulation Z rules, an issuer has to give you 45 days written notice before most rate increases, so you will see it coming. Enter the new APR and run the calculator again. If that card now has the highest rate, it moves to the front of the avalanche.',
+  },
+  {
+    q: 'Do I have to keep paying the minimum on every debt?',
+    a: 'Yes, every month. Missing a minimum brings late fees, and once a card payment is more than 60 days late the issuer can apply a penalty APR to your existing balance. That rule is in Regulation Z as of 2026. A penalty rate can wipe out what the avalanche saves, so automate the minimums.',
+  },
+];
+
+export const sources = [
+  {
+    label: 'Federal Reserve, G.19 Consumer Credit release, Nov. 6, 2026: interest rate on credit card plans, 2026 Q3',
+    href: 'https://www.federalreserve.gov/releases/g19/current/default.htm',
+  },
+  {
+    label: 'CFPB, Regulation Z, 12 CFR 1026.53: allocation of payments above the minimum',
+    href: 'https://www.consumerfinance.gov/rules-policy/regulations/1026/53/',
+  },
+  {
+    label: 'CFPB, Regulation Z, 12 CFR 1026.55: limits on increasing rates, penalty APR after 60 days, 45-day notice',
+    href: 'https://www.consumerfinance.gov/rules-policy/regulations/1026/55/',
+  },
+];
+
+## How to use this
+
+1. **Enter each debt.** Balance, APR and required minimum, straight from the latest statement.
+2. **Set your extra payment.** That's the money you can add on top of the minimums every month. Pick a number you can hold.
+3. **Check the order and the gap.** The highest APR is first. The notes list the month each debt clears, and the snowball stat shows what smallest-balance-first would cost you.
+
+## The formula behind it
+
+Avalanche ranks debts by APR and points one fixed budget at the top of the list.
+
+1. **Budget.** Sum the minimums and add the extra. It doesn't change until you're done.
+2. **Interest.** Each balance grows by its APR divided by 12, every month.
+3. **Minimums.** Every open debt gets its minimum first.
+4. **Target.** The rest goes to the highest APR.
+5. **Roll over.** A paid-off debt's minimum moves to the next highest rate.
+
+Worked example: the four default debts are $24,300 with $690 in minimums. Add $200 for an $890 budget. The 29.99% store card clears in month 5, the 22.9% Visa in month 22, the 13.5% personal loan in month 25 and the 7.5% car loan in month 33. Total interest is $4,182.45.
+
+## Where your interest goes each month
+
+Month one on the default debts. This is the cost of waiting.
+
+| Debt          | Balance | APR    | Interest per month | Avalanche clears | Snowball clears |
+| ------------- | ------: | -----: | -----------------: | ---------------: | --------------: |
+| Store card    |  $1,100 | 29.99% |             $27.49 |          month 5 |         month 5 |
+| Visa          |  $6,500 | 22.90% |            $124.04 |         month 22 |        month 26 |
+| Personal loan |  $3,900 | 13.50% |             $43.88 |         month 25 |        month 15 |
+| Car loan      | $12,800 |  7.50% |             $80.00 |         month 33 |        month 33 |
+
+The Visa costs $124.04 a month, close to half the $275.41 total. Snowball parks it behind the personal loan until month 26. Avalanche goes after it the moment the store card clears in month 5, and finishes it in month 22.
+
+Both methods finish in month 33. The difference is what happens in between. Avalanche shrinks the Visa four months sooner, and those months of 22.9% interest are the $276.45 you keep.
+
+Balance is not the same as cost. The car loan is the biggest debt, but at 7.5% it costs less a month than the Visa at half the size. Rank by rate, and the interest takes care of itself.
+
+<AdSlot variant="in-content" />
+
+## Avalanche vs snowball: when the gap is worth it
+
+On the defaults, avalanche saves $276.45. That's real money, but small enough that plenty of people take the snowball's early wins instead. The gap grows when your rates spread out.
+
+Take one $12,000 card at 28.99%, a $3,000 personal loan at 9.99%, and two 0% payment plans of $800 and $1,500. Add $300 a month. Snowball clears the two 0% plans first, which saves nothing, and pays $5,536.74 in interest over 27 months. Avalanche hits the card from day one and pays $4,396.28 over 25 months. That's $1,140.46 and two months.
+
+**Avalanche: the honest downside.** In that example the first debt doesn't clear until month 20. If you need a win to stay on track, 20 months is a long time. And if your budget gets cut mid-plan, you have fewer closed accounts to show for it.
+
+**Snowball: the honest downside.** It spent six months of extra money on balances that cost zero, while the 28.99% card grew.
+
+The rule of thumb: if the snowball stat shows a gap under a few hundred dollars, pick whichever you will finish. If it shows four figures, avalanche is worth the patience.
+
+## What the calculator assumes
+
+**APRs stay put.** A variable APR follows an index such as the prime rate. If yours moves, re-run with the new rate. The order may change.
+
+**Ties go to the smaller balance.** Two debts at the same APR cost the same per dollar, so the smaller one goes first for a faster closed account.
+
+**The total payment never drops.** Issuers lower card minimums as balances fall. The calculator keeps your outlay fixed, because that's what drives the rollover.
+
+**Interest is monthly.** Cards bill on the average daily balance, so real numbers drift a few dollars. Close enough to rank and plan.
+
+**No new borrowing.** New charges on a card in the plan push every date back.
+
+Change the defaults when a promo rate is ending, when you expect a raise you'll add to the extra, or when a debt carries a prepayment penalty.
+
+## How to rank tricky debts
+
+| Debt                                   | Where it goes                         |
+| -------------------------------------- | ------------------------------------- |
+| 0% promo with no deferred interest     | Last, until the promo ends            |
+| Deferred-interest store card           | Front, a few months before the end    |
+| Variable-rate card                     | By today's APR, re-check each quarter |
+| Low-rate car loan                      | Last, or leave it out                 |
+| Federal student loans on an IDR plan   | Leave out                             |
+| Personal loan with a prepayment fee    | Rank by APR, add the fee              |
+
+A deferred-interest promo is the trap. If any balance is left on the end date, the interest from the purchase date can be billed all at once. Treat it as the highest-rate debt on your list for the last few months.
+
+## Rules that work for you
+
+These Regulation Z rules are in force in 2026.
+
+**Extra payments hit the highest APR inside a card.** When one card has balances at different rates, the issuer must apply everything above the minimum to the highest-rate balance first (12 CFR 1026.53). That's the avalanche, built into the law. In the last two billing cycles before a deferred-interest promo expires, the extra goes to the promo balance instead.
+
+**Rate hikes come with 45 days notice.** Most increases need written notice at least 45 days ahead. Issuers generally can't raise the rate in the account's first year, and a promo rate has to last at least six months (12 CFR 1026.55).
+
+**Penalty APRs have limits.** A penalty rate can hit an existing balance only after you are more than 60 days late. Six on-time payments in a row bring it back down.
+
+## Numbers to know
+
+The Federal Reserve's G.19 release, published November 6, 2026, puts the 2026 Q3 average APR at 22.36% on card accounts that paid interest. It was 21.52% in Q1 and 22.15% in Q2. The 2025 average was 22.32%. Across all accounts, including people who pay in full, Q3 averaged 21.19%. Those are bank averages, so store cards and cards for new credit often run higher. Rank with your own statement APRs.
+
+At 22.36%, every $1,000 on a card costs $18.63 a month in interest. At 7.5%, the car loan rate in the defaults, the same $1,000 costs $6.25. Each dollar moved from the cheap debt to the expensive one saves the difference.
+
+## Common mistakes
+
+- **Ranking by balance.** The biggest debt isn't the most expensive one. Sort by APR.
+- **Using an old APR.** Check this month's statement. Rates move.
+- **Paying off 0% debt early.** It costs nothing. Pay the minimum until the promo ends.
+- **Missing a deferred-interest date.** One leftover dollar can bring back months of interest.
+- **Skipping a minimum.** A penalty APR erases the savings.
+- **Quitting during the long first stretch.** The payoff speeds up once the first debt clears.

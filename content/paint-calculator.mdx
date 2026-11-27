@@ -3,7 +3,8 @@ export const meta = {
   description:
     'Free paint calculator. Enter room size, wall height, doors, windows and coats to get the gallons of paint to buy, with an exact figure and a quart count.',
   h1: 'Paint Calculator',
-  subhead: 'Gallons of paint for a room, with doors and windows taken out. Enter the room size, coats and your can’s coverage.',
+  subhead:
+    'Gallons of paint for a room, with doors and windows taken out. Enter the room size, coats and coverage. The math runs in your browser.',
 };
 
 export const faqs = [
@@ -13,23 +14,150 @@ export const faqs = [
   },
   {
     q: 'How many square feet does a gallon of paint cover?',
-    a: 'Most interior paint labels say 350 to 400 square feet per gallon for one coat on smooth, primed walls. Rough or textured walls, fresh drywall and porous surfaces soak up more, so real coverage runs lower. Use the number printed on your can, and use the low end of its range if your walls are textured.',
+    a: 'Most interior paint labels say 350 to 400 square feet per gallon for one coat on smooth, primed walls, and some list up to 450. Rough or textured walls, fresh drywall and porous surfaces soak up more, so real coverage runs lower. Use the number printed on your can, and use the low end if your walls are textured.',
   },
   {
     q: 'Do I need two coats of paint?',
-    a: 'Usually, yes. Two coats give even color and the durability the label promises. One coat can work when you repaint the same color over a clean wall. Going from dark to light, or painting bright reds and yellows, can take three coats, or a tinted primer first and then two coats of paint.',
+    a: 'Usually, yes. Two coats give even color and the durability the label promises, and makers like Valspar recommend two. One coat can work when you repaint the same color over a clean wall. Going from dark to light, or painting bright reds and yellows, can take three coats, or a tinted primer first and then two coats.',
+  },
+  {
+    q: 'How much paint do I need for a ceiling?',
+    a: 'Measure the floor: a 12 x 12 room has a 144 square foot ceiling. Two coats at 350 square feet per gallon is 0.82 gallons, so one gallon does it. Most people use a flat ceiling paint, so run the walls and ceiling separately. Pick the ceiling option here only if both get the same paint.',
+  },
+  {
+    q: 'Should I buy quarts or a gallon of paint?',
+    a: 'There are 4 quarts in a gallon, and a gallon often costs less than 3 quarts of the same paint. When the job comes in under a gallon, the calculator shows quarts so you can price both. Quarts make sense for an accent wall, a small bathroom or a color you are testing.',
+  },
+  {
+    q: 'Do I need to prime before painting?',
+    a: 'Prime new drywall, patched spots, bare wood and stained areas. Valspar says new or bare surfaces need a primer first, even under a paint-and-primer product. Over sound, clean paint of a similar color, you can skip it. For a big color change, a tinted primer can save you a third coat of finish paint.',
+  },
+  {
+    q: 'How long should paint dry between coats?',
+    a: 'Follow the can. Valspar 4000 interior paint, for example, lists a 4-hour recoat time at 77 degrees and 50% humidity. Cool rooms and humid days stretch that out. Recoat too soon and the roller pulls up the first coat. Wait too long on some paints and you may need to scuff the surface first.',
+  },
+  {
+    q: 'What if my house has lead paint?',
+    a: 'Homes built before 1978 may. EPA’s Renovation, Repair and Painting Rule requires paid contractors who disturb paint in those homes to be lead-safe certified. The rule generally does not cover owners working on their own home, but EPA still urges lead-safe practices. Test before you sand or scrape old paint.',
   },
 ];
 
-## How it works
+export const sources = [
+  { label: 'U.S. EPA, Renovation, Repair and Painting Program', href: 'https://www.epa.gov/lead/renovation-repair-and-painting-program' },
+  {
+    label: 'U.S. EPA, RRP Program: Contractors (minor repair thresholds, window and demolition rule)',
+    href: 'https://www.epa.gov/lead/renovation-repair-and-painting-program-contractors',
+  },
+  {
+    label: '40 CFR Part 59, Subpart D, Table 1: VOC content limits for architectural coatings',
+    href: 'https://www.law.cornell.edu/cfr/text/40/appendix-Table_1_to_subpart_D_of_part_59',
+  },
+  { label: 'Valspar 4000 Interior Paint product page: coverage, recoat time, coats, primer', href: 'https://valspar.com/en/products/interior-paints-primers/4000-interior-paint' },
+];
 
-Wall area is the room's perimeter times the wall height: two times length plus width, times height. The calculator subtracts 21 square feet for each door, a 3 x 7 foot opening, and 15 square feet for each window, a 3 x 5 foot opening. It multiplies by the number of coats, divides by your can's coverage, and rounds up to whole gallons.
+## How to use this
 
-If the total comes in under a gallon, it shows quarts too. Price both, because a gallon often costs less than three quarts.
+1. **Enter the room length, width and wall height in feet.** Measure the floor, then the wall from floor to ceiling.
+2. **Count the doors and windows, and pick your coats.** Two coats is the normal call. Add the ceiling only if it gets the same paint.
+3. **Enter the coverage from your can.** It's on the label, in square feet per gallon. The big number is gallons to buy.
 
-## Tips
+## The formula behind it
 
-- **Prime new drywall and patches.** Bare joint compound soaks up paint and flashes through the finish coat.
-- **Box your paint.** Pour every can of the same color into one big bucket and mix. Cans from different batches can differ slightly.
-- **Buy trim and ceiling paint separately.** They usually take a different sheen or color.
-- **Keep a little leftover** in a labeled jar for touch-ups.
+Paint is bought by the gallon and spread by the square foot.
+
+1. **Wall area.** Two times length plus width, times wall height.
+2. **Openings.** Subtract 21 square feet per door, a 3 x 7 foot opening, and 15 per window, a 3 x 5 foot opening.
+3. **Ceiling.** If included, add length times width.
+4. **Paint.** Area times coats, divided by the coverage per gallon.
+5. **Buy.** Round up to whole gallons. The quart count is the same number times 4, rounded up.
+
+Worked example with the defaults: a 12 x 12 room with 8-foot walls has 384 square feet of wall. Take out one door and two windows, 51 square feet, and you're at 333. Two coats is 666 square feet. Divided by 350, that's 1.90 gallons, or 8 quarts. Buy 2 gallons.
+
+## Paint by room size
+
+| Room (8 ft walls) | Wall area | Gallons, walls | With same-paint ceiling |
+| ----------------- | --------: | -------------: | ----------------------: |
+| 10 x 10 ft        |    269 sq ft |          2 (1.54) |                3 (2.11) |
+| 12 x 12 ft        |    333 sq ft |          2 (1.90) |                3 (2.73) |
+| 12 x 14 ft        |    365 sq ft |          3 (2.09) |                4 (3.05) |
+| 14 x 16 ft        |    429 sq ft |          3 (2.45) |                4 (3.73) |
+| 16 x 20 ft        |    525 sq ft |          3 (3.00) |                5 (4.83) |
+
+Every row assumes one door, two windows, two coats and 350 square feet per gallon. The exact gallons are in parentheses.
+
+Watch the rows that land just over a whole number. A 12 x 14 room needs 2.09 gallons, so you buy 3 and use a sliver of the third. If you can, buy 2 gallons and a quart and check whether the quart covers the gap.
+
+Wall height moves the number more than people expect. The same 12 x 12 room with 9-foot walls jumps to 381 square feet and 2.18 gallons. At 10 feet, it's 429 square feet and 2.45 gallons.
+
+<AdSlot variant="in-content" />
+
+## Separate primer vs paint-and-primer: which one
+
+Paint-and-primer products sell the idea of skipping a step. Sometimes that works.
+
+**Paint-and-primer: the good.** Over sound, clean, previously painted walls in a similar color, it hides well and saves a trip to the store. You buy one product and run two coats. For a repaint, that's often all you need.
+
+**Paint-and-primer: the bad.** It isn't a true primer on new or bare surfaces. Valspar's own product page says new or bare surfaces need a suitable primer first. Fresh drywall mud, bare wood, water stains and glossy surfaces still need the right primer, or the finish coat flashes, peels or bleeds.
+
+**Separate primer: the good.** Primer seals porous surfaces, blocks stains, and grips glossy paint. Tinted toward your finish color, it can cut a dark-to-light job from three finish coats to two.
+
+**Separate primer: the bad.** It's one more coat, one more drying period, and one more product to buy. On a wall that's already sound and close in color, it's wasted time.
+
+Rule of thumb: new drywall, patches, stains or a big color change mean primer. A same-color refresh on good walls means paint-and-primer or plain paint. To size the primer, run the calculator with 1 coat and the primer's coverage.
+
+## What the defaults assume
+
+**Doors are 3 x 7 feet and windows 3 x 5.** That's 21 and 15 square feet. Count a sliding patio door as two doors and a big picture window as two windows.
+
+**350 square feet per gallon.** That's the low end of most labels, which makes the answer run safe. Valspar 4000 lists 350 to 450. Textured or porous walls cover less, so drop to 300.
+
+**Two coats.** Standard for even color. Use 3 for a big color change without primer.
+
+**Trim and doors aren't counted.** Trim usually takes a different sheen, so buy it separately.
+
+**The ceiling uses the same paint.** If not, figure it by hand: length times width, times coats, divided by coverage.
+
+## Coats and coverage by situation
+
+| Situation                          | Coats            | Coverage to enter |
+| ---------------------------------- | ---------------- | ----------------: |
+| Same color, sound walls            | 1–2              |           350–400 |
+| New color, similar shade           | 2                |               350 |
+| Dark to light, or bright colors    | Primer + 2, or 3 |               350 |
+| New drywall                        | Primer + 2       |               350 |
+| Textured or porous walls           | 2                |               300 |
+| Ceiling, flat white                | 2                |               350 |
+
+Pick the row by the worst wall in the room, not the best. One water-stained wall or one patched area means primer for that wall at least.
+
+When you prime, run the calculator twice: once with 1 coat at the primer's coverage, and once with the finish coats. Primer labels list their own coverage, and it often differs from the finish paint.
+
+## Rules for paint
+
+**Lead paint.** EPA's Renovation, Repair and Painting Rule covers paid work that disturbs paint in homes and child care facilities built before 1978. Firms must be lead-safe certified. Small jobs are exempt: 6 square feet or less of paint per room inside, or 20 square feet or less outside. Window replacement and demolition are always covered. Owners working on their own home generally aren't covered, unless they rent it out, run a child care center there or flip houses.
+
+**VOC limits.** Federal rules in 40 CFR Part 59 cap the volatile organic compounds in architectural paint: 250 grams per liter for flat coatings, 380 for nonflat and 350 for primers. California's air districts and some other states set tighter limits. Check the label if you live in one.
+
+## Numbers to know
+
+| Item                         | Number                        |
+| ---------------------------- | ----------------------------- |
+| Typical coverage             | 350 to 450 sq ft per gallon   |
+| Recoat time (Valspar 4000)   | 4 hours at 77°F, 50% humidity |
+| Door deducted                | 21 sq ft                      |
+| Window deducted              | 15 sq ft                      |
+| Quarts per gallon            | 4                             |
+| Federal VOC limit, flat      | 250 g/L                       |
+
+Coverage and recoat time come from Valspar's 4000 interior paint page. The VOC limit is from 40 CFR Part 59. Check your own can, because coverage and dry times vary by product and sheen.
+
+Prices vary by brand, line and sheen. Compare the cost per square foot: divide the can price by its coverage.
+
+## Common mistakes
+
+- **Skipping primer on new drywall.** Joint compound soaks up paint and flashes through.
+- **Using one can at a time.** Pour same-color cans into one bucket so the color matches wall to wall.
+- **Forgetting wall height.** Nine-foot walls take about 14% more paint than eight-foot walls in a 12 x 12 room.
+- **Trusting the best-case coverage.** Use the low end on textured walls.
+- **Recoating too soon.** Wait for the recoat time on the can.
+- **Sanding old paint without testing.** In a pre-1978 home, test for lead first.

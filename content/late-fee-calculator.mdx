@@ -1,0 +1,164 @@
+export const meta = {
+  title: 'Late Fee Calculator: Interest on an Overdue Invoice',
+  description:
+    'Free late fee calculator. Enter the invoice amount and days late to get the late fee and total due under a monthly %, a daily annual rate, a flat fee or both.',
+  h1: 'Late Fee Calculator',
+  subhead:
+    'Get the late fee and total due on an overdue invoice under four fee types. It runs in your browser, so nothing is sent.',
+  dataYear: 2026,
+};
+
+export const faqs = [
+  {
+    q: 'How do you calculate a late fee on an invoice?',
+    a: 'Use the method your contract names. For a monthly rate, multiply the unpaid balance by the rate and by the months late, counting a started month as a full one. For an annual rate, multiply by the rate and by days late over 365. A flat fee is charged once. On $2,500 at 1.5% a month, 45 days late is $75.',
+  },
+  {
+    q: 'What is a reasonable late fee for an unpaid invoice?',
+    a: 'A monthly rate of 1% to 1.5% is common in business contracts, as is a flat fee sized to the cost of chasing the payment. The fee has to be legal in your state and agreed to in writing before the work starts. A fee far out of proportion to your real cost of waiting can be thrown out as a penalty.',
+  },
+  {
+    q: 'Is a 1.5% monthly late fee legal?',
+    a: 'It depends on your state, whether the client is a business or a consumer, and how the contract words it. 1.5% a month is 18% a year, which some states allow and others cap lower. There is no single national limit. Check your state’s statute or attorney general before you use it. Estimate, not legal advice.',
+  },
+  {
+    q: 'Can I charge a late fee if it is not in the contract?',
+    a: 'You can ask, but collecting it is another matter. A late fee is a contract term, so the client has to agree to it before the work starts. Adding one to an overdue invoice for the first time gives the client an easy reason to refuse. Put the fee in the contract, then repeat it on every invoice.',
+  },
+  {
+    q: 'How do I calculate daily interest on an overdue invoice?',
+    a: 'Divide the annual rate by 365 to get the daily rate, then multiply by the unpaid balance and the days late. At 18% a year, $2,500 that is 45 days late owes 2,500 × 0.18 × 45 ÷ 365, or $55.48. Daily interest charges the exact time a balance was late, so it never rounds up to a full month.',
+  },
+  {
+    q: 'Is a late fee the same as interest?',
+    a: 'Not always. Interest grows with the balance and the time it is unpaid. A flat late fee is a one-time charge for paying late. Some state laws treat the two differently, with separate limits for each. Check your state’s rule for both before you put either one in a contract or on an invoice.',
+  },
+  {
+    q: 'When should a late fee start?',
+    a: 'The day after the due date, unless your contract gives a grace period. Count days late from the due date, not the invoice date. On a Net 30 invoice dated December 1, 2026, the due date is December 31, so January 1, 2027 is the first day late. If the contract gives 10 days of grace, wait until those pass.',
+  },
+  {
+    q: 'What interest does a federal agency pay on a late invoice?',
+    a: 'Federal agencies pay Prompt Payment Act interest, not your contract’s late fee. For July 1 to December 31, 2026, the rate is 4.75% a year. Interest generally runs from the day after the due date, and unpaid interest is added to the principal every 30 days. Treasury resets the rate every six months.',
+  },
+];
+
+export const sources = [
+  {
+    label: 'Bureau of the Fiscal Service, Prompt Payment interest rates (4.75% for July 1 to December 31, 2026)',
+    href: 'https://fiscal.treasury.gov/prompt-payment/rates.html',
+  },
+  {
+    label: 'Treasury Financial Manual, Vol. 1, Part 4A, Chapter 5000: Prompt Payment Act guidance',
+    href: 'https://tfx.treasury.gov/tfm/volume1/part4a/chapter-5000-prompt-payment-act-ppa-guidance-heads-government-departments',
+  },
+  {
+    label: 'New York State Attorney General, Wages and pay: freelance worker protections',
+    href: 'https://ag.ny.gov/resources/individuals/workers-rights/wages-pay',
+  },
+  {
+    label: 'Illinois Department of Labor, Freelance Worker Protection Act FAQ',
+    href: 'https://labor.illinois.gov/faqs/freelance-worker-protection-act.html',
+  },
+];
+
+## How to use this
+
+1. **Enter the unpaid balance.** If the client paid part of the invoice, use what's still owed.
+2. **Enter days late.** Count from the due date, not the invoice date. Day one late is the day after the due date.
+3. **Pick the fee type and rate from your contract.** The big number is the fee. Total due now adds it to the balance.
+
+## The late fee formula
+
+1. **Monthly %.** Divide days late by 30 and round up, since a started month counts. Multiply the balance by the monthly rate and by that number.
+2. **Annual rate, prorated daily.** Balance times the annual rate, times days late, divided by 365.
+3. **Flat fee.** Charged once, the first day the invoice is late.
+4. **Flat fee plus monthly %.** Both of the above, added together.
+5. **Total due.** The balance plus the fee.
+
+Worked example: a $2,500 invoice is 45 days late at 1.5% a month. Forty-five days is two started months, so the fee is $2,500 × 1.5% × 2, or $75. Total due is $2,575. At 18% a year prorated daily instead, the fee is $2,500 × 18% × 45 ÷ 365, or $55.48.
+
+## Late fee on $1,000 by days late
+
+| Days late | 1% a month | 1.5% a month | 18% a year, daily | $25 flat |
+| --------: | ---------: | -----------: | ----------------: | -------: |
+|        10 |     $10.00 |       $15.00 |             $4.93 |   $25.00 |
+|        30 |     $10.00 |       $15.00 |            $14.79 |   $25.00 |
+|        45 |     $20.00 |       $30.00 |            $22.19 |   $25.00 |
+|        60 |     $20.00 |       $30.00 |            $29.59 |   $25.00 |
+|        90 |     $30.00 |       $45.00 |            $44.38 |   $25.00 |
+
+Monthly fees jump in steps. Ten days late costs the same as thirty, and day 31 starts the second month. That front-loads the fee and gives the client a reason to pay before the next step.
+
+A daily rate tracks time exactly. At 18% a year it trails the 1.5% monthly fee until the end of each month, when the two meet.
+
+A flat fee ignores the size of the invoice. $25 is a nudge on $1,000 and a big bite on $200. Scale it to your typical invoice, or pair a small flat fee with a monthly rate so the cost keeps growing.
+
+<AdSlot variant="in-content" />
+
+## Flat fee vs percentage: which one
+
+**Flat fee: the good.** One number everyone understands. It's easy to put on an invoice and easy to collect. On small invoices it's the only fee big enough to matter.
+
+**Flat fee: the bad.** Once it's charged, the client has no reason to hurry. A client 90 days late pays the same as one 3 days late. On a small invoice, a large flat fee can look like a penalty, and a fee that's out of proportion to your real cost of waiting can be thrown out.
+
+**Percentage: the good.** It scales with the invoice and keeps growing, so pressure rises the longer a bill sits. Business clients are used to seeing it.
+
+**Percentage: the bad.** On a $300 invoice, 1.5% is $4.50 a month, not worth the email. It's also the kind of charge state interest caps are written for, so the rate you can legally use depends on where you and the client are.
+
+Most freelancers and small firms do best with a monthly percentage on business clients. A small flat fee plus a monthly rate covers both problems, if your state allows the pair.
+
+## Assumptions and when to change them
+
+**Months are 30-day periods, and a started period counts.** Day 31 late is two months. If your contract prorates the monthly rate by day, use the annual rate type with 12 times your monthly rate.
+
+**Interest is simple, not compounded.** The fee is charged on the unpaid balance, never on earlier fees. If your contract compounds, this undercounts.
+
+**A year is 365 days** for the daily method.
+
+**There's no grace period.** If your contract gives one, enter 0 days late until it ends, then count the way the contract says. Some contracts start the clock at the due date even after a grace period.
+
+**The balance is fixed.** If the client paid part of it midway, split the math: the fee on the full balance until the payment, then on what's left.
+
+## Which fee fits by client
+
+| Client or invoice              | Fee that fits                | Watch for                     |
+| ------------------------------ | ---------------------------- | ----------------------------- |
+| Business client, $1,000 and up | Monthly %                    | State interest caps           |
+| Small invoices under $300      | Modest flat fee              | Fee out of line with the cost |
+| Repeat slow payer              | Flat fee plus monthly %      | Both in the contract          |
+| Homeowner or patient           | Check consumer rules first   | Stricter consumer limits      |
+| Federal agency                 | Prompt Payment Act interest  | Your fee doesn't apply        |
+
+Consumer debts usually carry tighter rules than business debts, and medical and housing bills can have their own. For a federal agency, the contract's late fee is replaced by Prompt Payment Act interest, so don't bill one.
+
+## Rules and requirements for 2026
+
+**The fee has to be in the contract.** A late fee is a contract term. The client has to agree to it before the work starts.
+
+**State law sets the limits, and they differ.** Most states cap interest through usury laws. Some also regulate late fees directly. Limits often differ for consumer and business debts, and for written and unwritten agreements. There's no single national cap. Check your state's statute or attorney general's guidance, then put the same fee in your contract.
+
+**Federal agencies follow the Prompt Payment Act.** Interest runs at the Treasury rate, 4.75% a year for July 1 to December 31, 2026. Unpaid interest is added to the principal every 30 days.
+
+**Freelance laws set payment deadlines.** In New York (since August 28, 2024) and Illinois (since July 1, 2024), covered freelance work is due by the contract date, or within 30 days after the work is done if no date is set.
+
+This calculator is an estimate, not legal advice.
+
+## Numbers to know
+
+- **1% a month** is 12% a year. **1.5% a month** is 18%. **2% a month** is 24%.
+- **4.75%:** the Prompt Payment Act interest rate federal agencies owe for July 1 to December 31, 2026. Treasury resets it every six months.
+- **30 days:** the default payment window under the New York and Illinois freelance laws when a contract sets no date.
+- **61% a year:** what a $25 flat fee on a $500 invoice paid 30 days late works out to.
+- **456% a year:** the same $25 on a $200 invoice paid 10 days late.
+
+Those last two are why flat fees draw scrutiny on small bills. Run your own fee through the "works out to per year" stat before you put it in a contract.
+
+## Common mistakes
+
+- **Adding a fee the contract never mentioned.** Agree on it in writing first.
+- **Counting from the invoice date.** Days late start after the due date.
+- **Charging interest on late fees.** Charge the fee on the unpaid balance only.
+- **Using a rate you never checked.** State caps vary. Look yours up.
+- **Leaving the fee off the invoice.** Repeat the contract terms on every bill.
+- **Ignoring partial payments.** Charge the fee on what's still owed.

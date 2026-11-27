@@ -1,0 +1,159 @@
+export const meta = {
+  title: 'Crypto Staking Tax Calculator: Rewards and Sales 2026',
+  description:
+    'Free crypto staking tax calculator. Get the 2026 federal tax on staking rewards as ordinary income, their cost basis, and the gain or loss when you sell them.',
+  h1: 'Crypto Staking Tax Calculator',
+  subhead:
+    'Get the tax on your staking rewards, their cost basis and the gain when you sell. The math runs in your browser.',
+  dataYear: 2026,
+};
+
+export const faqs = [
+  {
+    q: 'Are crypto staking rewards taxable?',
+    a: 'Yes. Under Rev. Rul. 2023-14, a cash-method taxpayer who stakes on a proof-of-stake chain includes the fair market value of the rewards in gross income for the year they gain dominion and control. That holds whether you validate yourself or stake through an exchange. For 2026 the rewards are taxed as ordinary income, at the same brackets as your wages.',
+  },
+  {
+    q: 'When are staking rewards taxed: when received or when sold?',
+    a: 'Both, in two steps. First, the rewards are ordinary income in the year you can sell, exchange or otherwise dispose of them. Second, when you later sell those coins, the change in price since you received them is a capital gain or loss. In 2026 the income part uses ordinary brackets and the sale part uses capital gains rules.',
+  },
+  {
+    q: 'What is the cost basis of staking rewards?',
+    a: 'The fair market value in US dollars when you received them, the same amount you report as income. A reward worth $2,400 when it hit your wallet has a $2,400 basis. Sell it later for $3,500 and your gain is $1,100. A basis of zero is a classic mistake, because it taxes the same dollars twice.',
+  },
+  {
+    q: 'What tax rate do I pay on staking rewards in 2026?',
+    a: 'Your ordinary income rate, from 10% to 37%. In 2026 a single filer pays 22% on taxable income from $50,400 to $105,700 and 24% up to $201,775. Rewards stack on top of your wages, so most people pay their top bracket rate on them. Long-term capital gains rates only apply later, to growth on coins you hold more than a year.',
+  },
+  {
+    q: 'Do I pay tax on staking rewards I never sold?',
+    a: 'Yes. The income is counted when you gain control of the coins, not when you cash out. If you earned $5,770 of rewards in 2026 and held every coin, you still report $5,770 of income for 2026. Set aside cash for the tax as you earn, because a price drop later does not shrink that income.',
+  },
+  {
+    q: 'What if the price drops after I receive staking rewards?',
+    a: 'You still owe tax on the value when received. The drop becomes a capital loss when you sell. That loss offsets capital gains first, then up to $3,000 of other income in 2026, or $1,500 married filing separately, with the rest carried forward. It does not reverse the income you already reported for the year you received the coins.',
+  },
+  {
+    q: 'How do I find the fair market value of staking rewards?',
+    a: 'Use the dollar price at the date and time you gained control of the coins. If an exchange handled it, the IRS uses the amount the exchange recorded. On chain, the IRS accepts the value from a cryptocurrency or blockchain explorer. Many stakers record each reward daily or group them by month. Keep the method consistent for the whole 2026 tax year.',
+  },
+  {
+    q: 'Is selling staking rewards short-term or long-term?',
+    a: 'It depends on how long you held each reward. The holding period starts the day after you received the coins. Held more than one year, the gain is long-term and taxed at 0%, 15% or 20% in 2026. Held one year or less, it is short-term and taxed like wages. Each reward has its own start date, so track them separately.',
+  },
+];
+
+export const sources = [
+  { label: 'IRS Rev. Rul. 2023-14, staking rewards, in Internal Revenue Bulletin 2023-33', href: 'https://www.irs.gov/irb/2023-33_IRB' },
+  {
+    label: 'IRS, Frequently asked questions on virtual currency transactions (income at fair market value, basis, holding period)',
+    href: 'https://www.irs.gov/individuals/international-taxpayers/frequently-asked-questions-on-virtual-currency-transactions',
+  },
+  { label: 'IRS Rev. Proc. 2025-32: 2026 tax rate tables and standard deduction', href: 'https://www.irs.gov/pub/irs-drop/rp-25-32.pdf' },
+  { label: 'IRS, Digital assets', href: 'https://www.irs.gov/filing/digital-assets' },
+  { label: 'IRS Topic no. 409, Capital gains and losses', href: 'https://www.irs.gov/taxtopics/tc409' },
+];
+
+## How to use this
+
+1. **Enter each reward.** Date received as YYYY-MM-DD, coins received and the price per coin at that moment. Group small daily rewards by month if you like.
+2. **Enter a sale, or 0 coins sold.** Date, coins sold, price and fee.
+3. **Set filing status and other income.** The big number is the 2026 federal tax on the rewards plus the sale.
+
+## The formula behind it
+
+Staking creates two taxes: income now, and a gain or loss when you sell.
+
+1. **Income.** Coins received times the price when received, for each reward.
+2. **Tax on the rewards.** Add that income to your other income, run the 2026 brackets, and subtract the tax without it.
+3. **Basis.** Each reward's basis is its value when received.
+4. **Sale.** The oldest rewards sell first. Proceeds minus basis is the gain.
+5. **Term.** Held more than one year from receipt is long-term.
+
+Worked example: single, $70,000 of other income. Rewards of 0.8 coins at $2,400, 0.7 at $3,100 and 0.6 at $2,800 total $5,770 of income. Taxable income is already $53,900, in the 22% bracket, so the rewards cost $1,269. In December you sell 1.5 coins at $3,500 with a $10 fee: proceeds $5,240, basis $4,090, short-term gain $1,150, tax $253. Total: about $1,522.
+
+## 2026 ordinary income brackets
+
+Staking income is taxed at these rates, stacked on your wages and other income.
+
+| Rate | Single, taxable income | Married filing jointly |
+| ---- | ---------------------- | ---------------------- |
+| 10%  | $0 to $12,400          | $0 to $24,800          |
+| 12%  | $12,400 to $50,400     | $24,800 to $100,800    |
+| 22%  | $50,400 to $105,700    | $100,800 to $211,400   |
+| 24%  | $105,700 to $201,775   | $211,400 to $403,550   |
+| 32%  | $201,775 to $256,225   | $403,550 to $512,450   |
+| 35%  | $256,225 to $640,600   | $512,450 to $768,700   |
+| 37%  | Over $640,600          | Over $768,700          |
+
+Taxable income is income after the 2026 standard deduction: $16,100 single, $32,200 joint. In the example, $70,000 minus $16,100 is $53,900. Every reward dollar lands in the 22% bracket, so $5,770 of rewards adds $1,269 of tax.
+
+Your rewards don't get a rate of their own. They take whatever bracket your wages leave you in. A big reward year can push part of it into the next bracket. The calculator handles that, and the stat line shows the highest rate your rewards reached.
+
+Long-term capital gains rates don't apply to the rewards themselves. They only apply later, to growth on coins you hold more than a year.
+
+<AdSlot variant="in-content" />
+
+## Sell rewards right away vs hold them: which one
+
+**Sell as you earn: the good.** You lock in the value you're taxed on. Your basis equals your sale price, so the gain is near zero. You have cash on hand to pay the income tax.
+
+**Sell as you earn: the bad.** You give up any rise in price. Frequent small sales also mean more fees and more transactions to report.
+
+**Hold more than a year: the good.** Any growth after receipt becomes a long-term gain, taxed at 0%, 15% or 20% instead of your ordinary rate. In 2026 a single filer with taxable income under $49,450 pays 0% on that growth.
+
+**Hold more than a year: the bad.** You still owe the income tax in the year you received the coins, and you pay it with other cash. If the price falls, you're left with tax on value you no longer have. The drop is a capital loss, which only offsets $3,000 of other income a year after it nets against gains.
+
+The call: sell at least enough to cover the tax on each batch of rewards. Hold the rest only if you'd buy the coin at today's price anyway. Holding is a bet on the coin, not a tax break on the rewards.
+
+## What the estimate assumes
+
+It takes the 2026 standard deduction. If you itemize, lower your other income by the extra your itemized deductions add.
+
+It uses 2026 brackets for every year you enter. If your rewards or sale fall in another year, that year is taxed on its own, with the same other income you entered.
+
+It sells reward coins oldest first and counts only rewards, not coins you bought. If the same wallet holds purchased coins, use the crypto tax calculator for the sale.
+
+It assumes you are a cash-method individual, which is the case Rev. Rul. 2023-14 covers. Federal only, with no state tax. This is an estimate, not tax advice.
+
+## Staking tax by situation
+
+| Situation                         | Income tax                 | Sale                        |
+| --------------------------------- | -------------------------- | --------------------------- |
+| Rewards received, not sold        | Ordinary income this year  | None yet                    |
+| Sold within a year of receipt     | Ordinary income            | Short-term gain or loss     |
+| Sold more than a year later       | Ordinary income            | Long-term, 0%, 15% or 20%   |
+| Price fell before you sold        | Ordinary income, unchanged | Capital loss                |
+| Received in December, sold in January | Income in year one     | Gain or loss in year two    |
+
+Every row starts the same way: income at the value when received. Only the sale changes. Rewards earned through an exchange follow the same rule as rewards from your own validator. A December reward sold in January splits across two tax years, so the calculator taxes each year separately.
+
+## Rules for 2026
+
+Rev. Rul. 2023-14 covers a cash-method taxpayer who stakes crypto native to a proof-of-stake chain. The fair market value of the rewards is gross income in the year you gain dominion and control. The same holds when you stake through an exchange.
+
+Dominion and control means you can sell, exchange or otherwise dispose of the coins. Value is set at the date and time that happens.
+
+The IRS FAQs say income from crypto you receive equals its fair market value in US dollars when received, and that value is your basis. The holding period starts the day after you receive it.
+
+When you sell, the gain or loss follows the capital gains rules in Topic 409.
+
+## 2026 numbers to know
+
+- **Standard deduction:** $16,100 single, $32,200 married filing jointly, $24,150 head of household.
+- **22% bracket:** starts at $50,400 single, $100,800 joint.
+- **Top rate:** 37% over $640,600 single, $768,700 joint.
+- **0% long-term rate:** up to $49,450 of taxable income single, $98,900 joint.
+- **Loss limit:** $3,000 a year against other income.
+- **Long-term:** held more than one year from the day after receipt.
+
+All figures come from IRS Rev. Proc. 2025-32 and IRS guidance, checked November 2026.
+
+## Common mistakes
+
+- **Using a zero basis.** Your basis is the value you already paid income tax on.
+- **Waiting to sell before reporting.** Income counts when you gain control, not when you cash out.
+- **Using one price for the whole year.** Value each reward when you received it.
+- **Not saving for the tax.** A price drop doesn't shrink last year's income.
+- **Mixing rewards with bought coins.** Track each lot's date and basis.
+- **Counting the holding period from staking day.** It starts the day after each reward arrives.

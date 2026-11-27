@@ -1,0 +1,160 @@
+export const meta = {
+  title: 'Cubic Yard Calculator: Yards and Tons of Any Material',
+  description:
+    'Free cubic yard calculator. Enter length, width and depth, square or round, to get cubic yards to order, tons by material weight, cubic feet and 2 cu ft bags.',
+  h1: 'Cubic Yard Calculator',
+  subhead:
+    'Cubic yards and tons of soil, gravel, sand or mulch, for a rectangle or a circle. The math runs in your browser.',
+};
+
+export const faqs = [
+  {
+    q: 'How do I calculate cubic yards?',
+    a: 'Multiply length by width in feet, then by depth in feet. Depth in inches divided by 12 gives you feet. That is cubic feet. Divide by 27 for cubic yards. A 12 x 10 ft area at 4 inches deep is 40 cubic feet, or 1.48 yards. Add 5% to 10% for waste and settling, then round up.',
+  },
+  {
+    q: 'How many square feet does a cubic yard cover?',
+    a: 'Divide 324 by the depth in inches. At 2 inches, one cubic yard covers 162 square feet. At 3 inches it covers 108, at 4 inches 81, and at 6 inches 54. That works for any material, because a yard is a volume. Weight changes by material, but coverage at a given depth does not.',
+  },
+  {
+    q: 'How many tons are in a cubic yard of gravel?',
+    a: "About 1.4. New Mexico's mining office uses 1.42 tons per cubic yard for 3/4 to 2 inch gravel and 1.45 for sand, in conversion factors last updated in 2020. Wet material and fines weigh more. If your yard sells by the ton, ask for its own factor and enter it, because that is the number on your ticket.",
+  },
+  {
+    q: 'How much does a cubic yard of topsoil weigh?',
+    a: "It depends on moisture. New Mexico's mining office uses 0.8 tons per cubic yard for topsoil and fill dirt in its 2020 conversion factors. Soil after a week of rain weighs noticeably more. That matters for hauling: check your truck's payload rating before you load a yard into a pickup, and ask the supplier what a yard of its soil weighs.",
+  },
+  {
+    q: 'How many bags of mulch make a cubic yard?',
+    a: 'A cubic yard is 27 cubic feet. That is 13.5 bags of 2 cubic feet, or 9 bags of 3 cubic feet. Past 2 or 3 yards, bulk delivery is usually less work and fewer trips. Bags still win for small beds, tight access, or when you want to spread the job over several weekends without a pile on the driveway.',
+  },
+  {
+    q: 'How do I figure cubic yards for a round area?',
+    a: 'Square the radius in feet, multiply by 3.1416, then multiply by the depth in feet. Divide by 27. A 10 ft circle at 3 inches deep is 78.5 square feet times 0.25 ft, or 19.6 cubic feet. That is 0.73 cubic yards before waste. Pick Circle in the calculator and enter the diameter as the length.',
+  },
+  {
+    q: 'How much extra material should I order?',
+    a: 'Use 5% for loose material you spread and rake, like mulch or topsoil. Use 10% for gravel or base you compact with a plate compactor, because it packs down. Use 15% for odd shapes you measured roughly. Then round up to the next quarter yard. A short delivery costs a second trip fee, which is more than the extra material.',
+  },
+  {
+    q: 'Is gravel sold by the yard or by the ton?',
+    a: "Both are legal. NIST Handbook 130 (2026 edition), the model rule state weights and measures offices adopt, says bulk topsoil, fill dirt, aggregate, sand and landscape rock must be sold by the cubic yard or by weight. Mulch must be sold by volume. Flagstone must be sold by weight. Ask which unit the price is in before you compare yards.",
+  },
+];
+
+export const sources = [
+  {
+    label: 'NIST Handbook 130 (2026), Uniform Regulation for the Method of Sale of Commodities, Sections 2.18 (mulch) and 2.29 (sand, rock, gravel)',
+    href: 'https://www.nist.gov/document/2026-hb-130-full-document',
+  },
+  {
+    label: 'New Mexico Energy, Minerals and Natural Resources Department, Conversion Factors for Construction Materials (2020)',
+    href: 'https://www.emnrd.nm.gov/mmd/wp-content/uploads/sites/5/ConvFctrs.pdf',
+  },
+  {
+    label: 'Residential Code of Ohio (IRC-based), Ohio Admin. Code 4101:8-5-01, Section 506.2.2 base course',
+    href: 'https://www.law.cornell.edu/regulations/ohio/Ohio-Admin-Code-4101-8-5-01',
+  },
+];
+
+## How to use this
+
+1. **Pick the shape and enter the size.** For a circle, put the diameter in the length box. Width is ignored.
+2. **Enter the depth, and say whether it's inches or feet.** Use inches for beds and bases, feet for trenches and fill.
+3. **Set the extra and the weight per yard.** The big number is the yards to order. The tons line is for yards that sell by weight.
+
+## The formula behind it
+
+A cubic yard is 3 ft x 3 ft x 3 ft, or 27 cubic feet.
+
+1. **Area.** Length times width in feet. For a circle, 3.1416 times the radius squared.
+2. **Volume.** Area times depth in feet. Inches divided by 12 gives feet. That's cubic feet.
+3. **Extra.** Multiply by 1.05 for 5%.
+4. **Yards.** Cubic feet divided by 27, rounded up to the next quarter yard.
+5. **Tons.** Yards times the weight per yard, rounded up to the next half ton.
+
+Worked example: a 12 x 10 ft area at 4 inches is 120 square feet times 0.333 ft, or 40 cubic feet. Add 5% and you're at 42 cubic feet, which is 1.56 yards. Order 1.75 yards. At 1.4 tons a yard, that's 2.18 tons, so order 2.5 tons if your yard sells by weight. Bagged, it's 21 bags of 2 cubic feet.
+
+## How far a cubic yard goes
+
+| Depth | Sq ft per cubic yard | Cubic yards per 100 sq ft |
+| ----- | -------------------: | ------------------------: |
+| 1 in  |                  324 |                      0.31 |
+| 2 in  |                  162 |                      0.62 |
+| 3 in  |                  108 |                      0.93 |
+| 4 in  |                   81 |                      1.23 |
+| 6 in  |                   54 |                      1.85 |
+| 8 in  |                 40.5 |                      2.47 |
+| 12 in |                   27 |                      3.70 |
+
+The shortcut is 324 divided by the depth in inches. Every inch you add costs as much as the first one. Going from 2 inches to 3 inches of mulch on a 500 square foot bed takes you from 3.1 yards to 4.6 yards.
+
+These numbers are exact. A bed that dips or a base that compacts pushes the real number up. That's what the extra setting is for.
+
+Measure odd shapes as pieces. Split an L-shaped bed into two rectangles, run each one, and add the yards. For a curved bed, measure the longest length and the average width, then add 10%. It's faster than guessing, and close enough for a truck order.
+
+<AdSlot variant="in-content" />
+
+## Bulk vs bags: which one
+
+**Bulk: the good.** It's the cheapest way to buy volume past a couple of yards. One delivery, one pile, done.
+
+**Bulk: the bad.** Delivery fees make small orders expensive. The truck dumps where it can reach, which may be your driveway, so you're moving every yard by wheelbarrow. A pile left in the rain gets heavier, and it smothers the grass under it.
+
+**Bags: the good.** No pile, no delivery window, no tarp. Bags stack in a garage, carry through a side gate, and let you finish a bed one weekend at a time.
+
+**Bags: the bad.** A yard is 13.5 bags of 2 cubic feet. That's a lot of plastic, a lot of cutting open, and a lot of trips to the store. Per yard, bags usually cost more than bulk.
+
+The crossover depends on your delivery fee. Price the delivered bulk total, divide by the yards, and compare it with the cost of 13.5 bags. Under a yard, bags often win. Past 2 or 3 yards, bulk usually does. Ask whether the delivery fee changes with load size before you decide.
+
+## What the defaults assume
+
+The default weight is 1.4 tons per yard, close to the 1.42 that New Mexico's mining office uses for 3/4 to 2 inch gravel. The default extra is 5%, which suits loose material you rake out and don't compact.
+
+Change the weight for anything that isn't gravel. Sand runs heavier, at 1.45 in the same table. Topsoil and fill dirt run lighter, at 0.8, though wet soil weighs more than dry. Mulch is much lighter than stone, and it's sold by volume anyway, so ignore the tons line for mulch.
+
+Raise the extra to 10% for gravel or road base you'll run a plate compactor over, since compaction shrinks the volume. Use 15% for rough shapes you estimated.
+
+The calculator rounds up to the next quarter yard. If your supplier sells only half or whole yards, round up again.
+
+## Weight by material
+
+| Material                    | Tons per cubic yard |
+| --------------------------- | ------------------: |
+| Pit run                     |                1.62 |
+| Sand                        |                1.45 |
+| Gravel, 3/4 to 2 in         |                1.42 |
+| Limestone                   |                1.30 |
+| Base course                 |                1.25 |
+| Clay and shale              |                1.10 |
+| Topsoil                     |                0.80 |
+| Fill dirt                   |                0.80 |
+| Scoria, cinders             |               0.475 |
+
+These are the New Mexico Energy, Minerals and Natural Resources Department's conversion factors, adapted from a federal Bureau of Land Management handbook and last updated in 2020. They're one agency's averages for reporting, not your supplier's scale. Moisture, fines and stone size all move the number. When a yard sells by the ton, its own factor is the one that matters, so ask for it and type it in.
+
+## Rules for buying bulk material
+
+Weights and measures law decides how a yard can sell to you. NIST Handbook 130, 2026 edition, holds the model Method of Sale regulation that state offices adopt. Section 2.29 says bulk topsoil, fill dirt, aggregate, sand, decomposed granite, landscape rock and cinders must be sold by the cubic yard, the cubic meter, or by weight. Flagstone must be sold by weight. Section 2.18 says mulch must be sold by volume, in cubic yards or cubic feet.
+
+A yard of gravel and a ton of gravel are both legal units, and they aren't the same amount. Ask which one the price uses.
+
+Code sets some depths for you. IRC-based residential codes, such as Ohio's Section 506.2.2, call for a 4-inch base course of clean graded sand, gravel or crushed stone under a concrete floor slab below grade. Your local code and plans govern, so check them before you order base.
+
+## Numbers to know
+
+- **27 cubic feet** in a cubic yard.
+- **324 divided by depth in inches** gives the square feet one yard covers.
+- **13.5 bags** of 2 cubic feet make a yard, or 9 bags of 3 cubic feet.
+- **1.42 tons**, or about 2,840 lb, for a yard of 3/4 to 2 inch gravel at New Mexico's 2020 factor.
+- **0.8 tons** for a yard of topsoil at the same agency's factor, and more when it's wet.
+- **4 inches** of base course under slab floors in IRC-based codes like Ohio's.
+
+## Common mistakes
+
+- **Typing inches into a feet box.** A depth of 4 feet orders twelve times the material of 4 inches.
+- **Comparing a price per ton with a price per yard.** Convert with the supplier's factor first.
+- **Ordering exact.** A second delivery costs more than 5% extra.
+- **Skipping compaction extra on gravel.** Packed base shrinks, so order 10% over.
+- **Guessing odd shapes.** Split them into rectangles and circles, then add.
+- **No plan for the dump spot.** Pick it, tarp it, and keep the truck off soft lawn.

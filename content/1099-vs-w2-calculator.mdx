@@ -1,0 +1,154 @@
+export const meta = {
+  title: '1099 vs W-2 Calculator: Contractor Rate to Match a Salary',
+  description:
+    'Free 1099 vs W-2 calculator. Get the contractor hourly rate and yearly revenue that match a salary offer, with 2026 self-employment tax, benefits and PTO.',
+  h1: '1099 vs W-2 Calculator',
+  subhead:
+    'Get the 1099 hourly rate and yearly revenue that match a W-2 offer after 2026 taxes and benefits. It runs in your browser.',
+  dataYear: 2026,
+};
+
+export const faqs = [
+  {
+    q: 'How much more should a 1099 contractor charge than a W-2 employee?',
+    a: 'With the 2026 defaults here, about 1.3 times the W-2 hourly rate. A $90,000 salary with $9,000 in benefits and 20 paid days off works out to $43.27 an hour on the W-2 side. To keep the same after-tax money, the contractor bills $56.28 an hour. More benefits or more days off push the multiple higher.',
+  },
+  {
+    q: 'What is the self-employment tax rate for 2026?',
+    a: '15.3% on 92.35% of your net self-employment earnings. That is 12.4% for Social Security and 2.9% for Medicare. In 2026 the Social Security part stops at $184,500 of earnings, while Medicare has no cap. You owe it once net earnings reach $400. Above $200,000 single or $250,000 joint, add the 0.9% Additional Medicare Tax.',
+  },
+  {
+    q: 'Do 1099 contractors pay double the payroll tax?',
+    a: 'Yes, in the sense that you pay both halves. A W-2 employer pays 7.65% and withholds another 7.65% from your check. As a contractor you pay the full 15.3% yourself. Two things soften it: the tax applies to 92.35% of profit, not all of it, and you deduct half of it when figuring your 2026 adjusted gross income.',
+  },
+  {
+    q: 'What is the QBI deduction and do contractors get it in 2026?',
+    a: 'The qualified business income deduction lets many sole proprietors deduct up to 20% of qualified business income, capped at 20% of taxable income minus net capital gain. For 2026, limits start above $201,750 of taxable income, or $403,500 joint. Below that, the calculator counts it. Above it, wage and service-business limits apply, so the calculator leaves it out.',
+  },
+  {
+    q: 'How do I convert a W-2 salary to a 1099 hourly rate?',
+    a: 'Do not divide the salary by 2,080 and stop there. Add the employer-paid benefits, then figure the take-home on both sides. The contractor has to cover both halves of payroll tax, the benefits and the days off with no pay. In 2026, a $90,000 offer with these defaults needs $108,049 of revenue over 1,920 billable hours, or $56.28 an hour.',
+  },
+  {
+    q: 'Do contractors pay less income tax than employees?',
+    a: 'Often, on the same take-home. In the 2026 default example the contractor owes $9,061 of federal income tax against $10,970 on the W-2 side, even with higher revenue. The half-SE-tax deduction and the 20% QBI deduction cut taxable income. That gap does not make up for the $14,843 of self-employment tax, which is why the rate still has to rise.',
+  },
+  {
+    q: 'Should I count paid time off when comparing 1099 and W-2 pay?',
+    a: 'Yes. A W-2 salary pays you for vacation and holidays. A contractor earns nothing on a day off. With the 2026 defaults, twenty paid days off on a $90,000 salary are worth $6,923, and they cut a 2,080-hour year to 1,920 billable hours. Spread the same money over fewer hours and your rate climbs. Leave the days at zero only if the job had none.',
+  },
+  {
+    q: 'Does Social Security tax stop for contractors at a certain income?',
+    a: 'Yes. For 2026 the 12.4% Social Security part of self-employment tax applies only to the first $184,500 of net earnings, the same wage base employees hit. The 2.9% Medicare part has no cap. Past $200,000 single, $250,000 joint or $125,000 married filing separately, the 0.9% Additional Medicare Tax is added on top.',
+  },
+];
+
+export const sources = [
+  { label: 'SSA, 2026 Cost-of-Living Adjustment Fact Sheet: tax rates and the $184,500 maximum taxable earnings', href: 'https://www.ssa.gov/news/en/cola/factsheets/2026.html' },
+  { label: 'IRS Topic no. 554, Self-employment tax: 15.3%, the 92.35% base, the $400 threshold and the half-SE deduction', href: 'https://www.irs.gov/taxtopics/tc554' },
+  { label: 'IRS Topic no. 560, Additional Medicare Tax: 0.9% and the thresholds by filing status', href: 'https://www.irs.gov/taxtopics/tc560' },
+  { label: 'IRS Rev. Proc. 2025-32: 2026 tax brackets, standard deduction and QBI thresholds', href: 'https://www.irs.gov/pub/irs-drop/rp-25-32.pdf' },
+  { label: 'IRS, Qualified business income deduction: 20% of QBI and the taxable-income cap', href: 'https://www.irs.gov/newsroom/qualified-business-income-deduction' },
+];
+
+## How to use this
+
+1. **Enter the W-2 offer.** Salary, the dollar value of benefits the employer pays, and your paid days off. Count holidays as days off.
+2. **Add your contractor costs.** Business expenses the employer used to cover: software, equipment, insurance, a bookkeeper. Set your hours per week and filing status.
+3. **Read the rate.** The big number is the hourly rate that leaves you the same after-tax money as the job. Quote at or above it, never below.
+
+## The formula behind it
+
+The calculator matches after-tax money, not gross pay.
+
+1. **W-2 side.** Salary minus 7.65% payroll tax, minus federal income tax after the standard deduction. Add the benefits on top.
+2. **1099 profit.** Revenue minus business expenses.
+3. **Self-employment tax.** 15.3% on 92.35% of profit, with the Social Security part capped at the 2026 wage base of $184,500.
+4. **Income tax.** Profit minus half the SE tax, minus the standard deduction, minus the QBI deduction, run through the 2026 brackets.
+5. **Solve.** Raise revenue until the 1099 after-tax money equals the W-2 total. Divide by billable hours.
+
+Worked example: a $90,000 salary keeps $72,145 after $6,885 of payroll tax and $10,970 of income tax. Add $9,000 in benefits and the target is $81,145. The contractor needs $108,049 of revenue. After $3,000 of expenses, $14,843 of SE tax and $9,061 of income tax, that's $81,145. Over 1,920 billable hours, bill $56.28.
+
+## 2026 payroll tax: W-2 vs 1099
+
+| Tax                 | W-2 employee pays  | Employer pays      | 1099 contractor pays   |
+| ------------------- | ------------------ | ------------------ | ---------------------- |
+| Social Security     | 6.2% to $184,500   | 6.2% to $184,500   | 12.4% to $184,500      |
+| Medicare            | 1.45%, no cap      | 1.45%, no cap      | 2.9%, no cap           |
+| Additional Medicare | 0.9% over $200,000 | Nothing            | 0.9% over $200,000     |
+| Taxed on            | Wages              | Wages              | 92.35% of net profit   |
+| Income tax break    | None               | Not applicable     | Deduct half of SE tax  |
+
+The contractor column is the two W-2 columns added together, with two discounts. First, SE tax hits 92.35% of profit, which is 100% minus the 7.65% employer share. On $105,049 of profit, the base is $97,013 and the tax is $14,843. Second, you deduct half of the regular SE tax, $7,421 here, before income tax. The 0.9% Additional Medicare Tax is not part of that deduction, and employers don't match it.
+
+Those Additional Medicare thresholds are for single filers. Joint filers start at $250,000, married filing separately at $125,000.
+
+The QBI deduction is the other big contractor break. It's up to 20% of qualified business income, capped at 20% of taxable income minus net capital gain. In the example it's $16,305, which is why the contractor's income tax lands below the employee's.
+
+<AdSlot variant="in-content" />
+
+## W-2 vs 1099: which one
+
+**W-2: the good.** The employer pays half your Social Security and Medicare. Benefits arrive without you shopping for them. Paid days off are paid. Tax comes out of every check.
+
+**W-2: the bad.** One employer controls your hours and your raise. You can't deduct the costs of doing the job.
+
+**1099: the good.** You set the rate, and you can raise it client by client. Business expenses come off before tax. The QBI deduction can cut a fifth of your qualified income out of income tax.
+
+**1099: the bad.** You pay both halves of payroll tax. Nobody withholds for you, so you set money aside from every payment. You buy your own health coverage and fund your own retirement. A day off pays nothing, and so do the weeks between contracts. If you quote your old hourly wage, you take a pay cut and don't see it until tax time.
+
+## What the default assumes
+
+The default treats you as single, on the standard deduction, with no other income. It counts federal tax only. State income tax hits both sides at about the same rate, so it barely moves the comparison.
+
+Benefits are treated as dollars you'd replace out of after-tax income. Self-employed health insurance can be deductible, so this runs slightly high on that piece. If you'd skip a benefit as a contractor, leave it out.
+
+Billable hours assume 52 weeks at your hours per week, minus paid days off. Real contractors rarely bill every remaining hour. If you expect gaps between contracts, add them to paid days off at five days per week.
+
+The QBI deduction is counted only while taxable income stays at or under the 2026 threshold of $201,750, or $403,500 joint. Above that, wage and service-business limits kick in, and the calculator leaves it out rather than guess.
+
+## Adjust it to your situation
+
+| Situation                                  | What to change                                   |
+| ------------------------------------------ | ------------------------------------------------ |
+| Gaps between contracts                     | Add the unpaid weeks to paid days off, 5 per week |
+| Employer pays for a family health plan     | Raise benefits to the employer's share            |
+| Married, the only income in the household  | Switch filing status to married filing jointly    |
+| Part-time contract                         | Lower hours per week                              |
+| Pricey equipment, software or insurance    | Raise business expenses                           |
+| Taxable income near $201,750 in 2026       | Expect QBI to drop out of the estimate            |
+
+The biggest swing is billable hours. A contractor who fills only 75% of the year needs a third more per hour than one who fills it all.
+
+## 2026 tax rules that drive the gap
+
+Self-employment tax is figured on Schedule SE once net earnings reach $400. The half-SE deduction carries to Schedule 1 and lowers adjusted gross income. It does not lower the SE tax itself.
+
+The 0.9% Additional Medicare Tax applies to self-employment income over the threshold, the same as wages. There's no employer match for it on either side.
+
+For 2026, the One, Big, Beautiful Bill Act added two QBI rules, per Rev. Proc. 2025-32. You need at least $1,000 of qualified business income to claim the deduction. A minimum deduction of $400 applies. Both amounts start adjusting for inflation after 2026.
+
+Every figure here is federal and for tax year 2026. States run their own rules on contractors and income tax. This is an estimate, not tax advice.
+
+## 2026 numbers to know
+
+| Item                                   | 2026 figure                          |
+| -------------------------------------- | ------------------------------------ |
+| Social Security wage base              | $184,500 (was $176,100 in 2025)      |
+| Self-employment tax                    | 15.3% on 92.35% of net earnings      |
+| Employer payroll tax on W-2 pay        | 7.65%                                |
+| Standard deduction                     | $16,100 single, $32,200 joint        |
+| Head of household standard deduction   | $24,150                              |
+| QBI threshold                          | $201,750, or $403,500 joint          |
+| Additional Medicare threshold          | $200,000, or $250,000 joint          |
+
+On the default $90,000 offer, the employer's 7.65% share is $6,885 a year you never see on a pay stub. As a contractor, that cost moves to you.
+
+## Common mistakes
+
+- **Dividing the salary by 2,080.** That's the W-2 rate. It ignores the payroll tax, benefits and paid days you now cover.
+- **Forgetting the employer half.** On a $90,000 job it's $6,885 a year that becomes your bill.
+- **Leaving benefits out.** Health premiums and a 401(k) match are pay. Price them in.
+- **Treating holidays as billable.** Clients don't pay you for Thanksgiving.
+- **Assuming a full calendar.** Weeks between contracts pay nothing. Count them as days off.
+- **Spending the whole check.** No one withholds for you. Set aside tax from every payment.

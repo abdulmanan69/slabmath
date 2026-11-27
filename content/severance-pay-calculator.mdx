@@ -1,0 +1,162 @@
+export const meta = {
+  title: 'Severance Pay Calculator — Weeks, PTO Payout & Taxes',
+  description:
+    'Free severance pay calculator. Get severance from weeks per year of service, plus unused PTO payout, benefits value and 2026 federal withholding on the check.',
+  h1: 'Severance Pay Calculator',
+  subhead:
+    'Get your severance, PTO payout, benefits value and 2026 withholding from your policy formula. The math runs in your browser.',
+  dataYear: 2026,
+};
+
+export const faqs = [
+  {
+    q: 'Is severance pay required by law?',
+    a: 'No federal law requires it. The Department of Labor says the Fair Labor Standards Act has no severance requirement, so it is a matter of agreement between you and your employer. What can require it is your employment contract, a written severance plan, a union contract or an offer letter. Read those first, because they set the formula this calculator runs.',
+  },
+  {
+    q: 'How is severance pay taxed in 2026?',
+    a: 'The IRS treats severance as supplemental wages. In 2026 your employer can withhold a flat 22% for federal income tax, or 37% on supplemental pay above $1 million. Social Security takes 6.2% up to the $184,500 wage base and Medicare takes 1.45%, plus 0.9% on wages over $200,000. Withholding is a prepayment. Your return sets the final tax.',
+  },
+  {
+    q: 'How much severance pay is typical?',
+    a: 'There is no legal standard, so the only number that counts is the one in your plan or agreement. This calculator handles the common structure: weeks of pay per year of service, with a minimum and a maximum. Enter your policy’s weeks per year, floor and cap. If you have no written policy, the amount is whatever you negotiate.',
+  },
+  {
+    q: 'Is unused PTO paid out with severance?',
+    a: 'That depends on your state’s wage law and your employer’s written policy, not on federal law. When it is paid, a lump-sum payout of unused vacation is a supplemental wage payment under IRS Publication 15 for 2026, so it gets the same 22% flat federal withholding as the severance. The calculator adds it at your hourly rate.',
+  },
+  {
+    q: 'Does the WARN Act give me severance?',
+    a: 'Not directly. WARN requires employers with 100 or more employees to give 60 calendar days’ written notice before a plant closing or mass layoff hitting 50 or more workers at one site. If they skip it, they owe back pay and benefits for each day of violation, up to 60 days. That claim is separate from any severance.',
+  },
+  {
+    q: 'Can I negotiate a severance package?',
+    a: 'Usually, yes, because severance is a contract and the employer wants something back, normally your release of legal claims. Ask for more weeks, a longer benefits period, payout of unused PTO or a neutral reference. Get any offer in writing and compare it to the written plan. An employment lawyer can review the release before you sign.',
+  },
+  {
+    q: 'How long do I have to sign a severance agreement?',
+    a: 'Check the agreement for its deadline. If it releases federal age discrimination claims, the law requires at least 21 days to consider it, or 45 days in a group layoff, plus 7 days to revoke after you sign. It must also advise you in writing to see a lawyer. Those rules come from 29 U.S.C. 626(f).',
+  },
+  {
+    q: 'Do Social Security and Medicare apply to severance?',
+    a: 'Yes. IRS Publication 15 for 2026 says severance payments are wages subject to Social Security and Medicare taxes. If your wages this year already passed the $184,500 Social Security wage base, the 6.2% stops. Medicare has no cap, and the extra 0.9% kicks in once this employer has paid you over $200,000 in the year.',
+  },
+];
+
+export const sources = [
+  { label: 'U.S. Department of Labor, Severance Pay: no FLSA requirement', href: 'https://www.dol.gov/general/topic/wages/severancepay' },
+  { label: 'U.S. Department of Labor, Plant Closings and Layoffs (WARN Act): 100 employees, 60 days, 50 at a site', href: 'https://www.dol.gov/general/topic/termination/plantclosings' },
+  { label: '29 U.S.C. 2104(a)(1), WARN Act liability: up to 60 days of back pay and benefits', href: 'https://www.law.cornell.edu/uscode/text/29/2104' },
+  { label: 'IRS Publication 15 (2026), section 7, Supplemental Wages, and Social Security and Medicare rates', href: 'https://www.irs.gov/publications/p15' },
+  { label: '29 U.S.C. 626(f), waiver of age discrimination claims: 21 or 45 days to consider, 7 to revoke', href: 'https://www.law.cornell.edu/uscode/text/29/626' },
+];
+
+This is an estimate, not legal advice. Your plan document or agreement controls what you are owed.
+
+## How to use this
+
+1. **Enter your pay and service.** Use annual base pay before taxes and your years with the company. Hourly workers can multiply their rate by 2,080.
+2. **Copy your policy formula.** Weeks per year of service, the minimum and the maximum all come from the plan or offer letter. Pick how it counts partial years.
+3. **Add PTO, benefits and this year’s wages.** The big number is gross severance. The stats show cash after withholding and the full package value.
+
+## The formula behind it
+
+1. **Credited years.** Your service, cut to completed years, prorated, or rounded up, as your policy says.
+2. **Weeks.** Credited years times weeks per year. Raise it to the minimum or cut it to the cap.
+3. **Weekly pay.** Annual base pay divided by 52.
+4. **Severance.** Weeks times weekly pay.
+5. **PTO.** Unused hours times annual pay divided by 2,080.
+6. **Withholding.** Federal 22% flat, Social Security 6.2% up to the wage base, Medicare 1.45%, plus 0.9% over $200,000 and any state rate.
+
+Worked example: $72,000 a year, 6.5 years, 2 weeks per year, completed years only. That's 6 years and 12 weeks at $1,384.62, or $16,615. Forty PTO hours at $34.62 add $1,385, so the cash is $18,000. Withholding takes $3,960 federal, $1,116 Social Security and $261 Medicare. You keep about $12,663, plus $1,950 of employer-paid benefits.
+
+## Severance by years of service
+
+Here's how the same policy pays out as service grows. The table assumes $72,000 a year, 2 weeks per completed year, a 4-week minimum and a 26-week cap.
+
+| Years of service | Weeks paid | Severance | Why                      |
+| ---------------: | ---------: | --------: | ------------------------ |
+|                1 |          4 |    $5,538 | Minimum applies          |
+|                3 |          6 |    $8,308 | Formula                  |
+|                5 |         10 |   $13,846 | Formula                  |
+|               10 |         20 |   $27,692 | Formula                  |
+|               13 |         26 |   $36,000 | Formula hits the cap     |
+|               20 |         26 |   $36,000 | Cap applies              |
+
+Two things move the number more than people expect. The first is the cap. Past 13 years in this policy, every extra year adds nothing. The second is how partial years count. At 6.5 years, completed years pays 12 weeks, proration pays 13 and rounding up pays 14. That's a $2,769 swing on the same service.
+
+<AdSlot variant="in-content" />
+
+## Lump sum vs salary continuation: which one
+
+Employers pay severance one of two ways, and some let you choose.
+
+**Lump sum: the good.** You get the money now, and it's yours even if the company struggles later. You can pay off debt or start a new job without waiting on payroll.
+
+**Lump sum: the bad.** The whole amount lands in one tax year. Flat 22% federal withholding may be too little or too much for your bracket, so you can owe at filing or wait for a refund. Ask whether benefits stop on your last day.
+
+**Salary continuation: the good.** Checks keep coming on the normal schedule, and some employers keep you on the health plan for the same period. Payments can straddle two tax years.
+
+**Salary continuation: the bad.** You're an unsecured creditor for the unpaid balance. Some agreements stop payments when you start a new job. Every check still depends on the company paying it.
+
+If the offer allows a choice, compare the lump sum to the total of continuation checks plus the value of benefits you'd keep. The calculator's package value is that second number.
+
+## Assumptions and when to change them
+
+The defaults model a common written policy. Change any that don't match yours.
+
+**Completed years only.** Many plans count only full years. Switch to prorate or round up if your plan says so.
+
+**52 weeks and 2,080 hours.** Weekly pay is salary over 52. PTO is valued at salary over 2,080 hours, a 40-hour week. If your PTO is tracked in days, multiply by 8.
+
+**22% federal withholding.** The IRS allows the flat rate only when income tax was withheld from your regular pay this year or last. The calculator also assumes no other bonus-type pay this year, because the 37% rate counts all supplemental pay over $1 million.
+
+**No state withholding.** Enter your state's supplemental rate if it has one.
+
+**Benefits as value, not cash.** Employer-paid premiums show in the package total but not in withholding.
+
+## What to enter by situation
+
+| Your situation                        | What to enter                                       |
+| ------------------------------------- | --------------------------------------------------- |
+| Policy says "2 weeks per year, max 26" | 2 weeks, cap 26, minimum from the plan              |
+| No written policy, negotiated offer   | Weeks per year 0, minimum = weeks offered           |
+| Hourly worker                         | Hourly rate times 2,080 as annual pay               |
+| Commission counts in the formula      | Base plus average commission as annual pay          |
+| Paid out in a new tax year            | Wages already paid this year = 0                    |
+| High earner near $200,000             | Real year-to-date wages, for the extra Medicare tax |
+
+A flat offer, like "eight weeks," works with weeks per year at 0 and the minimum at 8. If you're laid off in January, set this year's wages to near zero. That resets the Social Security wage base, so the full 6.2% applies to the check.
+
+## Rules and requirements for 2026
+
+**No federal mandate.** The Department of Labor says the Fair Labor Standards Act doesn't require severance pay. It's an agreement between you and your employer, so your plan, contract or union agreement is the rule.
+
+**WARN Act notice.** Employers with 100 or more employees must give at least 60 calendar days' written notice before a plant closing or mass layoff affecting 50 or more employees at one site. Part-timers and workers under six months mostly don't count toward the 100. If an employer skips notice, it owes back pay and benefits for each day of violation, up to 60 days and never more than half your days on the job.
+
+**Releases of age claims.** A severance release that waives federal age discrimination claims must give you 21 days to consider it, 45 in a group program, and 7 days to revoke.
+
+**Tax treatment.** IRS Publication 15 for 2026 lists severance pay as a supplemental wage and as wages for Social Security and Medicare.
+
+## 2026 numbers to know
+
+| Item                                  | 2026 figure                        |
+| ------------------------------------- | ---------------------------------- |
+| Federal flat withholding, supplemental | 22%                               |
+| Supplemental pay over $1 million      | 37%, mandatory                     |
+| Social Security, employee share       | 6.2% up to $184,500                |
+| Medicare, employee share              | 1.45%, no cap                      |
+| Additional Medicare                   | 0.9% on wages over $200,000        |
+| WARN notice                           | 60 calendar days                   |
+| WARN back pay for no notice           | Up to 60 days                      |
+
+Checked November 2026. The 22% is withholding, not your tax rate. If your top bracket for the year is below 22%, you may get some back at filing. If it's above 22%, set money aside for April.
+
+## Common mistakes
+
+- **Signing on day one.** Read the release, check the deadline and ask questions first.
+- **Forgetting the cap.** Past the maximum weeks, more service adds nothing.
+- **Treating withholding as the final tax.** The 22% flat rate can be too low for high earners.
+- **Ignoring how partial years count.** Half a year can be worth a full week or nothing.
+- **Leaving PTO off the table.** Ask in writing whether unused vacation is paid out.
+- **Confusing WARN pay with severance.** WARN back pay is a separate claim for missing notice.

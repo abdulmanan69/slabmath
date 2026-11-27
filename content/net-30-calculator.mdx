@@ -1,0 +1,164 @@
+export const meta = {
+  title: 'Net 30 Calculator: Due Date and 2/10 Net 30 Cost',
+  description:
+    'Free net 30 calculator. Enter an invoice date and terms to get the due date and weekday, roll weekends to Monday, and see what 2/10 net 30 costs per year.',
+  h1: 'Net 30 Calculator',
+  subhead:
+    'Get the due date and weekday for Net 7 to Net 90 terms, plus the real cost of an early-pay discount. Runs in your browser.',
+  dataYear: 2026,
+};
+
+export const faqs = [
+  {
+    q: 'What does net 30 mean?',
+    a: 'Net 30 means the full invoice amount is due 30 calendar days after the invoice date. "Net" means the total after any discounts or credits. An invoice dated December 1, 2026 on Net 30 terms is due Thursday, December 31, 2026. Net 15, Net 45 and Net 60 work the same way with a different number of days.',
+  },
+  {
+    q: 'How do you calculate a net 30 due date?',
+    a: 'Add 30 calendar days to the invoice date. The day after the invoice date is day 1, so an invoice dated December 1 is due December 31. Month lengths change the date: an invoice dated January 31, 2027 on Net 30 is due March 2, 2027. The calculator handles month ends and leap years for you.',
+  },
+  {
+    q: 'Does net 30 include weekends and holidays?',
+    a: 'Yes. Net terms count calendar days, weekends and holidays included. When the 30th day lands on a weekend, many businesses treat the next business day as the due date, and federal agencies may pay a weekend or holiday due date the next business day without owing interest. Turn on the weekend roll to see that date.',
+  },
+  {
+    q: 'What does 2/10 net 30 mean?',
+    a: 'The buyer gets a 2% discount for paying within 10 days. Otherwise the full amount is due in 30 days. On a $5,000 invoice dated December 1, 2026, the buyer can pay $4,900 by December 11 or $5,000 by December 31. 1/10 net 30 works the same way with a 1% discount.',
+  },
+  {
+    q: 'Is it worth taking a 2/10 net 30 discount?',
+    a: 'Usually, yes. Skipping the 2% discount to keep your cash 20 more days costs about 37% a year, or 44.6% compounded. Unless your cash would earn more than that, or paying early would leave you short, take the discount. Borrowing at almost any normal business rate costs less than skipping it.',
+  },
+  {
+    q: 'Does net 30 start from the invoice date or the date it is received?',
+    a: 'Most private contracts count from the invoice date, so date the invoice the day you send it. Some buyers count from the day they receive it, or from delivery of the goods, so read the contract. Federal agencies count 30 days from receipt of a proper invoice when the contract sets no other date.',
+  },
+  {
+    q: 'What does net 30 EOM mean?',
+    a: 'EOM means end of month. Under Net 30 EOM, the 30 days start at the end of the month the invoice is dated, not on the invoice date. An invoice dated December 10, 2026 on Net 30 EOM is due January 30, 2027. To get that date here, enter the last day of the month as the invoice date.',
+  },
+  {
+    q: 'What happens if a net 30 invoice is paid late?',
+    a: 'Nothing automatic, unless your contract sets a late fee or interest. If it does, the fee usually starts the day after the due date. If it does not, you can still send reminders and stop work, but adding a fee after the fact is hard to collect. State caps on late fees and interest vary.',
+  },
+];
+
+export const sources = [
+  {
+    label: 'Treasury Financial Manual, Vol. 1, Part 4A, Chapter 5000: Prompt Payment Act guidance (30-day default, weekend and holiday rule)',
+    href: 'https://tfx.treasury.gov/tfm/volume1/part4a/chapter-5000-prompt-payment-act-ppa-guidance-heads-government-departments',
+  },
+  {
+    label: 'Bureau of the Fiscal Service, Prompt Payment interest rates (4.75% for July 1 to December 31, 2026)',
+    href: 'https://fiscal.treasury.gov/prompt-payment/rates.html',
+  },
+  {
+    label: 'New York State Attorney General, Wages and pay: freelance worker protections',
+    href: 'https://ag.ny.gov/resources/individuals/workers-rights/wages-pay',
+  },
+  { label: 'NYS Department of Labor, Freelance Isn’t Free Act', href: 'https://dol.ny.gov/freelance-isnt-free-act' },
+  {
+    label: 'Illinois Department of Labor, Freelance Worker Protection Act FAQ',
+    href: 'https://labor.illinois.gov/faqs/freelance-worker-protection-act.html',
+  },
+];
+
+## How to use this
+
+1. **Type the invoice date as YYYY-MM-DD.** December 1, 2026 is 2026-12-01. Use the date printed on the invoice.
+2. **Pick the terms.** Net 30 is the default. Choose Other for any term not listed and enter the days.
+3. **Choose the weekend rule.** Roll to Monday if the client pays on business days. Add an amount and an early-pay discount to see the 2/10 math.
+
+## How net terms and discounts are calculated
+
+1. **Due date.** Add the term's days to the invoice date. The day after the invoice date is day 1.
+2. **Weekend roll.** A Saturday due date moves 2 days to Monday, and a Sunday moves 1.
+3. **Discount deadline.** The invoice date plus the discount window, like 10 days.
+4. **Discount.** The invoice amount times the discount percent.
+5. **Cost of skipping it.** Discount ÷ (100 − discount), times 365 ÷ the extra days you get. Compounded, it's (1 + that ratio) raised to 365 ÷ extra days, minus 1.
+
+Worked example: an invoice dated December 1, 2026 on Net 30 is due Thursday, December 31, 2026. With 2/10 terms on $5,000, the buyer can pay $4,900 by Friday, December 11. Skipping that saves no money and buys 20 more days, at a cost of 2 ÷ 98 × 365 ÷ 20, or 37.2% a year. Compounded, it's 44.6%.
+
+## What early-pay discounts really cost
+
+| Terms       | Extra days | Simple annual cost | Compounded |
+| ----------- | ---------: | -----------------: | ---------: |
+| 1/10 net 30 |         20 |              18.4% |      20.1% |
+| 2/10 net 30 |         20 |              37.2% |      44.6% |
+| 3/10 net 30 |         20 |              56.4% |      74.3% |
+| 2/10 net 45 |         35 |              21.3% |      23.5% |
+| 2/10 net 60 |         50 |              14.9% |      15.9% |
+| 1/15 net 45 |         30 |              12.3% |      13.0% |
+
+The cost depends on two things: the discount and the gap between the discount deadline and the due date. A small discount over a short gap is expensive money. That's why 2/10 net 30 looks like 2% and costs over 37% a year.
+
+For a buyer, compare the cost with your cheapest credit. If you can borrow for less, or the cash sits in an account earning far less, pay early. For a seller, it's the same math flipped: offering 2/10 net 30 means paying over 37% a year to get your money 20 days sooner. That can still be worth it if cash is tight or a client pays slowly, but price it as the expensive financing it is.
+
+<AdSlot variant="in-content" />
+
+## Offer 2/10 net 30 or plain net 30: which one
+
+**Offering a discount: the good.** Some clients pay in 10 days instead of 30 or 45. Your cash comes in sooner and you chase fewer invoices.
+
+**Offering a discount: the bad.** It's 2% off every invoice that takes it, which can be a big slice of a thin margin. Some clients take the discount and pay late anyway, and arguing over $100 costs more than it's worth. Once offered, it's hard to take back.
+
+**Plain net 30: the good.** You keep the full price, and the terms are simple. Most business clients expect it.
+
+**Plain net 30: the bad.** Nothing pushes the client to pay early, and some will pay late. Your cash is tied up for a month or more on every job.
+
+If your margin is thin, skip the discount and put a late fee in the contract instead. If cash flow is the bigger problem and the margin can absorb it, a 1% or 2% discount is a fast fix.
+
+## Assumptions and when to change them
+
+**Days are calendar days.** That's how net terms are written. If your contract says business days, count them yourself.
+
+**The clock starts at the invoice date.** If your contract counts from receipt or delivery, enter that date instead. Federal agencies count from receipt of a proper invoice.
+
+**Weekends roll to Monday, holidays don't move.** Turn the roll off to see the strict calendar date. Check holidays yourself. Christmas falls on Friday, December 25, 2026, and New Year's Day on Friday, January 1, 2027.
+
+**The discount window counts the same way.** 2/10 from December 1 ends December 11. The discount deadline isn't rolled.
+
+**End-of-month terms aren't built in.** For Net 30 EOM, enter the last day of the invoice month as the date.
+
+## Terms by situation
+
+| Situation                       | Terms that fit             | Why                           |
+| ------------------------------- | -------------------------- | ----------------------------- |
+| New client, first job           | Due on receipt or Net 15   | Less money at risk            |
+| Steady business client          | Net 30                     | What most clients expect      |
+| Large company with set policies | Net 45 to Net 60           | Their policy wins anyway      |
+| Thin margins                    | Net 30, no discount        | 2% may be most of your profit |
+| Tight cash, healthy margin      | 1/10 or 2/10 net 30        | Speeds up payment             |
+| Federal agency                  | Net 30 from proper invoice | Prompt Payment Act default    |
+
+Short terms protect you on a new relationship. Long terms are often the price of selling to big companies. Agree on terms before the work starts, because changing them on the invoice rarely sticks.
+
+## Rules and requirements for 2026
+
+**Private terms are contract terms.** No federal law sets payment terms between two private businesses. What you and the client sign decides the due date.
+
+**Federal agencies follow the Prompt Payment Act.** With no date in the contract, payment is due 30 days after the agency receives a proper invoice. A due date on a weekend or federal holiday may be paid the next business day without interest. Late payments earn interest at the Treasury rate, 4.75% a year for July 1 to December 31, 2026.
+
+**Freelance laws set a default.** New York's Freelance Isn't Free Act (since August 28, 2024) covers work of $800 or more. Illinois's Freelance Worker Protection Act (since July 1, 2024) covers $500 or more over 120 days. In both, payment is due by the contract date or within 30 days after the work is done.
+
+**Some states have prompt-pay laws** for construction or public contracts. Check yours. Estimate, not legal advice.
+
+## Numbers to know
+
+- **30 days:** the Prompt Payment Act default, and the New York and Illinois freelance default when no date is set.
+- **4.75%:** Prompt Payment Act interest for July 1 to December 31, 2026.
+- **37.2% and 44.6%:** the simple and compounded yearly cost of skipping 2/10 net 30.
+- **18.4%:** the yearly cost of skipping 1/10 net 30.
+- **Thursday, December 31, 2026:** Net 30 from December 1, 2026.
+- **Monday, February 1, 2027:** Net 60 from December 1, 2026, rolled from Saturday, January 30.
+
+Year-end invoices run into holidays. Send December invoices early, before offices close for the holidays.
+
+## Common mistakes
+
+- **Counting the invoice date as day 1.** The day after is day 1.
+- **Writing only "Net 30."** Print the actual due date on the invoice.
+- **Backdating or postdating invoices.** Date them the day you send them.
+- **Offering a discount you can't afford.** 2% off a 10% margin is a fifth of your profit.
+- **Letting clients take the discount late.** Enforce the deadline or drop the offer.
+- **Ignoring holidays.** A due date on a holiday will likely be paid the next business day.

@@ -1,0 +1,158 @@
+export const meta = {
+  title: 'Sod Cost Calculator: Price per Sq Ft, Pallets, Labor',
+  description:
+    'Free sod cost calculator. Enter lawn size and grass type to get the total cost of new sod: sod, pallets, delivery, labor, prep and cost per square foot in 2026.',
+  h1: 'Sod Cost Calculator',
+  subhead:
+    'The price of a new sod lawn: sod, pallets, delivery, labor and prep, as a range and per square foot. It runs in your browser.',
+};
+
+export const faqs = [
+  {
+    q: 'How much does sod cost per square foot in 2026?',
+    a: 'LawnStarter put sod at about $0.60 per square foot on average in October 2026, and about $1.65 per square foot installed. The grass matters. Bahia runs $0.20 to $0.33 a square foot, fescue $0.32 to $0.67, and St. Augustine $0.41 to $0.86. Delivery, labor and ground prep are what push the installed price past double the sod.',
+  },
+  {
+    q: 'How much is a pallet of sod?',
+    a: 'LawnStarter put a pallet at $150 to $450 in October 2026, covering about 450 to 500 square feet. Pallet size varies by farm and grass, so ask before you order. Divide the pallet price by its square feet to compare farms. A $250 pallet of 450 square feet is about $0.56 a square foot.',
+  },
+  {
+    q: 'How much does it cost to sod 1,000 square feet?',
+    a: 'About $951 to $1,934 for fescue laid by a crew, with 5% extra sod and typical delivery, using 2026 prices. Lay it yourself and the range drops to about $401 to $934. If the old lawn must come out and the ground needs grading first, a crew job runs about $2,731 to $5,774. Your soil decides that last part.',
+  },
+  {
+    q: 'Is it cheaper to lay sod yourself?',
+    a: 'Yes, by the labor. LawnStarter put sod labor at $0.55 to $1.00 per square foot in 2026, so you save $550 to $1,000 on a 1,000 sq ft lawn. The catch is speed. Sod arrives on pallets and should go down the day it lands, so line up helpers, a cart and water before the truck shows up.',
+  },
+  {
+    q: 'How much does sod delivery cost?',
+    a: 'LawnStarter put sod delivery at $65 to $230 in 2026. Get the fee before you compare farms, since a cheap pallet with a high delivery fee can cost more. Leave the delivery field blank and the calculator uses that range. Enter 0 if you pick up the sod with your own trailer.',
+  },
+  {
+    q: 'Do I need to remove old grass before laying sod?',
+    a: 'Yes. New sod has to root into bare soil, not a mat of old turf. Strip the old lawn with a sod cutter or kill it and rake it out, then loosen and grade the soil. Hired out, removal ran $0.88 to $1.84 per square foot and tilling and grading $0.90 to $2.00 in 2026, per LawnStarter.',
+  },
+  {
+    q: 'How much extra sod should I order?',
+    a: 'Five percent for a plain rectangle, 10% for curves, beds and trees, and 15% for a yard with lots of edges. Sod is cut to fit at every edge, and short strips are wasted. If the farm sells whole pallets only, round up to the next pallet. The leftover patches bare spots later, so a little extra earns its keep.',
+  },
+  {
+    q: 'Can I water new sod during watering restrictions?',
+    a: 'Often, for a set period. In Southwest Florida, district rules give new lawns a 60-day establishment period: any day for the first 30 days, then three days a week through day 60, with a written watering schedule kept on hand. Rules vary by city and water district, so check yours before the sod arrives.',
+  },
+];
+
+export const sources = [
+  { label: 'LawnStarter, sod price guide (updated October 5, 2026): sod by grass type, pallets, delivery, labor and prep', href: 'https://www.lawnstarter.com/blog/cost/sod-price' },
+  { label: 'Southwest Florida Water Management District, water restrictions: new lawn establishment period', href: 'https://www.swfwmd.state.fl.us/conservation/restrictions/swfwmd.php' },
+  { label: '811 Before You Dig: free service, planting and digging projects', href: 'https://811beforeyoudig.com/' },
+];
+
+## How to use this
+
+1. **Enter the lawn area in square feet.** Length times width. For odd shapes, add up rectangles. Need slabs and pallets only? Use the [sod calculator](/sod-calculator).
+2. **Pick the grass type and how the farm sells it.** Enter your quote per square foot if you have one.
+3. **Choose who lays it and what prep the ground needs.** The big number is the total job. Cost per square foot sits under it.
+
+## The formula behind it
+
+1. **Sod to order.** Lawn area plus waste, rounded up to a whole square foot.
+2. **Pallets.** Sod to order divided by square feet per pallet, rounded up.
+3. **Sod cost.** Square feet billed times the grass type's low and high price. If the farm sells whole pallets only, you pay for every square foot on every pallet.
+4. **Delivery.** Your fee, or the typical $65 to $230.
+5. **Labor and prep.** Lawn area times the crew rates for each step you pick.
+6. **Per square foot.** Total divided by lawn area.
+
+Worked example: 1,000 sq ft of fescue with 5% waste is 1,050 sq ft, or 3 pallets at 450 each. Sod runs $336 to $704, delivery $65 to $230, and crew labor $550 to $1,000. The total is $951 to $1,934, or $0.95 to $1.93 per square foot.
+
+## Sod prices by grass type
+
+| Grass              | Sod per sq ft | Installed per sq ft | Sod for 1,050 sq ft |
+| ------------------ | ------------: | ------------------: | ------------------: |
+| Bahia              |   $0.20–$0.33 |         $0.77–$1.26 |           $210–$347 |
+| Ryegrass           |   $0.28–$0.58 |         $0.85–$1.51 |           $294–$609 |
+| Kentucky bluegrass |   $0.29–$0.43 |         $0.86–$1.36 |           $305–$452 |
+| Fescue             |   $0.32–$0.67 |         $0.89–$1.60 |           $336–$704 |
+| St. Augustine      |   $0.41–$0.86 |         $0.98–$1.79 |           $431–$903 |
+| Bermuda            |   $0.44–$0.83 |         $1.01–$1.76 |           $462–$872 |
+| Zoysia             |   $0.47–$0.72 |         $1.04–$1.65 |           $494–$756 |
+| Bentgrass          |   $0.53–$0.66 |         $1.10–$1.59 |           $557–$693 |
+| Centipede          |   $0.78–$0.85 |         $1.35–$1.78 |           $819–$893 |
+
+LawnStarter, October 2026. Pick grass for your climate and sun first, then price it. Warm-season grasses like Bermuda, zoysia, St. Augustine and centipede fit the South. Cool-season grasses like fescue, bluegrass and ryegrass fit the North. Buying the cheap grass for the wrong zone costs you a second lawn.
+
+The installed column is LawnStarter's per-grass figure. It runs lower than this calculator's crew total because the calculator adds delivery as its own line and uses a wider labor range. Treat the two as a bracket. A local quote that lands inside both is a fair price.
+
+<AdSlot variant="in-content" />
+
+## DIY vs hiring a crew: which one
+
+On sod, labor is a bigger share of the bill than the grass.
+
+**DIY: the good.** On 1,000 sq ft of fescue you skip $550 to $1,000 of labor at 2026 rates. Laying sod is not skilled work. It's stagger the seams, butt the edges tight, roll it and water it.
+
+**DIY: the bad.** It's heavy, fast work on a clock. Sod on a pallet heats up fast, so you need help on delivery day. Grading is the hard part. A lawn laid on lumpy, unleveled soil stays lumpy, and a rented tiller and a few yards of topsoil add cost and time.
+
+**Hiring a crew: the good.** A crew lays 1,000 square feet in hours. Ask whether removal, grading and haul-away are in the price, and whether they guarantee the sod roots.
+
+**Hiring a crew: the bad.** It roughly doubles the job, and prep can triple it. Old-lawn removal at $0.88 to $1.84 a square foot and tilling and grading at $0.90 to $2.00 can cost more than the sod and its installation together.
+
+A good split: hire out removal and grading, then lay the sod yourself with two helpers.
+
+## What the defaults assume
+
+**5% waste** fits a simple rectangle. Raise it for curves, beds and trees.
+
+**450 sq ft per pallet** is the low end of the common 450 to 500. Ask the farm and enter their number.
+
+**Billed by the square foot.** If your farm sells whole pallets only, switch it, and the calculator charges for the full last pallet.
+
+**Delivery blank** means the typical $65 to $230 range. Enter a quote to tighten the total.
+
+**Crew labor** uses LawnStarter's $0.55 to $1.00 per square foot. It assumes ready soil.
+
+**No prep** assumes bare, graded soil. Pick removal or tilling if you're starting from an old lawn or hard ground. Topsoil, starter fertilizer and sprinkler changes aren't included.
+
+## Sod job cost by lawn size
+
+| Lawn size   | You lay it    | Crew lays it   | Crew removes, grades and lays |
+| ----------- | ------------- | -------------- | ----------------------------- |
+| 500 sq ft   | $233–$582     | $508–$1,082    | $1,398–$3,002                 |
+| 1,000 sq ft | $401–$934     | $951–$1,934    | $2,731–$5,774                 |
+| 2,500 sq ft | $905–$1,989   | $2,280–$4,489  | $6,730–$14,089                |
+| 5,000 sq ft | $1,745–$3,748 | $4,495–$8,748  | $13,395–$27,948               |
+
+All rows use fescue, 5% waste, 450 sq ft pallets and typical delivery. Delivery is a flat fee, so small lawns pay more per square foot: the 500 sq ft DIY job runs $0.47 to $1.16 a square foot, the 5,000 sq ft one $0.35 to $0.75. Prep dominates every column it touches.
+
+## Rules and requirements
+
+These were checked November 2026 and are mostly local.
+
+- **Watering rules.** Water districts can limit watering days, and some give new lawns a grace period. Southwest Florida's district allows new lawns daily watering for the first 30 days and three days a week through day 60, with a written schedule.
+- **Call 811 before deep work.** 811 is free and covers digging for gardens and planting. Call a few business days ahead if prep includes trenching for sprinklers or digging out beds.
+- **HOA approval.** Some associations set the grass type or require approval for landscape changes.
+- **Turf rules.** Ask your water utility about grass limits and rebates before you buy.
+
+## Sod costs to know in 2026
+
+| Item                          | 2026 cost             |
+| ----------------------------- | --------------------- |
+| Sod, average                  | About $0.60 per sq ft |
+| Sod, installed average        | About $1.65 per sq ft |
+| Pallet                        | $150–$450, 450–500 sq ft |
+| Delivery                      | $65–$230              |
+| Labor                         | $0.55–$1.00 per sq ft |
+| Remove old lawn               | $0.88–$1.84 per sq ft |
+| Till and grade                | $0.90–$2.00 per sq ft |
+| Topsoil                       | $12–$50 per cubic yard |
+
+LawnStarter, October 2026. Volume helps: big orders often price lower per square foot.
+
+## Common mistakes
+
+- **Pricing sod and forgetting the rest.** Delivery, labor and prep can be most of the bill.
+- **Ordering by pallet without asking its size.** Pallets aren't standard.
+- **Laying sod on old grass.** It won't root. Strip it first.
+- **Skipping the grade.** Sod copies every bump under it.
+- **Letting pallets sit.** Lay it the day it arrives.
+- **Watering on the wrong days.** Check your district's new-lawn rules before you start.

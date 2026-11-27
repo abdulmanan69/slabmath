@@ -3,7 +3,8 @@ export const meta = {
   description:
     'Free mulch calculator. Enter bed length, width and depth to get cubic yards of bulk mulch or the number of 2 and 3 cubic foot bags you need for any garden bed.',
   h1: 'Mulch Calculator',
-  subhead: 'Cubic yards of bulk mulch, or bags at 2 and 3 cubic feet, for any bed. Enter the size and the depth you want.',
+  subhead:
+    'Cubic yards of bulk mulch, or bags at 2 and 3 cubic feet, for any bed and depth. The math runs in your browser.',
 };
 
 export const faqs = [
@@ -17,27 +18,144 @@ export const faqs = [
   },
   {
     q: 'How deep should mulch be?',
-    a: 'Two to 3 inches for most beds. That is deep enough to hold moisture and block weeds without smothering roots. Keep it a few inches back from tree trunks and house siding. Mulch piled against bark holds moisture against the tree and invites rot and pests, and against siding it gives termites a bridge.',
+    a: 'Penn State Extension says 2 to 4 inches of organic mulch, and no more. Use less on poorly drained soil, and only 1 to 2 inches of fine or double-shredded mulch. Three inches suits most beds. Too much mulch keeps air from reaching the soil, which starves roots of oxygen.',
+  },
+  {
+    q: 'How much mulch do I need for a 10x10 bed?',
+    a: 'At 3 inches deep, a 10 x 10 foot bed takes 25 cubic feet, or 0.93 cubic yards. Order 1 yard in bulk, or buy 13 bags at 2 cubic feet or 9 bags at 3 cubic feet. At 2 inches it drops to about 17 cubic feet, which is 9 of the 2 cubic foot bags.',
+  },
+  {
+    q: 'Should I remove old mulch before adding new mulch?',
+    a: 'Check the depth first. If the old layer is still 2 inches or more, rake it loose and add only enough to bring it back to 3. Penn State warns that piling new mulch over old every year is the same as applying too deep a layer at once. Remove old mulch when it builds up past 4 inches.',
+  },
+  {
+    q: 'How far should mulch be from a tree trunk?',
+    a: 'Keep it off the trunk entirely so the root flare shows. When fixing a mulch volcano, Penn State says to pull mulch back 3 to 5 inches from young trees and 8 to 10 inches from mature ones. Spread it as far out as you can, ideally to the edge of the canopy, at 2 to 4 inches deep.',
+  },
+  {
+    q: 'Is wood mulch a fire risk near the house?',
+    a: 'In wildfire country, yes. California law passed in 2020 created Zone 0, the first 5 feet around a home, and the state Board of Forestry calls woody mulch one of the combustibles to keep out of it. Embers ignite it. Use rock, gravel or hardscape next to the house and keep wood mulch farther out.',
+  },
+  {
+    q: 'Does mulch attract termites?',
+    a: 'Mulch holds moisture, and moist wood draws termites and carpenter ants. Penn State notes that mulch piled against a tree trunk attracts both. The same logic applies at the house. Keep mulch thin and pulled back from the foundation and siding so insects have no damp bridge from the soil to the wood.',
   },
 ];
 
-## How it works
+export const sources = [
+  { label: 'Penn State Extension, Mulching Landscape Trees (updated April 2018): depth, trunk clearance, reapplication', href: 'https://extension.psu.edu/mulching-landscape-trees' },
+  {
+    label: 'California State Board of Forestry and Fire Protection, Frequently Asked Questions about Zone 0 (September 17, 2025)',
+    href: 'https://www.sandiego.gov/sites/default/files/2026-01/state-board-forestry-fire-protection-zone-0-faq.pdf',
+  },
+];
 
-Area times depth gives volume. The calculator converts depth from inches to feet, then shows cubic yards for bulk orders, rounded up to the next quarter yard, and bag counts at 2 and 3 cubic feet, rounded up to whole bags.
+## How to use this
 
-Mulch doesn't compact like gravel, so there's no waste factor here. If your beds have curves, measure the longest length and widest width and the estimate will run a little high, which is the right direction.
+1. **Enter the bed length and width in feet.** For a curved bed, use the longest length and the widest width. The count runs a little high, which is the right direction.
+2. **Enter the depth in inches.** Three is right for most beds. Use 1 for a top-up.
+3. **Read the result.** The big number is cubic yards for a bulk order. Bag counts at 2 and 3 cubic feet sit below it.
 
-## Coverage per cubic yard
+## The formula behind it
 
-| Depth | Sq ft per cubic yard |
-| ----- | -------------------: |
-| 1 in  |                  324 |
-| 2 in  |                  162 |
-| 3 in  |                  108 |
-| 4 in  |                   81 |
+Mulch is sold by volume, in bags or by the yard.
 
-## Tips
+1. **Area.** Length times width, in square feet.
+2. **Volume.** Area times depth in inches, divided by 12. That's cubic feet.
+3. **Yards.** Divide by 27 and round up to the next quarter yard for a bulk order.
+4. **Bags.** Divide cubic feet by 2 or 3 and round up to whole bags.
 
-- **Pull weeds first.** Mulch slows new weeds. It won't kill the ones already there.
-- **Water the bed before you spread.** Mulch on dry soil keeps it dry.
-- **Refresh, don't pile.** Old mulch breaks down. Rake it loose and add an inch on top rather than stacking 3 more inches every year.
+There's no waste factor. Mulch spreads, it doesn't get cut, and measuring curves to the outside already adds a margin.
+
+Worked example with the defaults: a 20 x 10 foot bed is 200 square feet. At 3 inches deep, that's 50 cubic feet, or 1.85 cubic yards. Order 2.00 yards in bulk. In bags, it's 25 bags at 2 cubic feet or 17 bags at 3 cubic feet.
+
+## Coverage by depth
+
+| Depth | Sq ft per cubic yard | Sq ft per 2 cu ft bag | Sq ft per 3 cu ft bag |
+| ----- | -------------------: | --------------------: | --------------------: |
+| 1 in  |                  324 |                    24 |                    36 |
+| 2 in  |                  162 |                    12 |                    18 |
+| 3 in  |                  108 |                     8 |                    12 |
+| 4 in  |                   81 |                     6 |                     9 |
+
+The quick formulas: a yard covers 324 divided by the depth, a 2 cubic foot bag covers 24 divided by the depth, and a 3 cubic foot bag covers 36 divided by the depth.
+
+Depth is where people overspend. Going from 2 to 3 inches takes 50% more mulch. Going to 4 inches doubles it. And Penn State Extension caps organic mulch at 4 inches, so anything past that is money spent hurting your plants.
+
+The bag count climbs fast too. A yard is 13.5 of the 2 cubic foot bags, and the default bed takes 25. That's the point where you should price bulk.
+
+<AdSlot variant="in-content" />
+
+## Bagged vs bulk mulch: which one
+
+Same material, different logistics. The crossover is about 2 yards.
+
+**Bags: the good.** You buy exactly what you need, carry it in a car, and store leftovers for next season. Bags keep dry, stay clean, and go right where you need them without a wheelbarrow. For a few small beds or a top-up, nothing beats it.
+
+**Bags: the bad.** A yard is 13.5 bags to lift, slit and empty, plus a pile of plastic to throw out. Big beds turn into a dozen trips.
+
+**Bulk: the good.** One delivery, one pile, done. Landscape yards often carry more choices in bulk than a store carries in bags. For 2 yards or more, it saves you hours of hauling.
+
+**Bulk: the bad.** Delivery fees and minimums can wipe out the savings on a small job. The pile lands on your driveway or lawn and kills the grass under it if it sits. You need a wheelbarrow, a pitchfork and a tarp. Quality varies by yard, so ask whether it's aged and what it's made of.
+
+Under 1 yard, buy bags. Over 2 yards, price bulk delivered. In between, price both.
+
+## What the depth setting assumes
+
+**The depth is after spreading.** Enter the depth you want on the bed, not the depth of a fluffy pile.
+
+**One material.** Bark, shredded hardwood, chips and compost all spread the same by volume. Weight differs, but you buy mulch by volume.
+
+**A fresh bed.** For a top-up, measure what's there and enter only the difference. Penn State warns that adding new mulch over old every year piles up like one deep layer.
+
+**Use less on wet soil.** Penn State says to go thinner on poorly drained ground and to keep fine or double-shredded mulch to 1 to 2 inches, because it packs and holds water.
+
+**The bags are standard.** The 2 cubic foot bag is the common big-box size. If yours differ, divide the cubic feet by your bag size.
+
+## Depth by bed type
+
+| Bed                              | Depth        | Notes                              |
+| -------------------------------- | ------------ | ---------------------------------- |
+| New bed on bare soil             | 3 in         | The default                        |
+| Top-up of an existing bed        | 1 in         | Measure what's left first          |
+| Fine or double-shredded mulch    | 1–2 in       | It packs tight                     |
+| Coarse chips or bark             | 3–4 in       | Never more than 4                  |
+| Poorly drained soil              | 2 in         | Thinner keeps roots breathing      |
+| Around trees                     | 2–4 in       | Off the trunk, out to the canopy   |
+| Within 5 ft of a house, fire zone | Rock or none | No wood mulch                      |
+
+The depth ranges follow Penn State Extension's guidance. Use the shallow end where drainage is poor or the mulch is fine.
+
+The last row matters most in the West. If your home is in a wildfire hazard area, keep wood mulch out of the first 5 feet.
+
+## Rules that apply
+
+**California Zone 0.** A 2020 law, AB 3074, told the California Board of Forestry and Fire Protection to write rules for Zone 0, the first 5 feet around a home. The Board's September 2025 FAQ names woody mulch as a combustible to keep out of that zone. Once final, the rules apply right away to new construction and give existing homes three years. They cover the State Responsibility Area and very high fire hazard zones. Check whether the final rule covers your address.
+
+**HOAs.** Some HOAs set mulch colors or materials. Read the rules before you buy a few yards of red.
+
+**Trees.** No law here, but the extension advice is firm: no mulch volcanoes. Mulch against bark holds moisture against the trunk and invites decay and insects.
+
+## Numbers to know
+
+| Item                                 | Number          |
+| ------------------------------------ | --------------- |
+| Cubic feet per cubic yard            | 27              |
+| 2 cu ft bags per yard                | 13.5            |
+| 3 cu ft bags per yard                | 9               |
+| Max organic mulch depth              | 4 in            |
+| Pull-back from young trees           | 3 to 5 in       |
+| Pull-back from mature trees          | 8 to 10 in      |
+
+The depth and pull-back figures come from Penn State Extension. The rest is arithmetic.
+
+Prices vary by material, region and season. Price bags and bulk on the same unit: divide each bag price by its cubic feet and multiply by 27 to get a price per yard.
+
+## Common mistakes
+
+- **Piling it against trunks.** Mulch volcanoes rot bark and starve roots of air.
+- **Adding 3 inches every year.** Check the depth and top up only what's gone.
+- **Mulching over weeds.** Pull them first. Mulch slows new weeds, not the ones already there.
+- **Spreading on dry soil.** Water the bed first, or the mulch keeps it dry.
+- **Wood mulch against the house.** It holds moisture at the siding and, in fire country, catches embers.
+- **Buying 30 bags for a bulk-sized job.** Past 2 yards, price delivery.

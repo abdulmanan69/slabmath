@@ -1,0 +1,158 @@
+export const meta = {
+  title: 'Deck Calculator: Boards, Joists, Posts and Screws',
+  description:
+    'Free deck calculator. Enter deck size, board width and joist spacing to get deck boards, joists, beams, posts, screws or hidden clips and a 2026 decking cost.',
+  h1: 'Deck Calculator',
+  subhead:
+    'Deck boards, joists, beams, posts and fasteners for any rectangle, plus a decking cost range. The math runs in your browser.',
+};
+
+export const faqs = [
+  {
+    q: 'How many deck boards do I need for a 12x12 deck?',
+    a: 'With 5.5-inch boards and a 3/16-inch gap, a 12 ft deep deck takes 26 rows. If the boards run 12 feet, each row is one board, so buy 29 with 10% for bad boards and cuts. A 16-foot board on a 12-foot deck still covers only one row, and the 4-foot offcut is scrap unless you plan steps or trim.',
+  },
+  {
+    q: 'How far apart should deck joists be?',
+    a: 'Sixteen inches on center is the standard. Fine Homebuilding, citing the IRC deck table, says 5/4 wood decking needs joists no more than 16 inches apart when laid square to them and 12 inches when laid diagonally. Trex says composite generally needs 16 inches or less and 12 for diagonal runs. Thicker 2x wood boards can sometimes go 24 inches.',
+  },
+  {
+    q: 'What size gap should I leave between deck boards?',
+    a: 'For Trex composite, 3/16 inch side to side in any weather. Trex sets end-to-end gaps at 1/8 inch above 40°F and 3/16 inch below, and 1/4 inch where a board meets the house, 1/2 inch in cold weather. Wet pressure-treated boards shrink as they dry, so the gap grows on its own. Hidden clips set their own spacing.',
+  },
+  {
+    q: 'How many screws do I need for a deck?',
+    a: 'Two per board at every joist. A 10 x 10 deck with 5.5-inch boards at 16 inches on center has 22 rows crossing 9 joists, which is 396 screws, or 436 with 10% extra for drops and strips. Hidden clip systems use one clip per board edge at each joist instead, so they need about half as many pieces.',
+  },
+  {
+    q: 'How much does it cost to build a deck in 2026?',
+    a: 'Lawn Love put the average at about $21 per square foot in October 2026. Boards alone run $2 to $3.75 per square foot for pressure-treated pine, $3.40 to $6.00 for cedar, $8.20 to $13.30 for composite, and about $10 for PVC. Railing adds $25 to $30 per linear foot. Footings, framing, stairs and permits come on top of boards.',
+  },
+  {
+    q: 'Does my deck need a railing?',
+    a: 'Yes, once the walking surface is more than 30 inches above the ground below. The IRC requires guards there, at least 36 inches tall, with openings too small for a 4-inch sphere to pass. Many towns adopt those rules as written. A lower deck can skip the guard by code, though stairs may still need a handrail.',
+  },
+  {
+    q: 'Should the deck boards run parallel or perpendicular to the house?',
+    a: 'Parallel to the house is the usual layout, with joists running out from a ledger. That puts the joists square to the boards, so standard spacing applies. Diagonal boards look sharp but need joists closer together, often 12 inches on center, and they waste more board at the edges. Plan 15% waste for diagonal or picture-frame layouts.',
+  },
+  {
+    q: 'Composite or pressure-treated decking: which lasts longer?',
+    a: 'Composite skips the staining and resists rot, which is why it costs three to four times as much per square foot in 2026: $8.20 to $13.30 versus $2 to $3.75 for treated pine, per Lawn Love. Treated pine lasts years when you seal it on schedule. Framing is usually treated lumber either way, so its life depends on flashing and drainage.',
+  },
+];
+
+export const sources = [
+  { label: 'Fine Homebuilding, The Complicated Path From Decking to Dirt: IRC decking spacing, two fasteners per support', href: 'https://www.finehomebuilding.com/project-guides/decks/the-complicated-path-from-decking-to-dirt' },
+  { label: 'Trex, How to install deck joists: 16 in on center, 12 in for diagonal', href: 'https://trex.com/academy/how-to-guides/all-guides/how-to-install-deck-joists' },
+  { label: 'Trex, How to space deck boards: 3/16 in side gaps, end gaps by temperature', href: 'https://www.trex.com/deck-ideas/how-to-space-deck-boards' },
+  { label: 'Trex, Deck railing height requirements: IRC R312.1.1 to R312.1.3', href: 'https://trex.com/deck-ideas/deck-railing-height-requirements/' },
+  { label: 'Lawn Love, deck cost guide (updated October 26, 2026)', href: 'https://lawnlove.com/blog/deck-cost/' },
+];
+
+## How to use this
+
+1. **Enter the deck length along the house and the depth out from it.** Boards run along the length. Joists run out from the house.
+2. **Pick the decking material, board width and gap.** The material sets the cost range and flags joist spacing that's too wide.
+3. **Choose joist spacing, support and fasteners.** The big number is boards to buy. Joists, posts and screws are listed under it.
+
+## The formula behind it
+
+1. **Rows.** Deck depth in inches divided by board width plus gap, rounded up.
+2. **Boards.** If one board covers the deck length, it's one board per row. If not, linear feet of rows divided by board length. Add waste, round up.
+3. **Joists.** Deck length in inches divided by spacing, rounded up, plus one for the end.
+4. **Posts.** The same count along each beam at your max post spacing. A ledger deck has one beam, a freestanding deck two.
+5. **Fasteners.** Rows times joists, times 2 for face screws or 1 for clips, plus waste.
+
+Worked example: a 16 x 12 ft ledger deck with 5.5-inch boards and 3/16-inch gaps takes 26 rows. Using 16-foot boards with 10% waste, buy 29. At 16 inches on center you need 13 joists 12 feet long, one 16-foot beam on 3 posts, and 744 screws.
+
+## Boards, joists and screws by deck size
+
+Every row in this table uses 5.5-inch boards, a 3/16-inch gap, 16-foot boards, joists at 16 inches on center, a ledger, posts no more than 8 feet apart and 10% waste.
+
+| Deck size | Area      | Board rows | 16 ft boards | Joists | Posts | Screws |
+| --------- | --------: | ---------: | -----------: | -----: | ----: | -----: |
+| 10 x 10   | 100 sq ft |         22 |           25 |      9 |     3 |    436 |
+| 12 x 12   | 144 sq ft |         26 |           29 |     10 |     3 |    572 |
+| 16 x 12   | 192 sq ft |         26 |           29 |     13 |     3 |    744 |
+| 20 x 14   | 280 sq ft |         30 |           42 |     16 |     4 |  1,056 |
+| 24 x 16   | 384 sq ft |         34 |           57 |     19 |     4 |  1,422 |
+
+Notice the 12 x 12 and the 16 x 12 take the same boards. A 16-foot board covers one row of either, and the 4-foot offcut on the smaller deck is scrap. Buy board lengths that match your deck length, or a clean multiple of it, and you cut waste without changing the deck. A 20-foot deck in 16-foot boards needs a butt joint in every row, centered over a joist.
+
+<AdSlot variant="in-content" />
+
+## Composite vs pressure-treated: which one
+
+This is the money decision. Framing is pressure-treated lumber either way. The choice is the surface you walk on.
+
+**Pressure-treated: the good.** It's the cheapest board on the lot, $2 to $3.75 per square foot of deck in 2026, per Lawn Love. It's easy to cut, easy to find, and stiff enough that 2x boards can span wider.
+
+**Pressure-treated: the bad.** It checks, splinters and cups. It wants a sealer every year or two, and fresh boards arrive wet and shrink. Skip the upkeep and the surface goes gray and rough within a few seasons.
+
+**Composite: the good.** No staining, no splinters, and it resists rot and insects. Color stays close to the sample. Hidden clips give a fastener-free face.
+
+**Composite: the bad.** It runs $8.20 to $13.30 per square foot for boards, roughly three to four times treated pine. Most products need joists at 16 inches or closer, so you can't save on framing. Dark colors get hot in direct sun. Ignore the maker's gap and fastening rules and you risk the warranty.
+
+PVC runs about $10 per square foot. Cedar lands between, at $3.40 to $6.00, and isn't chemically treated.
+
+## Board width, gap and waste: what the defaults assume
+
+The default is a 5.5-inch board, the actual width of a nominal 6-inch board, with a 3/16-inch gap. That's Trex's side-to-side gap. Change the gap to match your board's install guide.
+
+**Use 3/16 inch** for Trex composite, or up to 3/8 inch under trees, where Trex suggests wider gaps to let debris through.
+
+**Butt wet pressure-treated boards tight.** They shrink as they dry and open up on their own.
+
+**Use 5% waste** when your boards match the deck length exactly.
+
+**Use 10% waste** for a typical deck with a few butt joints and a culled board or two.
+
+**Use 15% waste** for picture-frame borders, diagonal boards or angled corners.
+
+Post spacing has no universal default. Your beam size sets it. The 8-foot default is a common layout, not a code number, so check the beam span table or your plans.
+
+## Joist spacing by decking and layout
+
+| Decking                    | Square to joists       | Diagonal              |
+| -------------------------- | ---------------------- | --------------------- |
+| 5/4 wood (1 in thick)      | 16 in on center        | 12 in on center       |
+| 2x wood (1.5 in thick)     | Up to 24 in, some uses | Tighter, check table  |
+| Composite (Trex)           | 16 in or less          | 12 in                 |
+| PVC                        | Per the maker          | Per the maker         |
+
+The 5/4 limits come from the IRC deck table as Fine Homebuilding reports it. Composite limits come from the maker, and Trex's guidance is 16 inches for standard runs and 12 for diagonal ones. Heavy loads like a hot tub need closer joists, and usually an engineer. The calculator stops you at 24 inches for 5/4 wood and cedar, and warns you for composite.
+
+## Code rules for decks
+
+The International Residential Code's deck section, R507, is the base most towns build from, with local changes. These rules were checked November 2026.
+
+- **Guards.** Required where the deck is more than 30 inches above the grade below (R312.1.1).
+- **Guard height.** At least 36 inches (R312.1.2).
+- **Openings.** A 4-inch sphere must not pass through (R312.1.3).
+- **Decking spacing.** Wood decking is limited by Table R507.7. Composite follows the label and the maker's guide.
+- **Fasteners.** Decking gets at least two fasteners at each support.
+- **Joists and beams.** Spans come from Tables R507.6 and R507.5 by size, species and spacing. This calculator counts members. It doesn't size them.
+- **Permits.** Call your building department before you buy lumber. Expect inspections of the footings, ledger and guards.
+
+## Deck costs in 2026
+
+| Item                          | 2026 cost               |
+| ----------------------------- | ----------------------- |
+| Pro-built deck, average       | About $21 per sq ft     |
+| Pressure-treated pine boards  | $2–$3.75 per sq ft      |
+| Cedar boards                  | $3.40–$6.00 per sq ft   |
+| Composite boards              | $8.20–$13.30 per sq ft  |
+| PVC boards                    | About $10 per sq ft     |
+| Railing                       | $25–$30 per linear ft   |
+
+Lawn Love, October 2026. Board figures cover decking only. Add framing lumber, hangers, footings, stairs and the permit to get a real budget. On the 16 x 12 example, composite boards run $1,574 to $2,554, and a pro-built deck at the average is about $4,032.
+
+## Common mistakes
+
+- **Buying boards by area.** Rows and board length decide the count, not square feet.
+- **Framing composite at 24 inches.** Most composite needs 16 or closer. Check before you hang joists.
+- **Forgetting the end joist.** Divide by spacing, round up, then add one.
+- **Tight gaps on dry boards.** Water and leaves sit on the deck, and boards swell into each other.
+- **No flashing on the ledger.** Water behind the ledger rots the rim joist of the house.
+- **Skipping the permit.** An unpermitted deck can stall a home sale.

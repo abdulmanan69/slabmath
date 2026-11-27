@@ -1,0 +1,149 @@
+export const meta = {
+  title: 'House Hacking Calculator: Duplex to Fourplex Cash Flow',
+  description:
+    'Free house hacking calculator for 2-4 unit homes. See your real housing cost after tenants pay, savings vs rent, cash to close and move-out cash flow.',
+  h1: 'House Hacking Calculator',
+  subhead:
+    'See what living in one unit costs after your tenants pay, and what it cash flows once you move out. Runs in your browser.',
+  dataYear: 2026,
+};
+
+export const faqs = [
+  {
+    q: 'What is house hacking?',
+    a: 'You buy a building with two to four units, live in one, and rent the others. The tenants pay part or all of your mortgage, so your own housing cost drops. When you move out later, you rent your unit too and keep the building as a rental. You get a home now and a rental property later, from one purchase.',
+  },
+  {
+    q: 'Can you use an FHA loan to buy a duplex, triplex or fourplex?',
+    a: 'Yes, if you live there. Federal law lets FHA insure loans on one- to four-family homes when the borrower occupies the property as a principal residence, under 12 U.S.C. 1709(g). For 2026, the same statute sets the minimum cash investment at 3.5% of appraised value. Your lender can ask for more, so get its terms in writing.',
+  },
+  {
+    q: 'How much do you need to put down on a house hack?',
+    a: 'With FHA, at least 3.5% of the appraised value under 12 U.S.C. 1709(b)(9), as of 2026. Conventional loan minimums vary by lender and unit count, so ask. Budget closing costs on top. In the default example, 3.5% down on a $360,000 duplex is $12,600, and with $9,000 in closing costs you need $21,600 to close.',
+  },
+  {
+    q: 'Is house hacking worth it?',
+    a: 'Run your own numbers, but the example shows why people do it. A $360,000 duplex costs $2,955.80 a month with mortgage insurance. The other unit nets $1,624.50 after vacancy and reserves, so you pay $1,331.30 to live there. That is $468.70 a month less than $1,800 rent. You also build equity while you sleep next to your tenant.',
+  },
+  {
+    q: 'Does a house hack cash flow after you move out?',
+    a: 'Sometimes barely. With 3.5% down, the example duplex clears about $4 a month once both units are rented and a manager takes 8%. At 20% down, with no mortgage insurance, the same building clears about $540 a month. A low down payment makes living there cheap but leaves little cushion as a rental. Check the move-out number before you buy.',
+  },
+  {
+    q: 'How do taxes work when you live in one unit and rent the others?',
+    a: 'IRS Publication 527 treats the rented part and your home as separate. You divide shared costs like mortgage interest and property taxes, often by square footage or rooms. The rental share goes on Schedule E, and your share goes on Schedule A if you itemize. For 2026, the rental share of the building is depreciated over 27.5 years.',
+  },
+  {
+    q: 'Is a duplex, triplex or fourplex better for house hacking?',
+    a: 'More units mean more rent against one mortgage, but a higher price and more tenants to manage. For 2026, conforming loan limits rise with unit count: $1,066,250 for two units, $1,288,800 for three and $1,601,750 for four in most of the US. Run each option here. Pick the one where your housing cost and the move-out cash flow both work.',
+  },
+  {
+    q: 'What expenses do people forget on a house hack?',
+    a: 'Vacancy, repairs and big-ticket reserves on the rented units, mortgage insurance on a low down payment, and utilities you pay for the whole building, like water and trash. Management is easy to skip while you live there, but you will want it once you move away. The calculator holds back 5% for vacancy and 10% for reserves by default.',
+  },
+];
+
+export const sources = [
+  { label: '12 U.S.C. 1709(b)(9) and (g): FHA 3.5% minimum cash investment and principal-residence occupancy for one- to four-family homes', href: 'https://www.law.cornell.edu/uscode/text/12/1709' },
+  { label: '24 CFR 203.18(f): definition of principal residence', href: 'https://www.law.cornell.edu/cfr/text/24/203.18' },
+  { label: 'FHFA, Conforming Loan Limit Values for 2026 (released November 25, 2025)', href: 'https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-values-for-2026' },
+  { label: 'FHFA, Calculating 2026 Conforming Loan Limit Values: two- to four-unit limits', href: 'https://www.fhfa.gov/document/d/cll/fhfa-cll-addendum-cy2026.pdf' },
+  { label: 'IRS Publication 527 (2025 edition, latest), Residential Rental Property: renting part of property, duplex example, Schedule E', href: 'https://www.irs.gov/publications/p527' },
+  { label: '26 U.S.C. 168(c): 27.5-year recovery period for residential rental property', href: 'https://www.law.cornell.edu/uscode/text/26/168' },
+];
+
+## How to use this
+
+1. **Describe the building and loan.** Pick 2, 3 or 4 units. Enter the price, down payment, rate, taxes, insurance and your lender's mortgage insurance quote.
+2. **Enter the rents.** Use market rent for each unit you'll rent out, plus what your own unit would rent for after you leave.
+3. **Enter what you pay now.** The big number is your monthly housing cost after the tenants pay. Savings and the move-out cash flow sit under it.
+
+## The formula behind it
+
+1. **Payment.** Principal and interest on the price minus your down payment.
+2. **Total payment.** Add a twelfth of yearly taxes and insurance, plus mortgage insurance.
+3. **Net rent.** Rent from the other units, minus vacancy, minus a repairs and capex reserve.
+4. **Housing cost.** Total payment plus HOA and utilities, minus net rent.
+5. **Move-out cash flow.** Rent every unit, subtract vacancy, reserves, management, taxes and insurance, then the loan payment and mortgage insurance.
+
+Worked example: a $360,000 duplex with 3.5% down is a $347,400 loan. At 6.5% over 30 years, principal and interest is $2,195.80. Add $450 taxes, $150 insurance and a $160 mortgage insurance quote: $2,955.80. The other unit rents for $1,900 and nets $1,624.50 after 5% vacancy and a 10% reserve. Your housing cost is $1,331.30 a month, $468.70 under your $1,800 rent. Move out and it clears about $4 a month.
+
+## How the down payment changes the deal
+
+Same $360,000 duplex, same rents. Only the down payment moves. Mortgage insurance is held at $160 below 20% down and set to $0 at 20%.
+
+| Down payment | Cash to close | Total payment | Your housing cost | Move-out cash flow |
+| ------------ | ------------: | ------------: | ----------------: | -----------------: |
+| 3.5%         |       $21,600 |        $2,956 |            $1,331 |                 $4 |
+| 5%           |       $27,000 |        $2,922 |            $1,297 |                $39 |
+| 10%          |       $45,000 |        $2,808 |            $1,183 |               $152 |
+| 20%          |       $81,000 |        $2,420 |              $796 |               $540 |
+
+While you live there, the down payment barely matters month to month. Going from 3.5% to 10% saves you $148 a month and costs $23,400 more at closing.
+
+After you move out, it matters a lot. At 3.5% down, the duplex is a break-even rental. One vacancy or one furnace and you're paying to own it. At 20% down, it clears $540 a month.
+
+The 20% row assumes your lender drops mortgage insurance at that level. Confirm that on your loan estimate, and replace the $160 with your real quote at every down payment.
+
+<AdSlot variant="in-content" />
+
+## House hack vs a single-family home: which one
+
+**House hack: the good.** Your tenants pay a big share of the mortgage. In the example you pay $1,331.30 a month instead of the full $2,955.80. When you move, the place is already a rental.
+
+**House hack: the bad.** Your tenant is your neighbor. They hear you, and you hear them. A late rent check is your problem the same day. Shared walls carry noise both ways. When you sell, you're selling to investors and other house hackers, not to every buyer in town.
+
+**Single-family: the good.** Privacy, a yard that's yours, and resale to the biggest pool of buyers. No tenants, no leases, no landlord-tenant law to learn.
+
+**Single-family: the bad.** You carry the whole payment yourself, every month. Renting it out later usually means one tenant covering one mortgage, with no second unit to spread the risk.
+
+Pick the house hack if you can live with neighbors who pay you. Pick single-family if privacy matters more than the savings.
+
+## What the defaults assume
+
+You live in one unit and rent the rest. Vacancy is 5% of the rented units' rent. A 10% reserve covers repairs and capital items like the roof and water heater. You manage it yourself while you live there, so no management fee. Once you move out, 8% goes to a manager.
+
+The $160 mortgage insurance is a placeholder, not a published rate. Replace it with your lender's quote.
+
+Change the defaults when they don't fit. Raise the reserve on a building with old systems. Enter shared water, sewer and trash in the HOA and utilities line. Set your own unit's rent to what the market pays after you leave, not what you'd pay.
+
+## Inputs by situation
+
+| Situation                         | What to change                  | Why                                |
+| --------------------------------- | ------------------------------- | ---------------------------------- |
+| Duplex                            | 2 units                         | One rent check offsets the payment |
+| Triplex or fourplex               | 3 or 4 units                    | More rent, higher price            |
+| You pay water, sewer and trash    | HOA and utilities line          | It comes out of your pocket        |
+| Building over 40 years old        | Reserve to 15%                  | Old systems fail sooner            |
+| You'll keep managing after moving | Management at 0%                | You do the work instead            |
+| Moving out within two years       | Read the move-out cash flow     | That's the rental you'll own       |
+
+Run a duplex and a fourplex at their real prices and compare. The housing cost tells you whether you can live there. The move-out cash flow tells you whether you can afford to leave.
+
+## Rules and requirements
+
+**FHA rules for 2026.** Under 12 U.S.C. 1709(g), FHA insures loans on one- to four-family homes only when the borrower will live there as a principal residence, with narrow exceptions. Under 24 CFR 203.18(f), a principal residence is where you keep your permanent home and spend most of the calendar year, and you can have only one at a time. Under 12 U.S.C. 1709(b)(9), you must put in at least 3.5% of appraised value in cash. Your loan papers state how long you must live there, so read them before you plan the move.
+
+**Taxes.** IRS Publication 527 says that when you rent part of a property, you divide shared expenses between the rental part and your home. Rooms and square footage are the common methods. In its duplex example, the rental half of mortgage interest and taxes goes on Schedule E, and your half goes on Schedule A if you itemize. Only the rented part is depreciated, over 27.5 years under 26 U.S.C. 168(c). This is an estimate, not tax or lending advice.
+
+## Numbers to know for 2026
+
+| Figure                                    | 2026 value    |
+| ----------------------------------------- | ------------- |
+| FHA minimum cash investment               | 3.5% of value |
+| Conforming loan limit, 1 unit, most areas | $832,750      |
+| Conforming loan limit, 2 units            | $1,066,250    |
+| Conforming loan limit, 3 units            | $1,288,800    |
+| Conforming loan limit, 4 units            | $1,601,750    |
+| Rental depreciation period                | 27.5 years    |
+
+The loan limits come from FHFA's 2026 release. They cap the loans Fannie Mae and Freddie Mac can buy in most of the US. FHA sets its own limits area by area, so look up yours before you shop. A loan above the limit for your unit count isn't a conforming loan, and it prices differently.
+
+## Common mistakes
+
+- **Counting your own unit's rent while you live there.** It counts only after you move out.
+- **Skipping vacancy and reserves.** An empty unit still carries the mortgage.
+- **Guessing at mortgage insurance.** Get a quote for your loan.
+- **Assuming it cash flows when you leave.** The example clears $4 a month.
+- **Deducting all the mortgage interest on Schedule E.** Split it with your unit.
+- **Moving out before your loan terms allow it.** Read what you signed.

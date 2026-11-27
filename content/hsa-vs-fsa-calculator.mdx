@@ -1,0 +1,159 @@
+export const meta = {
+  title: 'HSA vs FSA Calculator 2026: Tax Savings and Forfeit Risk',
+  description:
+    'Free HSA vs FSA calculator with 2026 limits. Compare tax savings, employer money and FSA forfeiture risk side by side and see which account leaves you ahead.',
+  h1: 'HSA vs FSA Calculator',
+  subhead:
+    'Compare 2026 tax savings and use-it-or-lose-it risk for an HSA and an FSA. It runs in your browser, so nothing leaves your device.',
+  dataYear: 2026,
+};
+
+export const faqs = [
+  {
+    q: "Can I have both an HSA and an FSA?",
+    a: "Not a general-purpose FSA. If a health FSA can pay your ordinary medical bills, you can't contribute to an HSA, per IRS Publication 969. A limited-purpose FSA that pays only dental, vision and preventive care is allowed next to an HSA. That pairing lets you shelter more than the 2026 HSA limit when you have known dental or vision costs.",
+  },
+  {
+    q: "What is the HSA contribution limit for 2026?",
+    a: "For 2026 the HSA limit is $4,400 for self-only coverage and $8,750 for family coverage, set by IRS Revenue Procedure 2025-19. If you're 55 or older by the end of the year, add a $1,000 catch-up. Employer deposits count toward the same limit, so subtract them before you set your payroll election.",
+  },
+  {
+    q: "What is the FSA limit for 2026?",
+    a: "The 2026 health FSA limit is $3,400 of salary reduction per employee, from IRS Revenue Procedure 2025-32. If your plan allows a carryover, up to $680 of unused money can roll into the next plan year. The limit is per employee, so a spouse with their own FSA at work can elect their own $3,400.",
+  },
+  {
+    q: "What happens to unused FSA money at the end of the year?",
+    a: "You lose it unless your plan has a relief rule. A plan can let up to $680 carry over into the next year for 2026, or give you a grace period of up to 2½ months to spend the old balance. It can't offer both. Anything left after that goes back to the plan, which is why sizing the election matters.",
+  },
+  {
+    q: "Is an HSA better than an FSA?",
+    a: "Usually, if you qualify. An HSA never forfeits, follows you to a new job, can be invested and comes out tax-free for medical costs. The catch is that you need an HSA-eligible high-deductible plan. If your plan isn't eligible, the HSA is off the table and an FSA sized to costs you're sure of is the move.",
+  },
+  {
+    q: "Can I use my HSA for non-medical expenses?",
+    a: "Yes, but it costs you. Under the 2026 rules, before 65, a withdrawal not used for qualified medical expenses is taxed as income plus a 20% additional tax. After you reach 65, become disabled or die, the 20% goes away and a non-medical withdrawal is taxed like ordinary income. Medical withdrawals stay tax-free at any age, which is the best use.",
+  },
+  {
+    q: "Do HSA contributions save Social Security and Medicare tax?",
+    a: "Only when they go through payroll. IRS Publication 15-B for 2026 says HSA money contributed through your employer, including a cafeteria plan, skips income tax withholding, Social Security, Medicare and FUTA. If you deposit on your own and deduct it at tax time, you save income tax but still pay the 7.65% FICA on that pay.",
+  },
+  {
+    q: "Does California tax HSA contributions?",
+    a: "Yes. The California Franchise Tax Board says the state does not conform to the federal HSA rules. Contributions are added back to state income, employer deposits count as state wages, and interest and dividends inside the account are taxable each year. Your federal savings are unchanged. Pick the state option in the calculator to see the smaller edge.",
+  },
+];
+
+export const sources = [
+  { label: 'IRS Rev. Proc. 2025-19: 2026 HSA limits and HDHP definition', href: 'https://www.irs.gov/pub/irs-drop/rp-25-19.pdf' },
+  { label: 'IRS Rev. Proc. 2025-32, section 4.15: 2026 health FSA limit and carryover', href: 'https://www.irs.gov/pub/irs-drop/rp-25-32.pdf' },
+  { label: 'IRS Notice 2026-5: HSA changes under the One, Big, Beautiful Bill Act', href: 'https://www.irs.gov/pub/irs-drop/n-26-05.pdf' },
+  { label: 'IRS Publication 969: HSAs and FSAs (grace period, carryover, eligibility)', href: 'https://www.irs.gov/publications/p969' },
+  { label: 'IRS Publication 15-B (2026): HSA and cafeteria plan payroll tax treatment', href: 'https://www.irs.gov/publications/p15b' },
+  { label: 'IRS Tax Topic 751: Social Security and Medicare rates, 2026 wage base', href: 'https://www.irs.gov/taxtopics/tc751' },
+  { label: 'California FTB Publication 1001: HSA nonconformity', href: 'https://www.ftb.ca.gov/forms/2025/2025-1001-publication.pdf' },
+];
+
+## How to use this
+
+1. **Enter your coverage, age and expected spending.** Use last year's out-of-pocket costs as a guide: deductible, copays, prescriptions, dental and vision.
+2. **Enter what you'd set aside and any employer money.** The calculator tests the same amount in both accounts and caps it at each 2026 limit.
+3. **Set your tax rates and your FSA's leftover rule.** The big number is how far ahead the better account leaves you this year.
+
+## How the comparison works
+
+Each account gets a 2026 net value: tax saved, plus employer money, minus anything forfeited.
+
+1. **Tax rate.** Federal bracket plus state rate, plus 7.65% FICA on payroll deductions. HSA money deposited outside payroll skips the FICA part. If your state taxes HSAs, the state part drops out.
+2. **Tax savings.** Your contribution, capped at the limit, times that rate.
+3. **Forfeiture.** FSA money left after spending, minus what the carryover or grace period rescues. HSA money never forfeits.
+4. **Net value.** Tax savings plus employer money, minus forfeited dollars.
+
+Worked example with the defaults: self-only, $1,500 of expected care, $2,500 set aside, a $500 employer HSA deposit, 22% federal, 5% state and 7.65% FICA. Both accounts save 34.65%, or $866. The HSA adds the $500 deposit for $1,366. The FSA ends with $1,000 unused: $680 carries over and $320 is lost, so it nets $546. The HSA wins by $820.
+
+## 2026 HSA and FSA limits side by side
+
+| Item | HSA | Health FSA |
+| --- | --- | --- |
+| 2026 limit | $4,400 self-only, $8,750 family | $3,400 per employee |
+| Age 55+ catch-up | $1,000 | None |
+| Counts toward the limit | Your money and your employer's | Your salary reduction |
+| Leftover money | Rolls over forever | $680 carryover or 2½-month grace period, if offered |
+| Needs a high-deductible plan | Yes | No |
+
+The HSA limit is one bucket shared with your employer. If your employer deposits $500 into a self-only HSA, you can add $3,900 for 2026. The FSA limit applies to your own salary reduction, per employee, so spouses with separate FSAs at work each get $3,400.
+
+Timing is the big structural difference. IRS Publication 969 says an FSA must let you draw the whole year's election at any point in the coverage period, even before you've paid it in. An HSA can only pay out what's already deposited.
+
+The year-end rule is the other. HSA money stays yours. FSA money is use-it-or-lose-it, softened by one relief rule your plan may or may not offer. A plan can set its carryover below $680, so check the plan summary.
+
+<AdSlot variant="in-content" />
+
+## HSA vs FSA: which one fits
+
+The health plan usually decides this. An HSA needs an HSA-eligible high-deductible plan. An FSA works with almost any employer plan.
+
+**HSA: the good.** Money goes in before tax, grows without tax, and comes out tax-free for medical costs. Nothing forfeits. The account follows you to a new job. After 65, non-medical withdrawals skip the 20% additional tax and are taxed like ordinary income.
+
+**HSA: the bad.** You carry a higher deductible to get it. The balance builds only as you deposit, so a January surgery can outrun it. Non-medical withdrawals before 65 owe income tax plus 20%. California taxes contributions and earnings.
+
+**FSA: the good.** It works with a PPO or HMO. Your full election is available on day one of the plan year, which makes it strong for a known expense like braces or a scheduled procedure.
+
+**FSA: the bad.** Overestimate and you lose money. The 2026 limit is $3,400, well under the HSA's. It's tied to your job, and it can't be invested.
+
+If you're on an HSA-eligible plan, the HSA wins almost every time. If you're not, fund an FSA with the costs you're sure of, not the ones you hope to avoid.
+
+## What the calculator assumes
+
+**Full-year HSA eligibility.** A mid-year start cuts your limit by month. Use the HSA contribution calculator for a partial year.
+
+**One amount in both accounts.** That keeps the test fair. If you'd fund the FSA lower, rerun it with the smaller number.
+
+**Your top tax rate.** A large contribution that drops part of your income into a lower bracket saves a little less.
+
+**The grace period covers 2½ months of spending** at your 2026 pace. Light early-year spending means more forfeited.
+
+**The carryover is the full $680.** Your plan can set less.
+
+**No investment growth.** Unspent HSA money can be invested. That upside isn't counted.
+
+## Which account fits your situation
+
+| Situation | Better pick |
+| --- | --- |
+| HSA-eligible plan, low spending | HSA |
+| PPO or HMO plan | FSA |
+| Big known expense early in the year | FSA, which fronts the full election |
+| HSA-eligible plan plus dental or vision bills | HSA plus a limited-purpose FSA |
+| Age 55 or older on an HSA-eligible plan | HSA, with $1,000 extra room |
+| California resident on an HSA-eligible plan | HSA, by a smaller margin |
+
+If your spending swings year to year, an HSA absorbs that without penalty, while an FSA punishes a wrong guess. If you know a cost is coming, the FSA's day-one access beats an HSA that starts the year near empty. When you're HSA-eligible with predictable dental or vision bills, the limited-purpose FSA lets you use both.
+
+## 2026 rules that apply
+
+**HSA eligibility.** You need a high-deductible health plan, no disqualifying coverage, no Medicare, and you can't be someone's dependent. For 2026 an HDHP has a deductible of at least $1,700 self-only or $3,400 family, and an out-of-pocket max no higher than $8,500 or $17,000 (Rev. Proc. 2025-19).
+
+**2025 law changes in force for 2026.** IRS Notice 2026-5 explains three changes from the One, Big, Beautiful Bill Act. Bronze and catastrophic plans available through an Exchange count as HDHPs starting January 2026. Direct primary care with fees up to $150 a month, or $300 for more than one person, no longer blocks HSA contributions. Telehealth covered before the deductible no longer breaks HDHP status.
+
+**FSA rules.** A plan may offer a carryover up to $680 or a grace period up to 2½ months, never both. A general-purpose FSA blocks HSA contributions; a limited-purpose FSA doesn't.
+
+This is an estimate, not tax advice.
+
+## 2026 numbers to know
+
+- **HSA limit:** $4,400 self-only, $8,750 family, plus $1,000 at 55 or older.
+- **HDHP minimum deductible:** $1,700 self-only, $3,400 family.
+- **HDHP out-of-pocket max:** $8,500 self-only, $17,000 family.
+- **Health FSA limit:** $3,400, with up to $680 carryover.
+- **FICA:** 6.2% Social Security on pay up to $184,500, plus 1.45% Medicare on all pay. Payroll HSA and FSA money skips both.
+- **Federal brackets:** 10% to 37%.
+- **Non-medical HSA withdrawal before 65:** income tax plus 20%.
+
+## Common mistakes
+
+- **Funding an FSA for hoped-for costs.** Elect what you're sure to spend.
+- **Forgetting employer HSA money.** It counts toward your limit. Excess owes a 6% excise tax each year it stays.
+- **Pairing an HSA with a general-purpose FSA.** Ask for the limited-purpose version.
+- **Ignoring a grace-period balance.** A leftover general-purpose FSA balance can block HSA eligibility during the grace period.
+- **Depositing directly instead of through payroll.** You give up 7.65% FICA savings.
+- **Spending the HSA on small bills.** Paying those out of pocket and leaving the HSA invested builds the bigger edge.

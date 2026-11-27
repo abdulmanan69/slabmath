@@ -1,0 +1,176 @@
+export const meta = {
+  title: 'Rental Property Calculator: Cash Flow, Cap Rate, DSCR',
+  description:
+    'Free rental property calculator. Get monthly cash flow, NOI, cap rate, cash-on-cash return, DSCR, GRM, a 1% rule check and a 30-year equity table.',
+  h1: 'Rental Property Calculator',
+  subhead:
+    'A full monthly and annual pro forma with every key ratio and 30 years of cash flow and equity. It runs in your browser.',
+  dataYear: 2026,
+};
+
+export const faqs = [
+  {
+    q: 'How do you calculate cash flow on a rental property?',
+    a: 'Start with gross rent and subtract vacancy to get collected rent. Subtract operating expenses: taxes, insurance, management, repairs, capex reserves, HOA and owner-paid utilities. That is net operating income. Subtract the mortgage payments and what is left is cash flow. In the default example, $27,360 collected minus $9,424.80 of expenses minus $14,969 of payments leaves $2,966 a year.',
+  },
+  {
+    q: 'What is the 1% rule in real estate?',
+    a: 'It is a rule of thumb, not a law: monthly rent should be at least 1% of the purchase price. A $250,000 house would need $2,500 a month. The default example rents for $2,400, or 0.96%, so it fails, yet it still cash flows $247 a month. Use the 1% rule to screen listings fast, then run the full numbers.',
+  },
+  {
+    q: 'What is the 50% rule for rental property?',
+    a: 'Another rule of thumb: assume operating expenses and vacancy eat about half of gross rent, before the mortgage. It is a quick screen for listings with no expense history. In the default example, vacancy and expenses come to $10,864.80, or 37.7% of the $28,800 gross rent. Older buildings, owner-paid utilities and high property taxes push the real share up.',
+  },
+  {
+    q: 'What is a good DSCR for a rental property?',
+    a: 'A debt service coverage ratio of 1.00 means NOI exactly covers the mortgage, with nothing to spare. Lenders that underwrite on DSCR set their own minimum and want a cushion above 1.00, so ask yours before you make an offer. The default example scores 1.20: $17,935 of NOI against $14,969 of annual mortgage payments.',
+  },
+  {
+    q: 'How much should I budget for vacancy, repairs and capex?',
+    a: 'The calculator starts at 5% vacancy on gross rent, then 5% maintenance and 5% capital reserves on collected rent. Those are starting points, not market data. Raise them for an older building, a unit with frequent turnover, or a roof and furnace near the end of their life. Lower them only when you have several years of real expense records.',
+  },
+  {
+    q: 'What is the gross rent multiplier?',
+    a: 'GRM is the price divided by a year of gross rent. A $250,000 property renting for $28,800 a year has a GRM of 8.68. Lower is cheaper relative to rent. GRM ignores vacancy and expenses, so two buildings with the same GRM can produce very different cash flow. Use it to compare similar properties on the same street, not to decide.',
+  },
+  {
+    q: 'How is a rental property depreciated?',
+    a: "For 2026, a residential rental building is depreciated straight-line over 27.5 years under 26 U.S.C. §168, using the mid-month convention. Land can't be depreciated, so only the building's share of the price counts. A $200,000 building basis gives about $7,273 for a full year. Improvements are capitalized and depreciated too. You report it on Schedule E, per IRS Publication 527.",
+  },
+  {
+    q: 'Can rental losses offset my other income?',
+    a: 'Sometimes. For 2026, if you actively participate in the rental, up to $25,000 of rental loss a year can offset wages and other nonpassive income. The allowance shrinks by 50% of modified AGI over $100,000 and disappears at $150,000, with lower limits if married filing separately. Ask a tax pro how the passive activity rules apply to you.',
+  },
+];
+
+export const sources = [
+  {
+    label: 'IRS Publication 527 (2025 edition, the latest), Residential Rental Property: Schedule E, depreciation, land, improvements vs repairs, points, $25,000 special allowance',
+    href: 'https://www.irs.gov/publications/p527',
+  },
+  {
+    label: '26 U.S.C. §168: 27.5-year recovery period, mid-month convention, 80% dwelling-unit test',
+    href: 'https://www.law.cornell.edu/uscode/text/26/168',
+  },
+  {
+    label: '26 U.S.C. §469(i): $25,000 rental real estate allowance and $100,000 phase-out',
+    href: 'https://www.law.cornell.edu/uscode/text/26/469',
+  },
+  {
+    label: 'FHFA, Conforming Loan Limit Values for 2026 (released November 25, 2025)',
+    href: 'https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-values-for-2026',
+  },
+  {
+    label: 'FHFA, Calculating 2026 Conforming Loan Limit Values Under HERA: two- to four-unit limits',
+    href: 'https://www.fhfa.gov/document/d/cll/fhfa-cll-addendum-cy2026.pdf',
+  },
+];
+
+## How to use this
+
+1. **Enter the purchase and the loan.** Price, down payment, closing costs, rehab, rate and term. Use 100% down for all cash.
+2. **Enter income and expenses.** Rent, other income, vacancy, then taxes, insurance, management, maintenance, capex, HOA and utilities.
+3. **Set the growth rates.** Rent, expense and value growth drive the 30-year table under the results.
+
+## The formula behind it
+
+The pro forma runs top to bottom, like a lender's worksheet.
+
+1. **Collected income.** Rent plus other income, times 12, minus vacancy.
+2. **Operating expenses.** Taxes, insurance, HOA and utilities, plus management, maintenance and capex as a percent of collected income.
+3. **NOI.** Collected income minus operating expenses.
+4. **Cash flow.** NOI minus 12 mortgage payments.
+5. **Ratios.** Cap rate is NOI over price. Cash-on-cash is cash flow over cash invested. DSCR is NOI over debt service.
+
+Worked example: $2,400 rent is $28,800 a year, or $27,360 after 5% vacancy. Taxes ($3,000), insurance ($1,500), management at 8% ($2,188.80), maintenance at 5% ($1,368) and capex at 5% ($1,368) total $9,424.80. NOI is $17,935.20. A $187,500 loan at 7% for 30 years costs $14,969 a year, leaving $2,966 of cash flow, about $247 a month. That's 3.95% cash-on-cash on $75,000 invested.
+
+## What each ratio tells you
+
+| Ratio                | Formula                          | Example | What it answers               |
+| -------------------- | -------------------------------- | ------: | ----------------------------- |
+| Cap rate             | NOI ÷ price                      |   7.17% | Is the price fair?            |
+| Cash-on-cash         | Cash flow ÷ cash invested        |   3.95% | What does my cash earn?       |
+| DSCR                 | NOI ÷ debt service               |    1.20 | Does rent cover the loan?     |
+| GRM                  | Price ÷ gross rent               |    8.68 | Cheap or dear vs similar rentals? |
+| 1% rule              | Monthly rent ÷ price             |   0.96% | Worth a closer look?          |
+| Break-even occupancy | (Expenses + debt) ÷ gross income |   84.7% | How much vacancy can I take?  |
+
+No single ratio decides a deal. Cap rate ignores your loan. Cash-on-cash ignores equity. GRM and the 1% rule ignore expenses, which is how a cheap house with a big tax bill passes the 1% rule and still loses money.
+
+Read them together. Here, the 7.17% cap rate says the price is reasonable. The 3.95% cash-on-cash says the loan eats most of the income. A DSCR of 1.20 means NOI covers the mortgage with 20% to spare. The 84.7% break-even means the place can sit empty about 1.8 months a year before you pay out of pocket. The 1% rule says skip it, even though it cash flows.
+
+<AdSlot variant="in-content" />
+
+## Pay cash or finance: which one
+
+Same $250,000 rental, two ways to buy it.
+
+**Financed at 25% down: the good.** $75,000 controls a $250,000 asset. Tenants pay down $1,905 of principal in year one, and appreciation lands on a quarter of the cash. You keep $187,500 free for another property or a reserve.
+
+**Financed: the bad.** Cash flow is $2,966 a year, 3.95% cash-on-cash. One big repair can wipe out a year of it. At 8%, cash flow drops to $1,426. At 9%, it's negative.
+
+**All cash: the good.** Cash flow equals NOI: $17,935 a year, 6.83% on $262,500 invested. No payment, no lender, no refinance risk.
+
+**All cash: the bad.** $262,500 sits in one building, and you give up leverage on appreciation. Year-one growth of 3% is $7,500: 10% of $75,000, but under 3% of $262,500.
+
+The rate decides it. Financing raises your return only when the cap rate beats your loan's payment rate. Here it doesn't: a year of payments is 7.98% of the loan.
+
+## Growth rates and the 30-year table
+
+The table assumes 3% a year for rent, expenses and value. Those are inputs, not forecasts.
+
+At the defaults, cash flow grows from $2,966 in year one to $8,432 in year 10 and $27,296 in year 30, the last year of payments. Equity reaches $175,081 by year 10 and $606,816 by year 30, when the loan is gone. Total cash flow over 30 years is $404,195.
+
+Set all three to 0 and cash flow stays at $2,966 a year. Year-30 equity is the $250,000 price: your $62,500 down plus $187,500 of loan paydown.
+
+If expenses outgrow rent, the gap compounds. At 2% rent growth and 4% expense growth, year-30 cash flow is $10,838, and the 30-year total drops to $208,692.
+
+Value grows from the purchase price, and the table ignores selling costs. If the deal only works with fast appreciation, it doesn't work.
+
+## Which number to check first
+
+| Situation                | Check first          | Why                          |
+| ------------------------ | -------------------- | ---------------------------- |
+| Screening listings       | 1% rule, GRM         | Fast, rough filter           |
+| Making an offer          | Cap rate             | Prices the income            |
+| Applying for a DSCR loan | DSCR                 | The lender underwrites on it |
+| Choosing a down payment  | Cash-on-cash         | Shows what leverage does     |
+| Thin reserves            | Break-even occupancy | How long you can carry a vacancy |
+| Long-term hold           | 30-year table        | Paydown and growth add up    |
+
+Match the ratio to the decision. Rough filters are fine for listings. For an offer, use the county tax bill, an insurance quote and comparable rents. For a rehab and refinance, use the [BRRRR calculator](/brrrr-calculator). To price only the income, use the [cap rate calculator](/cap-rate-calculator). Living in one unit? Try the [house hacking calculator](/house-hacking-calculator).
+
+## Tax rules for rental property in 2026
+
+This pro forma is pre-tax. Here are the 2026 rules in summary. This is not tax advice.
+
+**Reporting.** Rental income and expenses go on Schedule E, per IRS Publication 527 (2025 edition, the latest).
+
+**Depreciation.** Under 26 U.S.C. §168, a residential rental building is depreciated straight-line over 27.5 years with a mid-month convention. It qualifies only if 80% or more of its gross rental income comes from dwelling units. Land can't be depreciated.
+
+**Improvements vs repairs.** You must capitalize improvements and depreciate them. Repairs are deductible. Spending from a capex reserve follows the same rules.
+
+**Points.** Points on a rental loan are deducted over the loan term.
+
+**Losses.** With active participation, up to $25,000 of rental loss can offset other income. The allowance shrinks by 50% of modified AGI over $100,000 and is gone at $150,000. Depreciation and interest can push taxable income below cash flow, even to a loss.
+
+## Numbers to know for 2026
+
+| Figure                                   | Value                      | Source            |
+| ---------------------------------------- | -------------------------- | ----------------- |
+| Depreciation period, residential rental  | 27.5 years                 | 26 U.S.C. §168(c) |
+| Dwelling-unit income test                | 80% of gross rental income | 26 U.S.C. §168(e) |
+| Active participation loss allowance      | $25,000                    | 26 U.S.C. §469(i) |
+| Allowance phase-out, MAGI                | $100,000 to $150,000       | IRS Pub 527       |
+| Conforming loan limit, 1 to 4 units      | $832,750 to $1,601,750     | FHFA              |
+
+A $200,000 building basis depreciates about $7,273 in a full year, less in year one under the mid-month convention. FHFA set the 2026 conforming limits on November 25, 2025: $832,750 for one unit, $1,066,250 for two, $1,288,800 for three and $1,601,750 for four in most counties. Figures checked November 2026.
+
+## Common mistakes
+
+- **Using the seller's expense numbers.** They may leave out management and reserves. Rebuild them.
+- **Skipping the tax reassessment.** Ask the assessor whether the bill changes after a sale.
+- **Skipping capex because the roof is new.** Reserve anyway.
+- **Treating appreciation as cash flow.** It pays nothing until you sell or refinance.
+- **Ignoring DSCR on a thin deal.** At 1.20, one more rate point drops this example to 1.09.
+- **Assuming rent outruns expenses.** Run 2% rent growth against 4% expense growth.

@@ -1,0 +1,161 @@
+export const meta = {
+  title: 'Solar Payback Calculator: Break-Even Years and ROI',
+  description:
+    'Free solar payback calculator. Get break-even years, simple ROI and a year-by-year cumulative savings table from installed price, incentives and bill savings.',
+  h1: 'Solar Payback Calculator',
+  subhead:
+    'Get payback years, simple ROI and a year-by-year savings table from your price per watt and bill savings. It runs in your browser.',
+  dataYear: 2026,
+};
+
+export const faqs = [
+  {
+    q: 'How long does it take for solar panels to pay for themselves?',
+    a: 'At the 2025 U.S. median of $3.60 per watt, a 7.7 kW system costs $27,720. Saving $1,850 the first year, with rates rising 3% a year, it pays back in about 12.9 years. At Seattle-level savings near $1,150 it takes about 19 years. At California-level savings near $4,100 it takes about 6.',
+  },
+  {
+    q: 'Is solar a good investment in 2026?',
+    a: 'It depends on your rate and your price. With the defaults here, a $27,720 system saves about $63,000 over 25 years, a simple ROI of 128%. Without the federal credit, which ended for 2026 installs, payback runs longer than it did in 2025. High-rate states still pay back fastest. Run your own quote.',
+  },
+  {
+    q: 'What is a good payback period for solar?',
+    a: 'Shorter than the system’s useful life, with room to spare. With the defaults here it is 12.9 years. Payback past 20 years leaves little margin for an inverter replacement, a roof job that means pulling the panels, or a move. Under 10 years usually means high electricity rates, a low installed price, or both.',
+  },
+  {
+    q: 'Can I still get the 30% solar tax credit in 2026?',
+    a: 'Not for a system you own. The residential clean energy credit, IRC §25D, ended for expenditures made after December 31, 2025, under the 2025 law known as the One Big Beautiful Bill. The IRS treats the expenditure as made when installation is complete, so paying in 2025 for a system finished in 2026 does not qualify.',
+  },
+  {
+    q: 'How do you calculate solar payback?',
+    a: 'Subtract incentives from the installed price to get net cost. Then add up each year’s bill savings, growing them by your rate increase and shrinking them by panel aging, until the total passes the net cost. The year it crosses, with the fraction of that year, is your payback. Simple payback ignores loan interest.',
+  },
+  {
+    q: 'Does financing change solar payback?',
+    a: 'Yes, twice. Berkeley Lab found loan-financed home systems in 2025 had a median price of $4.50 per watt, against $3.00 for cash purchases, possibly from loan fees built into the price. Then you pay interest on top. Enter the financed price per watt here, and remember the interest isn’t counted.',
+  },
+  {
+    q: 'What solar incentives are left in 2026?',
+    a: 'The federal homeowner credit is gone for systems installed in 2026, so what remains is state, utility and local. That can mean rebates, performance payments, property tax exemptions or sales tax exemptions, depending on where you live. Check your state energy office and your utility. Enter cash rebates as incentives here.',
+  },
+  {
+    q: 'How much does a solar system cost in 2026?',
+    a: 'The latest full-year data is for 2025. Berkeley Lab put the median installed price for home systems at $3.60 per watt before incentives, or $27,720 for the median 7.7 kW system. Cash buyers paid a median $3.00 per watt. Get at least two quotes and compare them per watt.',
+  },
+];
+
+export const sources = [
+  {
+    label: 'Lawrence Berkeley National Laboratory, U.S. Distributed Solar and Storage Data: 2026 Data Update (2025 median installed prices, cash and loan)',
+    href: 'https://eta-publications.lbl.gov/sites/default/files/2026-08/distributed_solar_storage-2026_data_update_final.pdf',
+  },
+  {
+    label: 'IRS, FAQs on Public Law 119-21 changes to sections 25C, 25D and others: §25D ends for expenditures after December 31, 2025',
+    href: 'https://www.irs.gov/newsroom/faqs-for-modification-of-sections-25c-25d-25e-30c-30d-45l-45w-and-179d-under-public-law-119-21-139-stat-72-july-4-2025-commonly-known-as-the-one-big-beautiful-bill-obbb',
+  },
+  { label: 'IRS, Residential Clean Energy Credit', href: 'https://www.irs.gov/credits-deductions/residential-clean-energy-credit' },
+  {
+    label: 'U.S. Energy Information Administration, Electric Power Annual 2025, Table 2.7: U.S. average price by sector, 2015-2025',
+    href: 'https://www.eia.gov/electricity/annual/table.php?t=epa_02_07.html',
+  },
+  { label: 'D. C. Jordan and S. R. Kurtz, NREL, Photovoltaic Degradation Rates: An Analytical Review (2012)', href: 'https://www.osti.gov/biblio/1045052' },
+];
+
+## How to use this
+
+1. **Enter system size and price per watt.** Divide your quote's total by the system's watts. The default is the 2025 U.S. median.
+2. **Add incentives and first-year savings.** Incentives are state, utility or local money. Get savings from the [solar savings calculator](/solar-savings-calculator) or your installer's proposal.
+3. **Read the payback.** Open the table to see each year's cumulative savings against your cost.
+
+## The formula behind it
+
+1. **Net cost.** System kW × 1,000 × price per watt, minus incentives.
+2. **Each year's savings.** First-year savings × (1 + rate increase) × (1 − panel aging), compounded once per year after the first.
+3. **Payback.** Add up yearly savings until the total passes net cost. Count the full years before that, plus the fraction of the crossing year.
+4. **Simple ROI.** Total savings over the period, minus net cost, divided by net cost.
+
+Worked example, the default inputs: 7.7 kW × 1,000 × $3.60 is $27,720, with no incentives. Savings start at $1,850 and grow 1.03 × 0.995, about 2.5% a year. After 12 full years you've saved $25,500. Year 13 saves $2,484, so you cross $27,720 about 0.89 of the way through it: 12.9 years. Over 25 years you save $63,069, and you end $35,349 ahead. That's a 128% simple ROI.
+
+## Payback years by price and savings
+
+7.7 kW system, no incentives, 3% yearly rate increases, 0.5% yearly panel aging. The savings columns roughly match this site's savings calculator for Seattle, Florida, New York City and Los Angeles.
+
+| Price per watt (cost)  | $1,150 a year | $1,850 a year | $2,550 a year | $4,100 a year |
+| ---------------------- | ------------: | ------------: | ------------: | ------------: |
+| $3.00/W ($23,100)      |       16.5 yr |       11.0 yr |        8.3 yr |        5.3 yr |
+| $3.60/W ($27,720)      |       19.1 yr |       12.9 yr |        9.7 yr |        6.3 yr |
+| $4.50/W ($34,650)      |       22.8 yr |       15.6 yr |       11.9 yr |        7.8 yr |
+
+Savings move payback more than price does. Going from $1,150 to $1,850 a year cuts payback at $3.60 per watt by over six years. Going from $3.60 to $3.00 per watt, at $1,850 a year, cuts under two.
+
+That's why the same quote can be a great deal in one state and a weak one in the next. Your electricity rate and your utility's export credit set the savings. The installer sets the price. Shop the price, but check the savings first.
+
+<AdSlot variant="in-content" />
+
+## Pay cash or finance with a loan
+
+**Cash: the good.** Lowest price. Berkeley Lab's 2025 median for cash purchases was $3.00 per watt. No interest, so the payback here is your real payback.
+
+**Cash: the bad.** You tie up $23,000 or more that could pay down debt or sit in savings. If you move in five years, you may not get it back in the sale price.
+
+**Loan: the good.** Little or nothing down. If the monthly payment is below your monthly bill savings, you're ahead from the first month.
+
+**Loan: the bad.** The 2025 median for loan-financed systems was $4.50 per watt, 50% above cash. Berkeley Lab says loan fees rolled into the price may be part of the gap. Then interest comes on top, and this calculator doesn't count it. A long loan can run past the payback year. If a $0-down offer quotes a price far above cash, ask what fees are built in.
+
+Get a cash price and a loan price from the same installer. Divide each by the system's watts. Run both here.
+
+## What the defaults assume
+
+**$3.60 per watt** is the 2025 median for all host-owned home systems, before incentives. Use your quote.
+
+**$0 incentives**, because the federal §25D credit doesn't apply to 2026 installs. Add state, utility or local rebates.
+
+**$1,850 first-year savings** matches the savings calculator's default: 7.7 kW in Florida at the state's 2025 rate, with full retail credit.
+
+**3% yearly rate increases.** EIA's U.S. average rose 3.1% a year from 2015 to 2025. With flat rates, the default payback stretches from 12.9 to 15.5 years.
+
+**0.5% yearly panel aging**, NREL's median.
+
+Nothing here counts loan interest, inverter replacement, insurance or the time value of money. Each makes real payback longer than the simple figure.
+
+## When to change which input
+
+| Your situation                       | What to change                            |
+| ------------------------------------ | ----------------------------------------- |
+| You have a written quote             | Price per watt: quote total ÷ watts       |
+| State or utility rebate              | Add it to incentives                      |
+| Net billing utility                  | Lower first-year savings to match         |
+| Financing                            | Use the financed price per watt           |
+| Planning to move in under 10 years   | Set years to compare to your stay         |
+| Want a worst case                    | Set rate increase to 0%                   |
+
+Years to compare runs up to 40. Past 30 years, the table groups years in pairs so it stays readable. If payback lands past 25 years, treat it as a no.
+
+## Rules that apply in 2026
+
+**No federal residential credit.** Public Law 119-21, signed July 4, 2025, ended the residential clean energy credit, IRC §25D, for expenditures made after December 31, 2025. The IRS treats the expenditure as made when installation is complete. Paying a deposit or the full price in 2025 doesn't save it if the system was finished in 2026. Through 2025 the credit was 30% of cost, which is why older payback figures look shorter.
+
+**State and local programs vary.** Some states and utilities offer rebates, performance payments or tax exemptions. Program budgets and rules change, so confirm one is still open before you count it.
+
+**Export rules set your savings.** Your state utility commission decides whether exports earn the full retail rate or a lower net billing rate. That flows straight into first-year savings and payback.
+
+## Prices and numbers to know
+
+From Berkeley Lab's August 2026 data update, for home systems installed in 2025, before incentives:
+
+- **All host-owned systems: $3.60 per watt** median, down from $4.10 in 2024 after inflation.
+- **Cash purchases: $3.00 per watt.**
+- **Loan-financed: $4.50 per watt.**
+- **Median system: 7.7 kW**, so $27,720 at the overall median price.
+
+From EIA: the U.S. average residential rate was 17.23 cents per kWh in 2025, up from 12.65 cents in 2015.
+
+From the IRS: the §25D credit was 30% for systems installed 2022 through 2025, and 0% for systems installed after.
+
+## Common mistakes
+
+- **Using an old payback figure.** Anything from before 2026 likely assumed the 30% federal credit.
+- **Comparing total prices instead of price per watt.** A bigger system costs more. Divide by watts.
+- **Ignoring loan interest.** Simple payback assumes cash.
+- **Counting rebates you haven't confirmed.** Check the program is still funded.
+- **Inflating savings.** Under net billing, full-retail savings overstate your return.
+- **Forgetting the roof.** If the roof needs replacing within the payback period, budget to pull and reset the panels.

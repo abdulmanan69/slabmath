@@ -1,0 +1,156 @@
+export const meta = {
+  title: 'HDHP vs PPO Calculator: 2026 Break-Even Spending',
+  description:
+    'Free HDHP vs PPO calculator. Enter premiums, deductibles, coinsurance and HSA money to get each plan’s total yearly cost and the spending where they cross.',
+  h1: 'HDHP vs PPO Calculator',
+  subhead:
+    'Get the total yearly cost of each plan and the spending level where they cross. The math runs in your browser, so nothing is sent.',
+  dataYear: 2026,
+};
+
+export const faqs = [
+  {
+    q: "What is the break-even point between an HDHP and a PPO?",
+    a: "It's the level of medical spending where both plans cost you the same total for the year, premiums included. Below it, the plan with the lower premium usually wins. Above it, the plan with the lower deductible and coinsurance wins. With this calculator's default plans, the HDHP is cheaper until about $2,889 of care, and the PPO is cheaper after that.",
+  },
+  {
+    q: "What counts as a high-deductible health plan in 2026?",
+    a: "For 2026, IRS Revenue Procedure 2025-19 defines an HDHP as a plan with a deductible of at least $1,700 for self-only coverage or $3,400 for family coverage, and out-of-pocket costs capped at $8,500 or $17,000. Premiums don't count toward that cap. Starting in 2026, bronze and catastrophic Exchange plans also qualify even if they miss those numbers.",
+  },
+  {
+    q: "Is an HDHP worth it if I'm healthy?",
+    a: "Usually, yes. In a low-spending year you pay mostly premiums, and the HDHP's premium is typically lower. Add an employer HSA deposit and the tax saved on your own HSA money, and the gap widens. The risk is a bad year. Make sure you could cover the HDHP's out-of-pocket max from savings or your HSA before you switch.",
+  },
+  {
+    q: "What is the maximum out-of-pocket for an HDHP in 2026?",
+    a: "An HSA-eligible HDHP can't make you pay more than $8,500 for self-only coverage or $17,000 for family coverage in 2026, counting deductibles, copays and coinsurance but not premiums. Many employer HDHPs set their max lower. Bronze and catastrophic Exchange plans now count as HDHPs for HSA purposes even when their max is higher than these limits.",
+  },
+  {
+    q: "Can I open an HSA with a bronze plan in 2026?",
+    a: "Yes, if it's available as individual coverage through an Exchange. A 2025 law change, explained in IRS Notice 2026-5, treats bronze and catastrophic Exchange plans as HDHPs for months starting in January 2026. Before that, many bronze plans failed the HDHP test on their out-of-pocket max. You still need to meet the other HSA eligibility rules, such as no Medicare.",
+  },
+  {
+    q: "Should I pick an HDHP if I'm planning surgery or a baby?",
+    a: "Compare the worst cases, not the averages. When you expect to hit the out-of-pocket max, the total is premium plus max, minus any HSA money on the HDHP side. If that number is lower on the PPO, take the PPO. Set the spending input above both plans' max-out points and the calculator shows you which one wins.",
+  },
+  {
+    q: "How does an employer HSA contribution change the math?",
+    a: "It works like a premium discount on the HDHP. A $500 employer deposit lowers the HDHP's total cost by $500 at every spending level, so it moves the break-even point higher. It also counts toward your 2026 HSA limit of $4,400 self-only or $8,750 family, so lower your own contribution to make room for it.",
+  },
+  {
+    q: "Is there a legal cap on a PPO's out-of-pocket max in 2026?",
+    a: "For non-grandfathered plans, the ACA caps in-network cost sharing at $10,600 for self-only coverage and $21,200 for other coverage in 2026, per CMS guidance. Most employer PPOs set their max well below that. If the number you enter is higher, the calculator flags it, because it usually means a typo or an out-of-network figure.",
+  },
+];
+
+export const sources = [
+  { label: 'IRS Rev. Proc. 2025-19: 2026 HDHP minimum deductible and out-of-pocket maximum', href: 'https://www.irs.gov/pub/irs-drop/rp-25-19.pdf' },
+  { label: 'IRS Notice 2026-5: bronze and catastrophic plans treated as HDHPs', href: 'https://www.irs.gov/pub/irs-drop/n-26-05.pdf' },
+  { label: 'CMS premium adjustment percentage guidance: 2026 maximum annual limitation on cost sharing', href: 'https://www.cms.gov/files/document/2027-papi-parameters-guidance-2026-01-29.pdf' },
+  { label: 'IRS Publication 15-B (2026): employer HSA contributions', href: 'https://www.irs.gov/publications/p15b' },
+];
+
+## How to use this
+
+1. **Copy both plans from your enrollment guide.** Enter your share of the annual premium, the deductible, your coinsurance and the out-of-pocket max. Add any employer HSA deposit to the HDHP.
+2. **Enter the care you expect.** Use the total allowed cost from last year's claims, not just what you paid.
+3. **Read the break-even.** Below it one plan wins, above it the other. Open the table to see the cost at every spending level.
+
+## The formula behind it
+
+For each plan, at a given level of medical spending:
+
+1. **Care cost.** Up to the deductible, you pay every dollar. Above it, you pay your coinsurance share.
+2. **Cap.** Care cost stops at the out-of-pocket max.
+3. **Total.** Premium plus care cost. On the HDHP, subtract the employer HSA deposit and the tax you save on your own HSA money.
+4. **Break-even.** The calculator checks each corner where a plan hits its deductible or max, and finds where the totals cross.
+
+Worked example with the defaults: the HDHP has a $1,200 premium, $3,000 deductible, 20% coinsurance, $6,500 max and a $500 employer deposit. The PPO has a $2,400 premium, $1,000 deductible, 10% coinsurance and $4,000 max. At $2,000 of care, the HDHP costs $1,200 + $2,000 − $500 = $2,700. The PPO costs $2,400 + $1,000 + $100 = $3,500. The HDHP saves $800, and the PPO pulls ahead past $2,889 of care.
+
+## What each plan costs as spending rises
+
+| Medical spending | HDHP total | PPO total | Cheaper |
+| ---: | ---: | ---: | --- |
+| $0 | $700 | $2,400 | HDHP |
+| $2,000 | $2,700 | $3,500 | HDHP |
+| $3,000 | $3,700 | $3,600 | PPO |
+| $10,000 | $5,100 | $4,300 | PPO |
+| $20,500 | $7,200 | $5,350 | PPO |
+| $31,000 and up | $7,200 | $6,400 | PPO |
+
+That's the default pair of plans. The shape is typical. At zero spending you pay only premiums, so the HDHP's lower premium and the employer deposit put it $1,700 ahead. Between the two deductibles, the HDHP charges you full price while the PPO has already moved to coinsurance, and that lead melts.
+
+Past both deductibles the lines run close to parallel until each plan hits its max. The last row is the worst case: everything you could pay in a terrible year. Here the PPO's worst case is $800 lower.
+
+So the real question isn't the average year. It's how likely you are to spend past the break-even, and whether you could cover the HDHP's worst case from savings or your HSA if you did.
+
+<AdSlot variant="in-content" />
+
+## HDHP vs PPO: which one
+
+**HDHP: the good.** Lower premiums every month, whether you use care or not. It opens an HSA, so employer deposits and tax-free contributions cut the real cost further. Money you don't spend stays in the HSA for later years. In a low-use year it's usually the cheaper plan by a wide margin.
+
+**HDHP: the bad.** You pay the full negotiated price for most care until the deductible is met. A big bill early in the year is a cash-flow hit. The out-of-pocket max is often higher, so a bad year can cost more than on the PPO. Budgeting is harder because the bill swings with every visit.
+
+**PPO: the good.** Lower deductible and often copays, so routine care is predictable. If you have a chronic condition, steady prescriptions or a planned procedure, the lower max and earlier coinsurance usually win.
+
+**PPO: the bad.** You pay the higher premium all year, even in a year you barely see a doctor. No HSA, so no employer deposit and no tax-free savings that roll forward.
+
+## What the calculator assumes
+
+**Spending means allowed cost.** That's the negotiated price your plan pays the provider, not the billed charge. Your claims history shows it.
+
+**In-network care only.** Out-of-network deductibles and maxes are separate and much higher.
+
+**No separate copays.** If most of your PPO care is copay visits, the PPO costs a little less than shown at low spending.
+
+**One family deductible.** Many family plans use an embedded deductible per person. If one family member is a heavy user, that person can hit their own cap first.
+
+**Employer HSA money counts in full.** It's yours once deposited.
+
+**Tax on your HSA money.** Use your federal bracket plus state rate, plus 7.65% if it goes through payroll.
+
+## Which plan fits your situation
+
+| Situation | Usually cheaper |
+| --- | --- |
+| Healthy, a few visits a year | HDHP |
+| Large employer HSA deposit | HDHP |
+| Planned surgery or a baby due | Whichever has the lower worst case |
+| Chronic condition, steady prescriptions | PPO, often |
+| Little cash in savings | PPO, for predictable bills |
+| Family plan with one heavy user | Check the embedded deductible |
+
+For low users, the HDHP usually wins on premium alone. For anyone who expects to hit the max, compare the worst-case rows: premium plus max, minus HSA money. If cash is thin, the PPO's lower deductible can be worth a few hundred dollars of extra premium simply because you can pay the bills when they arrive.
+
+## 2026 rules that apply
+
+**HDHP definition.** For 2026, a plan is an HSA-eligible HDHP if its deductible is at least $1,700 self-only or $3,400 family, and its out-of-pocket max is no more than $8,500 or $17,000 (IRS Rev. Proc. 2025-19). The calculator flags an HDHP that misses those numbers.
+
+**2025 law changes.** IRS Notice 2026-5 explains that bronze and catastrophic plans available as individual coverage through an Exchange count as HDHPs for months starting January 2026, even if they miss the deductible or max test. Telehealth covered before the deductible no longer disqualifies a plan.
+
+**ACA cap.** For non-grandfathered plans, in-network cost sharing can't exceed $10,600 self-only or $21,200 for other coverage in 2026, per CMS.
+
+**HSA limits.** $4,400 self-only, $8,750 family, plus $1,000 at 55 or older.
+
+This is an estimate, not insurance or tax advice.
+
+## 2026 numbers to know
+
+These are the 2026 figures that shape the comparison. Check your plan against the first two before you count on an HSA.
+
+- **HDHP minimum deductible:** $1,700 self-only, $3,400 family. Lower than that and the plan isn't HSA-eligible, unless it's a bronze or catastrophic Exchange plan.
+- **HDHP out-of-pocket max:** $8,500 self-only, $17,000 family.
+- **ACA out-of-pocket ceiling:** $10,600 self-only, $21,200 other coverage, for in-network care on non-grandfathered plans.
+- **HSA limit:** $4,400 self-only, $8,750 family, employer money included.
+- **HSA catch-up:** $1,000 at 55 or older.
+- **FICA saved on payroll HSA money:** 7.65% on pay up to the $184,500 Social Security wage base, 1.45% above it.
+
+## Common mistakes
+
+- **Comparing deductibles and ignoring premiums.** Premiums are a sure cost. Deductibles are a maybe.
+- **Leaving out the employer HSA deposit.** It's real money and it shifts the break-even.
+- **Using what you paid instead of allowed cost.** Your share understates spending on your current plan.
+- **Ignoring the worst case.** Check the bottom rows of the table, not just your average year.
+- **Picking an HDHP with no cushion.** Keep enough cash or HSA money to cover the deductible.
+- **Assuming an HDHP pays nothing before the deductible.** Plans may cover preventive care and telehealth first. Check yours.

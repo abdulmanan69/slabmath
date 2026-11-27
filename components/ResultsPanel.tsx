@@ -4,7 +4,7 @@ import { forwardRef, useState } from 'react';
 import { BAG_YIELD_CU_FT, bagsPerYard, parseNumber, toFeet, type CalcOutcome, type SlabResult } from '@/lib/concrete';
 import { fmt, fmtFeetInches, fmtMoney, fmtUpTo, fmtYd } from '@/lib/format';
 import type { SlabForm } from './CalculatorSlab';
-import { SITE } from '@/lib/site';
+import { SITE } from '@/lib/site-config';
 
 interface Props {
   outcome: CalcOutcome;
@@ -52,7 +52,7 @@ export function buildCopyText(r: SlabResult, f: SlabForm): string {
     `Bags: ${fmt(r.bags)} x ${r.bagSize} lb`,
     `Weight: ${fmt(r.weightLb)} lb`,
     `Rebar: ${r.rebarSticks} x 10 ft sticks (${rebarText(r, f)})`,
-    `Sub-base: ${fmtYd(r.subBaseCuYdOrder)} cu yd of 4 in compacted gravel`,
+    ...(r.shape === 'footing' ? [] : [`Sub-base: ${fmtYd(r.subBaseCuYdOrder)} cu yd of 4 in compacted gravel`]),
     `Bagged material: ${fmtMoney(r.bagCost)} (${fmt(r.bags)} x ${fmtMoney(parseNumber(f.bagPrice))})`,
     `Ready-mix: ${fmtMoney(r.readyMixCost)} (${fmtYd(r.cubicYardsOrder)} yd x ${fmtMoney(parseNumber(f.readyMixPrice))}, before delivery fees)`,
     `${SITE.url}${typeof window === 'undefined' ? '/concrete-slab-calculator' : window.location.pathname}`,
@@ -186,11 +186,13 @@ export const ResultsPanel = forwardRef<HTMLElement, Props>(function ResultsPanel
           value={r ? fmt(r.rebarSticks) : dash}
           sub={r ? `10 ft sticks · ${rebarText(r, form)}` : '10 ft sticks'}
         />
-        <Stat
-          label="Sub-base gravel"
-          value={r ? `${fmtYd(r.subBaseCuYdOrder)} yd³` : dash}
-          sub="4 in compacted gravel under the slab"
-        />
+        {form.shape !== 'footing' ? (
+          <Stat
+            label="Sub-base gravel"
+            value={r ? `${fmtYd(r.subBaseCuYdOrder)} yd³` : dash}
+            sub="4 in compacted gravel under the slab"
+          />
+        ) : null}
         <Stat
           label="Bagged material cost"
           value={r ? fmtMoney(r.bagCost) : dash}

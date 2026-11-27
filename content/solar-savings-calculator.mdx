@@ -1,0 +1,172 @@
+export const meta = {
+  title: 'Solar Savings Calculator: Yearly & 25-Year Savings by State',
+  description:
+    'Free solar savings calculator. See first-year, monthly and 25-year bill savings by state from 2025 EIA electricity rates, NREL sun hours and net metering.',
+  h1: 'Solar Savings Calculator',
+  subhead:
+    'See first-year and 25-year bill savings from your state’s 2025 electricity rate and sun hours. Everything runs in your browser.',
+  dataYear: 2026,
+};
+
+export const faqs = [
+  {
+    q: 'How much can solar panels save me per year?',
+    a: 'A 7.7 kW system, the 2025 U.S. median, saves about $1,850 in its first year in Florida at the state’s 2025 average rate of 15.21 cents, with full retail credit. The same system saves about $4,125 in California and $1,126 in Seattle. Your rate, your sun and your utility’s export rules decide it.',
+  },
+  {
+    q: 'How much does solar save over 25 years?',
+    a: 'With 3% yearly rate increases and 0.5% yearly panel aging, a 7.7 kW system in Florida saves about $63,000 over 25 years before its cost. In California the same math gives about $140,000. Those totals assume full retail credit for every kWh. Under net billing, set a lower credit share and the total drops.',
+  },
+  {
+    q: 'Which states have the highest electricity rates?',
+    a: 'In 2025, Hawaii had the highest average residential rate at 40.40 cents per kWh, then California at 31.35, Massachusetts at 30.41 and Rhode Island at 29.48, per EIA. North Dakota was lowest at 11.82 cents and Idaho next at 11.83. The U.S. average was 17.23 cents. Higher rates mean each solar kWh saves more.',
+  },
+  {
+    q: 'What is net metering?',
+    a: 'Net metering credits the power your panels send to the grid at the same retail rate you pay for power you buy. Your meter effectively runs backward. Some states have replaced it with net billing, which credits exports at a lower rate. California made that switch for new customers applying on or after April 15, 2023.',
+  },
+  {
+    q: 'Is solar worth it without net metering?',
+    a: 'It can be, but size it to what you use while the sun is up. Power you use on the spot still saves the full retail rate. Only exports earn the lower credit. Use a blended credit share in this calculator. A battery can also store midday surplus for the evening, though it adds real cost.',
+  },
+  {
+    q: 'Do solar panels lose efficiency over time?',
+    a: 'Yes, slowly. NREL’s review of nearly 2,000 field measurements found a median loss of 0.5% of output per year. At that rate, a panel makes about 89% of its first-year power in year 25. This calculator applies 0.5% a year by default. Change it to match the yearly figure in your panel warranty.',
+  },
+  {
+    q: 'How much do electricity rates go up each year?',
+    a: 'The U.S. average residential rate rose from 12.65 cents per kWh in 2015 to 17.23 cents in 2025, per EIA. That is about 3.1% a year compounded. From 2024 to 2025 alone it rose 4.6%. This calculator defaults to 3% a year. Use 0% to see savings with flat rates.',
+  },
+  {
+    q: 'Will solar panels eliminate my electric bill?',
+    a: 'Rarely to zero. Many utilities charge a fixed monthly customer fee that solar can’t offset, and some set minimum bills. Under net billing, evening power still costs the full rate. A system sized to 100% of your yearly use can cover the energy part of the bill, but plan for a small monthly charge.',
+  },
+];
+
+export const sources = [
+  {
+    label: 'U.S. Energy Information Administration, Electric Power Annual 2025, Table 2.10: average residential price by state, 2025',
+    href: 'https://www.eia.gov/electricity/annual/table.php?t=epa_02_10.html',
+  },
+  {
+    label: 'U.S. Energy Information Administration, Electric Power Annual 2025, Table 2.7: U.S. average price by sector, 2015-2025',
+    href: 'https://www.eia.gov/electricity/annual/table.php?t=epa_02_07.html',
+  },
+  {
+    label: 'NREL (now the National Laboratory of the Rockies), PVWatts v8 API: solar radiation and output by location',
+    href: 'https://developer.nlr.gov/docs/solar/pvwatts/v8/',
+  },
+  { label: 'D. C. Jordan and S. R. Kurtz, NREL, Photovoltaic Degradation Rates: An Analytical Review (2012)', href: 'https://www.osti.gov/biblio/1045052' },
+  {
+    label: 'Lawrence Berkeley National Laboratory, U.S. Distributed Solar and Storage Data: 2026 Data Update',
+    href: 'https://eta-publications.lbl.gov/sites/default/files/2026-08/distributed_solar_storage-2026_data_update_final.pdf',
+  },
+  {
+    label: 'California Public Utilities Commission, Net Energy Metering and Net Billing',
+    href: 'https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/demand-side-management/customer-generation/net-energy-metering-and-net-billing',
+  },
+  {
+    label: 'IRS, FAQs on Public Law 119-21 changes to section 25D',
+    href: 'https://www.irs.gov/newsroom/faqs-for-modification-of-sections-25c-25d-25e-30c-30d-45l-45w-and-179d-under-public-law-119-21-139-stat-72-july-4-2025-commonly-known-as-the-one-big-beautiful-bill-obbb',
+  },
+];
+
+## How to use this
+
+1. **Pick your state and system size.** The calculator loads your state's 2025 average residential rate from EIA and NREL sun hours. Use the kW from your quote or from the [solar panel calculator](/solar-panel-calculator).
+2. **Enter your own rate if you know it.** Divide your bill's total by its kWh.
+3. **Set the credit share.** 100% if your utility credits exports at full retail. Lower under net billing.
+
+## The formula behind it
+
+1. **First-year output.** System kW × peak sun hours × 365 × (1 − losses).
+2. **First-year savings.** Output × your rate × the credit share.
+3. **Each later year.** Output shrinks by the panel aging rate. Your rate grows by the escalation rate.
+4. **25-year savings.** Add up the 25 years.
+
+Worked example, the default inputs: a 7.7 kW system in Florida, with 5.63 peak sun hours and 23% losses, makes 7.7 × 5.63 × 365 × 0.77 = 12,184 kWh in year one. At Florida's 2025 average of 15.21 cents and full credit, that's $1,853, or $154 a month. By year 25 the panels make 10,803 kWh, but the rate has grown 3% a year to 30.92 cents, so that year saves $3,340. The 25 years add up to $63,177 before the system's cost.
+
+## First-year savings by state, 7.7 kW system
+
+Defaults throughout: 23% losses, 3% yearly rate increases, 0.5% yearly panel aging, full retail credit. Rates are EIA's 2025 state averages. Sun hours are NREL PVWatts for the city shown.
+
+| State (city)     | 2025 rate | Sun hours | Year-1 kWh | Year-1 savings | 25-year savings |
+| ---------------- | --------: | --------: | ---------: | -------------: | --------------: |
+| CA (Los Angeles) |    31.35¢ |      6.08 |     13,158 |         $4,125 |        $140,625 |
+| MA (Boston)      |    30.41¢ |      4.70 |     10,171 |         $3,093 |        $105,447 |
+| NY (New York)    |    26.39¢ |      4.50 |      9,738 |         $2,570 |         $87,614 |
+| NJ (Newark)      |    22.48¢ |      4.66 |     10,085 |         $2,267 |         $77,286 |
+| FL (Orlando)     |    15.21¢ |      5.63 |     12,184 |         $1,853 |         $63,177 |
+| TX (Dallas)      |    15.40¢ |      5.45 |     11,794 |         $1,816 |         $61,921 |
+| IL (Chicago)     |    17.67¢ |      4.51 |      9,760 |         $1,725 |         $58,794 |
+| WA (Seattle)     |    13.17¢ |      3.95 |      8,548 |         $1,126 |         $38,380 |
+
+Rate beats sun. Boston gets less sun than Dallas, but its rate is almost double, so the same system saves about $1,280 more in year one. Seattle has both low sun and a low rate.
+
+Before you trust a state average, check your own bill. EIA's figure is total residential revenue divided by kWh sold, so it folds in fixed monthly charges solar can't touch. Tiered and time-of-use plans can make your rate per extra kWh higher or lower than the average.
+
+<AdSlot variant="in-content" />
+
+## Solar only, or solar plus a battery
+
+Where exports earn full retail credit, a battery adds little to bill savings. Under net billing it's a real question.
+
+**Solar only: the good.** Lowest price and the simplest install. Everything you make while you're home and using power saves the full rate.
+
+**Solar only: the bad.** Under net billing, midday surplus earns the export rate, usually below retail. Your credit share drops, and so do the savings.
+
+**Solar plus battery: the good.** The battery soaks up midday surplus and runs your evening load, so more of your solar earns the full rate. You also get backup power during outages, if the system is set up for it. Berkeley Lab found 37% of new home solar systems came with storage in 2025, up from 25% in 2024.
+
+**Solar plus battery: the bad.** It costs a lot more. Among cash buyers in 2025, paired systems ran a median $2.10 per watt of solar above solar alone. The median battery was 13.5 kWh.
+
+Run this calculator twice: once with your net billing credit share, once near 100%. The gap is the most a battery can add to your savings each year.
+
+## What the defaults assume
+
+**3% rate increases.** EIA's U.S. average rose 3.1% a year from 2015 to 2025. Past increases don't promise future ones. Run 0% to see the floor.
+
+**100% credit share.** Every solar kWh offsets a full-price kWh. That holds only under full retail net metering, with production at or below your yearly use. Under net billing, blend it: your share used on site plus your exported share times the export rate as a fraction of retail. Use 40% on site and export 60% at a third of retail, and you get 40 + 60 × 0.33 = 60%.
+
+**0.5% yearly panel aging.** NREL's median from nearly 2,000 field measurements.
+
+**23% losses and NREL sun hours** for a 20-degree south-facing roof without shade.
+
+## How to set the credit share, by situation
+
+| Your situation                             | Credit share to use                    |
+| ------------------------------------------ | -------------------------------------- |
+| Full retail net metering, sized to use     | 100%                                   |
+| Net billing, mostly home during the day    | Close to 100%                          |
+| Net billing, house empty all day           | Well below 100%; use the blend formula |
+| Net billing with a battery                 | Between the two; use the blend formula |
+| System makes more than you use in a year   | Below 100%; surplus may earn less      |
+
+The blend formula needs two numbers from your utility: the export credit rate and your retail rate. Your installer's proposal should list how much of your production it expects you to export. If it doesn't, ask.
+
+## Rules that apply in 2026
+
+**Export credits are set by state.** Your state utility commission sets net metering or net billing rules, and they change. California moved new customers to its net billing tariff, adopted in CPUC Decision 22-12-056, for applications from April 15, 2023. Exports there earn a rate tied to their grid value, usually below retail. Buying a home with solar? Ask which tariff the system is on.
+
+**No federal credit for 2026 installs.** The residential clean energy credit, IRC §25D, ended for expenditures made after December 31, 2025. The IRS counts the expenditure as made when installation is complete. That doesn't change yearly savings, but it changes your payback.
+
+**Fixed charges stay.** Solar offsets kWh, not a utility's fixed monthly customer charge.
+
+## Rates and numbers to know
+
+From EIA's Electric Power Annual, released October 2026:
+
+- **U.S. average residential rate, 2025: 17.23 cents per kWh**, up from 16.48 in 2024.
+- **Highest: Hawaii, 40.40 cents.** Then California 31.35, Massachusetts 30.41 and Rhode Island 29.48.
+- **Lowest: North Dakota, 11.82 cents.** Idaho was 11.83.
+- **2015 U.S. average: 12.65 cents.** That's 3.1% a year compounded to 2025.
+
+From NREL: panels lose a median 0.5% of output a year. From Berkeley Lab: the median home system installed in 2025 was 7.7 kW.
+
+## Common mistakes
+
+- **Using the state average when your bill says otherwise.** Your own rate is better data.
+- **Assuming 100% credit under net billing.** Exports earn less. Blend it.
+- **Counting production you can't use.** Surplus past your yearly use may earn little or nothing.
+- **Forgetting panel aging.** Leave 0.5% unless your warranty says otherwise.
+- **Treating savings as profit.** Subtract the system price in the [solar payback calculator](/solar-payback-calculator).
+- **Betting on fast rate growth.** Run 0% and 3% and plan around the lower one.

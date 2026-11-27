@@ -1,0 +1,173 @@
+export const meta = {
+  title: 'Invoice Generator: Free Printable Invoice to PDF',
+  description:
+    'Free invoice generator. Add line items, tax, a discount and a late-fee clause. Get the total and due date, then print or save a clean PDF. Nothing is uploaded.',
+  h1: 'Free Invoice Generator',
+  subhead:
+    'Build a print-ready invoice with line items, tax, discount and a due date. It runs in your browser, so nothing is uploaded or saved.',
+  dataYear: 2026,
+};
+
+export const faqs = [
+  {
+    q: 'How do I make an invoice for free?',
+    a: 'Fill in your details and the client’s, add a line for each item with a quantity and rate, and pick the payment terms. The generator adds the lines, applies any discount and tax, and sets the due date. Then print it or save it as a PDF and email it. There is no account and no watermark.',
+  },
+  {
+    q: 'How do I save an invoice as a PDF?',
+    a: 'Hit Print or save as PDF. In the print dialog, change the printer to Save as PDF, or Microsoft Print to PDF on Windows, and save the file. Only the invoice prints, not the rest of the page. On a phone, the print screen has a save or share option for the PDF.',
+  },
+  {
+    q: 'What should an invoice include?',
+    a: 'Your name and contact details, the client’s name and billing address, a unique invoice number, the invoice date, the due date or terms, and a line for each item with quantity, rate and amount. Add sales tax if you collect it, a purchase order number if the client uses one, and how to pay.',
+  },
+  {
+    q: 'What does Net 30 mean on an invoice?',
+    a: 'Net 30 means the full amount is due 30 calendar days after the invoice date. An invoice dated December 1, 2026 on Net 30 terms is due Thursday, December 31, 2026. Net 15 and Net 60 work the same way with 15 and 60 days. Due on receipt means pay now.',
+  },
+  {
+    q: 'Do I have to charge sales tax on an invoice?',
+    a: 'Only if your state taxes what you sell and you are registered to collect it. Most states tax goods. Many tax few or no services, and the rules differ a lot by state. Check your state revenue department before you add tax. If you do charge it, show the rate and the amount on its own line.',
+  },
+  {
+    q: 'Can I add a late fee to an invoice?',
+    a: 'Yes, but it holds up best when the same fee is in your signed contract before the work starts. A fee that first shows up on an overdue invoice is hard to collect. State caps on late fees and interest vary, so check your state’s rule. This tool writes the clause for you. It is an estimate, not legal advice.',
+  },
+  {
+    q: 'How should I number my invoices?',
+    a: 'Use a simple sequence and never reuse a number. 1001, 1002, 1003 works. So does a year prefix like 2026-001. Some people add a client code, like ACME-014. What matters is that every invoice has one unique number, so you and the client can match each payment to the right bill.',
+  },
+  {
+    q: 'Will my client send me a 1099 for what I invoice?',
+    a: 'For payments made in 2026, a business client generally files Form 1099-NEC when it pays you $2,000 or more for services in the year. That threshold was $600 before 2026. Expect a request for Form W-9 first. You owe tax on all of your income either way, with or without a 1099.',
+  },
+];
+
+export const sources = [
+  {
+    label: 'IRS, Am I required to file a Form 1099 or other information return? ($2,000 threshold for 2026 payments)',
+    href: 'https://www.irs.gov/businesses/small-businesses-self-employed/am-i-required-to-file-a-form-1099-or-other-information-return',
+  },
+  {
+    label: 'IRS, How long should I keep records?',
+    href: 'https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records',
+  },
+  {
+    label: 'Bureau of the Fiscal Service, Prompt Payment interest rates (July 1 to December 31, 2026)',
+    href: 'https://fiscal.treasury.gov/prompt-payment/rates.html',
+  },
+  {
+    label: 'New York State Attorney General, Wages and pay: freelance worker protections',
+    href: 'https://ag.ny.gov/resources/individuals/workers-rights/wages-pay',
+  },
+  { label: 'NYS Department of Labor, Freelance Isn’t Free Act', href: 'https://dol.ny.gov/freelance-isnt-free-act' },
+  {
+    label: 'Illinois Department of Labor, Freelance Worker Protection Act FAQ',
+    href: 'https://labor.illinois.gov/faqs/freelance-worker-protection-act.html',
+  },
+];
+
+## How to make an invoice
+
+1. **Fill in who it's from and who pays.** Your business details go in From. The client's billing name and address go in Bill to.
+2. **Add a line for each item.** Enter a description, quantity and rate. For hourly work, hours go in quantity.
+3. **Set the terms and print.** Pick Net 30 or another term, add any discount or tax, then hit Print or save as PDF.
+
+## How the invoice math works
+
+1. **Line amount.** Quantity times rate, rounded to the cent.
+2. **Subtotal.** Add up the line amounts.
+3. **Discount.** A percent of the subtotal or a flat dollar amount, taken off before tax.
+4. **Tax.** The tax rate times the discounted subtotal, rounded to the cent.
+5. **Total due.** Subtotal, minus the discount, plus tax.
+6. **Due date.** The invoice date plus the days in the term.
+
+Worked example: the default invoice has a $1,500 design fee and 4 hours of edits at $75, so the subtotal is $1,800. With no discount or tax, the total due is $1,800. Dated December 1, 2026 on Net 30, it's due Thursday, December 31, 2026. With a 5% discount and 8% tax, it's $1,800 minus $90, plus $136.80 tax: $1,846.80.
+
+## What goes on an invoice
+
+| Field                   | Needed?                | Why it matters                      |
+| ----------------------- | ---------------------- | ----------------------------------- |
+| Your name and contact   | Always                 | The client has to know who to pay   |
+| Client name and address | Always                 | Has to match their vendor records   |
+| Invoice number          | Always                 | How payments get matched            |
+| Invoice date            | Always                 | Starts the clock on Net terms       |
+| Due date or terms       | Always                 | No date reads as "pay whenever"     |
+| Line items              | Always                 | Description, quantity, rate, amount |
+| Sales tax               | If you collect it      | Rate and amount on their own line   |
+| PO number               | If the client uses POs | Missing POs stall approval          |
+| Late-fee clause         | Recommended            | Repeat what the contract says       |
+| How to pay              | Recommended            | ACH details, check address or link  |
+
+Accounts payable teams work in batches, and anything that doesn't match their records waits. The usual hold-ups are a wrong billing name, a missing PO number and a vague description. Write descriptions a stranger in the client's finance office could approve: "Homepage redesign, phase 2 of 3" beats "design work."
+
+Keep a copy of every invoice. The IRS says to keep business records for 3 years in most cases.
+
+<AdSlot variant="in-content" />
+
+## A free invoice generator vs invoicing software: which one
+
+**This generator: the good.** No account, no subscription, nothing uploaded. You get a clean invoice in two minutes and the PDF is yours.
+
+**This generator: the bad.** It remembers nothing. You retype your details, track invoice numbers and chase late payers yourself. It can't take card payments or send reminders. Close the tab without saving and the invoice is gone.
+
+**Invoicing software: the good.** Saved clients and items, automatic numbering, payment links, reminder emails and a list of what's outstanding. A pay link removes one excuse for paying late, and it all feeds your books.
+
+**Invoicing software: the bad.** Monthly fees add up, and card payments carry processing fees that come out of what you're paid. Your invoice history lives in someone else's system.
+
+The line is volume. For a handful of invoices a month, a generator and a spreadsheet log do the job. Once you're chasing several clients at once, software earns its fee.
+
+## Assumptions: tax after discount, one tax rate
+
+The discount comes off the subtotal first, then tax is charged on what's left. Most states tax the price after a seller's discount, so that's the safe default.
+
+One tax rate applies to every line. That's wrong when an invoice mixes taxable materials and untaxed labor. Then set the tax rate to 0 and add a line like "Sales tax, 8.25% on $400 of materials" with the tax as the rate.
+
+Each line rounds to the cent before the lines are added, so the printed lines always sum to the subtotal.
+
+Terms count calendar days, and a weekend due date isn't moved. The net 30 calculator can roll it to Monday.
+
+The late-fee clause charges a percent of the unpaid balance for each month or part of a month it's overdue, or one flat fee. Estimate, not legal advice.
+
+## What to add by client type
+
+| Client                 | Add to the invoice                    | Terms that fit       |
+| ---------------------- | ------------------------------------- | -------------------- |
+| New client, first job  | Any deposit already paid              | Due on receipt or 15 |
+| Repeat business client | Their PO number                       | Net 30               |
+| Large company          | PO, vendor number, exact legal name   | Net 30 to Net 60     |
+| Homeowner or consumer  | Plain description, a pay link         | Due on receipt       |
+| Federal agency         | Contract number, their invoice format | Net 30 by default    |
+
+Big companies often pay on their own cycle, whatever your invoice says, so settle terms in the contract. Keep homeowner invoices short, with the pay link up top. For a federal agency, follow the contract's invoicing instructions exactly. An invoice that isn't "proper" under their rules doesn't start the payment clock.
+
+## Rules that apply to invoices in 2026
+
+No federal law sets the format of a private business invoice. Your contract sets the price, due date and any late fee. The invoice should match it.
+
+**Sales tax** is a state matter. Register before you collect it, and check whether your service is taxable.
+
+**1099s.** For payments made in 2026, a business client generally files Form 1099-NEC when it pays you $2,000 or more for services in the year, up from $600.
+
+**Freelance pay laws.** New York's Freelance Isn't Free Act, in effect since August 28, 2024, covers work of $800 or more. It requires a written contract, and payment is due by the contract date or within 30 days after the work is done. Illinois's Freelance Worker Protection Act, in effect since July 1, 2024, covers $500 or more over 120 days, with the same 30-day default.
+
+**Late fees.** State caps vary. Check your state's rule and put the fee in the contract.
+
+## Numbers to know for 2026
+
+- **$2,000:** the Form 1099-NEC threshold for payments made in 2026.
+- **3 years:** how long the IRS says to keep most business records.
+- **30 days:** the default payment window under the federal Prompt Payment Act, and under the New York and Illinois freelance laws when the contract names no date.
+- **4.75%:** the interest federal agencies owe on late vendor payments from July 1 to December 31, 2026.
+- **18%:** what a 1.5% monthly late fee comes to over a year.
+
+Net 30 is the term most business clients expect. Need cash faster? Put shorter terms in the contract, then print the same term on the invoice.
+
+## Common mistakes
+
+- **Reusing an invoice number.** One of the two won't get paid.
+- **Writing "Net 30" without a date.** Print the due date so nobody has to count.
+- **Adding a late fee the contract never mentioned.** Agree on it first.
+- **Charging sales tax you aren't registered to collect,** or skipping tax your state requires.
+- **Sending it to the wrong person.** Ask who approves invoices.
+- **Not saving a copy.** This tool keeps nothing. Save the PDF.

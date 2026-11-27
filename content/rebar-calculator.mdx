@@ -1,0 +1,156 @@
+export const meta = {
+  title: 'Rebar Calculator: Slab Grid Sticks, Laps and Weight',
+  description:
+    'Free rebar calculator for slab grids. Enter slab size, spacing, bar size and lap length to get 10 ft sticks, linear feet, lap splices and weight in pounds.',
+  h1: 'Rebar Calculator',
+  subhead:
+    'Sticks, linear feet, lap splices and weight for a slab rebar grid in #3, #4 or #5 bar. It runs in your browser.',
+};
+
+export const faqs = [
+  {
+    q: 'How much does a 10 ft stick of #4 rebar weigh?',
+    a: 'About 6.68 lb. ASTM A615 sets #4 bar at 0.668 lb per foot, as listed in the Caltrans reinforcing bar table updated September 2025. A 10 ft stick of #3 weighs 3.76 lb and a stick of #5 weighs 10.43 lb. Multiply the linear feet from the calculator by the per-foot weight to get the total for hauling.',
+  },
+  {
+    q: 'How many sticks of rebar do I need for a 10x10 slab?',
+    a: 'At 18 inches on center, a 10 x 10 grid takes 8 bars each way, 10 feet long, for 160 linear feet. That is 16 sticks of 10 ft rebar with no laps, since every bar fits one stick. At 24 inches it drops to 12 sticks, and at 12 inches it rises to 22. Buy one or two extra for cuts.',
+  },
+  {
+    q: 'How long should a rebar lap splice be?',
+    a: "Your plans or local code decide. Ohio's IRC-based residential code, Table 608.5.4(1) for concrete walls, lists 20 inches for #4 Grade 40 bar and 30 inches for Grade 60. That works out to 40 bar diameters for Grade 40 and about 60 for Grade 60. For #5 bar the table lists 25 and 38 inches.",
+  },
+  {
+    q: 'Where should rebar sit in a concrete slab?',
+    a: "In the middle to upper third of the slab, held there while the concrete goes in. That's the support rule in IRC-based codes such as Ohio's Section 506.2.4. Set bars on chairs or concrete blocks before the truck arrives. Steel lying on the dirt adds almost nothing to the slab.",
+  },
+  {
+    q: 'What do the numbers and lines on rebar mean?',
+    a: 'The bar number is the nominal diameter in eighths of an inch, so #4 is 1/2 inch and #5 is 5/8 inch. The Concrete Reinforcing Steel Institute says grade shows as a number or as lines: one line for Grade 60, two for Grade 75, three for Grades 80 and 100, and four for Grade 120.',
+  },
+  {
+    q: 'Is #3 or #4 rebar better for a slab?',
+    a: 'Follow your plans first. Without plans, compare steel per foot of slab. #4 bar at 18 inches gives 0.13 square inches of steel per foot, while #3 at 18 inches gives only 0.07. #4 is also stiffer, so it stays flatter on chairs. #3 is lighter, cheaper per stick, and easier to bend by hand. Spacing matters as much as size.',
+  },
+  {
+    q: 'How much concrete cover does rebar need?',
+    a: "Ohio's IRC-based concrete wall section, 608.5.4.1, requires at least 3 inches of cover where concrete is cast against the earth. Keep bars off the ground and pull the grid ends back from the forms. The calculator runs bars edge to edge, which gives you a few inches of extra length per bar to trim for cover.",
+  },
+  {
+    q: 'Do I need rebar in a concrete patio?',
+    a: "Not always. IRC-based codes such as Ohio's Section 506 don't require it in a slab on ground; they only say how to support it where you use it. Rebar keeps cracked pieces from separating and settling, so it earns its cost on driveways, slabs over clay or fill, and anything carrying vehicles. Check local rules for anything attached to the house.",
+  },
+];
+
+export const sources = [
+  {
+    label: 'Caltrans Bridge Design Details 13.1 (September 2025), Table 13.1.1, ASTM Standard Reinforcing Bar Data',
+    href: 'https://dot.ca.gov/-/media/dot-media/programs/engineering/documents/bridgedesigndetails/chapter-12/202509bdd131reinforcement-a11y.pdf',
+  },
+  {
+    label: 'Ohio DOT Construction and Material Specifications, Item 509, Table 509.05-1 bar dimensions and weights',
+    href: 'https://www.dot.state.oh.us/Divisions/ConstructionMgt/OnlineDocs/Specifications/2013CMS/500/509.htm',
+  },
+  {
+    label: 'Residential Code of Ohio (IRC-based), Ohio Admin. Code 4101:8-6-01, Sections 608.5.4.1 (cover), 608.5.4.3 and Table 608.5.4(1) (lap splices)',
+    href: 'https://www.law.cornell.edu/regulations/ohio/Ohio-Admin-Code-4101-8-6-01',
+  },
+  {
+    label: 'Residential Code of Ohio (IRC-based), Ohio Admin. Code 4101:8-5-01, Section 506.2.4 reinforcement support',
+    href: 'https://www.law.cornell.edu/regulations/ohio/Ohio-Admin-Code-4101-8-5-01',
+  },
+  { label: 'Concrete Reinforcing Steel Institute, bar identification', href: 'https://www.crsi.org/reinforcing-basics/reinforcing-steel/bar-identification/' },
+];
+
+## How to use this
+
+1. **Enter the slab length and width in feet.** Use the outside edge of the forms.
+2. **Pick the grid spacing and bar size.** The bar dropdown shows the weight per foot for each size.
+3. **Set the lap length in bar diameters.** Leave it at 40 unless your plans say otherwise. The big number is 10 ft sticks to buy, laps included.
+
+## The formula behind it
+
+1. **Bars each way.** Divide the length by the spacing, round up, and add one. Those run the width. Repeat with the width for bars that run the length.
+2. **Grid footage.** Bars across the length times the width, plus bars across the width times the length.
+3. **Lap length.** Lap in bar diameters times the bar diameter. 40 times 1/2 inch is 20 inches.
+4. **Splices.** Any run over 10 feet needs a splice every time a stick runs out.
+5. **Sticks.** Grid footage plus lap footage, divided by 10, rounded up.
+
+Worked example: a 20 x 12 ft slab at 18 inches with #4 bar takes 15 bars 12 ft long and 9 bars 20 ft long. That's 360 feet of grid. Each 12 ft bar needs one 20-inch lap and each 20 ft bar needs two, so 33 laps add 55 feet. Buy 42 sticks, about 277 lb of steel.
+
+## Rebar sizes and weights
+
+| Bar | Diameter | Area (sq in) | Lb per ft | 10 ft stick | 40-diameter lap | 60-diameter lap |
+| --- | -------: | -----------: | --------: | ----------: | --------------: | --------------: |
+| #3  | 0.375 in |         0.11 |     0.376 |     3.76 lb |           15 in |         22.5 in |
+| #4  | 0.500 in |         0.20 |     0.668 |     6.68 lb |           20 in |           30 in |
+| #5  | 0.625 in |         0.31 |     1.043 |    10.43 lb |           25 in |         37.5 in |
+| #6  | 0.750 in |         0.44 |     1.502 |    15.02 lb |           30 in |           45 in |
+
+The diameters, areas and weights are the ASTM standard bar data in the Caltrans Bridge Design Details table updated September 2025. Ohio DOT's Item 509 specification lists the same numbers. The bar number is the diameter in eighths of an inch, so #4 is 4/8, or 1/2 inch.
+
+Weight matters when you haul it: a 20 x 12 ft grid of #4 runs about 277 lb. Going from #3 to #4 nearly doubles the steel in each bar, from 0.11 to 0.20 square inches, for 78% more weight per foot.
+
+<AdSlot variant="in-content" />
+
+## #3 vs #4 rebar: which one
+
+**#3: the good.** Light at 0.376 lb per foot, cheaper per stick, and easy to bend by hand or with a cheap bender. A 10 x 10 grid at 12 inches is only 83 lb.
+
+**#3: the bad.** It has 0.11 square inches of steel per bar, so you need tighter spacing to match #4. It's floppy, so it sags between chairs unless you add supports.
+
+**#4: the good.** Twice the steel area at 0.20 square inches. It's stiff enough to stay on chairs when a crew walks the grid. You can space it wider: #4 at 24 inches puts 0.10 square inches of steel in each foot of slab, close to #3 at 12 inches with half the bars to tie.
+
+**#4: the bad.** It weighs 0.668 lb per foot, 78% more than #3. It's harder to cut and bend without a proper bender, and laps run longer, 20 inches at 40 diameters instead of 15.
+
+**The call.** Use what your plans specify. Without plans, compare steel per foot of slab, not bar size: #4 at 18 inches puts in 0.13 square inches, #3 at 18 inches only 0.07. #3 suits light patios and walks where you mainly want cracked pieces to stay level.
+
+## What the calculator assumes
+
+The grid runs edge to edge, the full length and width you enter. That builds in a few inches per bar that you'll trim for cover at the forms.
+
+Sticks are 10 feet long. A run longer than 10 feet gets a lap each time a stick runs out, and the lap length comes from your bar-diameter input. The stick count adds all footage together, so it assumes you use offcuts on other runs.
+
+Change the lap input when your plans give a number. Ohio's IRC-based wall table works out to about 60 diameters for Grade 60 bar, which adds 50% to every lap compared with 40.
+
+The calculator doesn't count chairs, tie wire, or dowels into an existing slab. The intersection count tells you how many ties a fully tied grid needs.
+
+## Sticks by slab size
+
+| Slab        | Spacing | Linear ft with laps | 10 ft sticks | Weight (#4) |
+| ----------- | ------: | ------------------: | -----------: | ----------: |
+| 10 x 10 ft  |   18 in |                 160 |           16 |      107 lb |
+| 12 x 12 ft  |   18 in |                 246 |           25 |      164 lb |
+| 20 x 12 ft  |   18 in |                 415 |           42 |      277 lb |
+| 20 x 20 ft  |   18 in |                 700 |           70 |      468 lb |
+| 24 x 24 ft  |   18 in |                 929 |           93 |      621 lb |
+| 24 x 24 ft  |   24 in |                 711 |           72 |      475 lb |
+
+All rows use #4 bar with a 40-diameter lap. Notice the jump from 10 x 10 to 12 x 12. Area goes up 44%, but footage goes up 54%, because every bar passes 10 feet and needs a lap.
+
+## Code rules for slab rebar
+
+Residential codes built on the IRC cover where steel goes, not whether a patio needs it. Ohio's version, as published in November 2026, shows how:
+
+- **Section 506.2.4.** Where reinforcement is provided in a slab on ground, it must be supported to stay in the center to upper third of the slab while the concrete is placed.
+- **Section 608.5.4.1.** Steel in concrete cast against the earth needs at least 3 inches of cover.
+- **Section 608.5.4.3 and Table 608.5.4(1).** Wall bars run in the longest practical lengths. Laps follow the table: 20 or 30 inches for #4, 25 or 38 for #5, for Grade 40 or Grade 60 bar. The gap between lapped bars that aren't touching can't exceed one fifth of the lap length or 6 inches, whichever is less.
+
+Use the wall lap table as a reference when slab plans are silent. Local code and engineered plans govern.
+
+## Numbers to know
+
+- **0.376, 0.668 and 1.043 lb per foot** for #3, #4 and #5 bar, per ASTM data in the September 2025 Caltrans table.
+- **Bar number = eighths of an inch.** #5 is 5/8 inch.
+- **One line or a 60** marks Grade 60 bar, per CRSI. Two lines mean Grade 75.
+- **3 inches** of cover for concrete cast against earth.
+- **Middle to upper third** of the slab for support.
+
+## Common mistakes
+
+- **Laying the grid on the dirt.** It has to sit on chairs to do anything.
+- **Butting bars end to end.** Without a lap, the joint carries nothing.
+- **Forgetting laps in the order.** On a 20 x 12 slab, laps are 55 extra feet.
+- **Mixing grades in one grid.** Check the marks on every bundle.
+- **Running bars into the forms.** Pull them back for cover.
+- **Buying the exact count.** Cutting scraps add up. Get a stick or two extra.

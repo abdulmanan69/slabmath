@@ -1,0 +1,176 @@
+export const meta = {
+  title: 'Solar Panel Calculator: System Size, Panels & Roof Area',
+  description:
+    'Free solar panel calculator. Get the system size in kW, panel count, yearly kWh and roof area from your electricity use and NREL sun hours for your state.',
+  h1: 'Solar Panel Calculator',
+  subhead:
+    'Get system size, panel count, yearly production and roof area from your usage and state sun hours. The math runs in your browser.',
+  dataYear: 2026,
+};
+
+export const faqs = [
+  {
+    q: 'How many solar panels do I need to power a house?',
+    a: 'For the 2025 U.S. average of about 10,500 kWh a year, the 19 state cities loaded here need 15 to 24 panels at 400 watts. Sunny Phoenix needs 15. Seattle needs 24. The count depends on your usage, your sun hours and the panel rating, so enter your own 12 months of bills for a real number.',
+  },
+  {
+    q: 'How many kWh does a 1 kW solar system produce per year?',
+    a: 'It depends on your sun. NREL PVWatts puts 1 kW on a 20-degree south-facing roof at 1,088 kWh a year in Seattle, 1,302 in Boston, 1,544 in Orlando and 1,755 in Phoenix. Those are the low and high ends of the 19 state cities loaded here. Shade, or a roof facing east or west, lowers it.',
+  },
+  {
+    q: 'What size solar system do I need for 1,000 kWh a month?',
+    a: 'That is 12,000 kWh a year. With 5 peak sun hours and 23% losses, 1 kW makes about 1,405 kWh a year, so you need about 8.5 kW, or 22 panels at 400 watts. In a 4-sun-hour state the same load takes about 10.7 kW. Enter your state to get your number.',
+  },
+  {
+    q: 'How much roof space do solar panels need?',
+    a: 'A 400-watt panel at 21.3% efficiency, the 2025 median for home systems, covers about 20 square feet. A 17-panel system needs about 344 square feet of panel footprint. Add room for fire-code walkways, vents, chimneys and edge setbacks, and keep panels off parts of the roof that sit in shade.',
+  },
+  {
+    q: 'What are peak sun hours?',
+    a: 'Peak sun hours are the day’s total sunlight on the panel, expressed as hours at 1,000 watts per square meter. Five peak sun hours means 5 kWh of sunlight per square meter per day. It is not the hours of daylight. NREL measures it from satellite weather data for every U.S. location.',
+  },
+  {
+    q: 'Is the 30% solar tax credit still available in 2026?',
+    a: 'Not for a system you own. The 2025 law known as the One Big Beautiful Bill ended the residential clean energy credit for expenditures made after December 31, 2025. The IRS treats the expenditure as made when installation is complete. A system finished in 2026 gets no federal credit, even if you paid in 2025.',
+  },
+  {
+    q: 'Should I size solar to cover 100% of my electricity use?',
+    a: 'Usually 100% or a little under. If your utility credits exports at the full retail rate, covering all your use is the sweet spot. Under net billing, power you send to the grid earns less, so a system sized to what you use while the sun is up pays back faster. Never size much past your use.',
+  },
+  {
+    q: 'How much does a 7 kW solar system cost?',
+    a: 'At the 2025 U.S. median of $3.60 per watt before incentives, a 7 kW system costs about $25,200. Cash buyers paid a median $3.00 per watt, or $21,000 for 7 kW. Loan-financed systems ran $4.50 per watt. Those are Berkeley Lab figures. Your quotes will vary by state and installer.',
+  },
+];
+
+export const sources = [
+  {
+    label: 'NREL (now the National Laboratory of the Rockies), PVWatts v8 API: annual solar radiation and AC output by location, NSRDB TMY 2020 weather data',
+    href: 'https://developer.nlr.gov/docs/solar/pvwatts/v8/',
+  },
+  { label: 'NREL PVWatts Calculator: production estimate for any U.S. address', href: 'https://pvwatts.nlr.gov/' },
+  {
+    label: 'Lawrence Berkeley National Laboratory, U.S. Distributed Solar and Storage Data: 2026 Data Update (2025 installed prices, system size, module efficiency, roof coverage)',
+    href: 'https://eta-publications.lbl.gov/sites/default/files/2026-08/distributed_solar_storage-2026_data_update_final.pdf',
+  },
+  {
+    label: 'U.S. Energy Information Administration, Electric Power Annual 2025, Tables 2.1 and 2.2 (residential customers and sales, 2025)',
+    href: 'https://www.eia.gov/electricity/annual/table.php?t=epa_02_02.html',
+  },
+  {
+    label: 'IRS, FAQs on Public Law 119-21 changes to sections 25C, 25D and others: §25D ends for expenditures after December 31, 2025',
+    href: 'https://www.irs.gov/newsroom/faqs-for-modification-of-sections-25c-25d-25e-30c-30d-45l-45w-and-179d-under-public-law-119-21-139-stat-72-july-4-2025-commonly-known-as-the-one-big-beautiful-bill-obbb',
+  },
+  {
+    label: 'California Public Utilities Commission, Net Energy Metering and Net Billing',
+    href: 'https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/demand-side-management/customer-generation/net-energy-metering-and-net-billing',
+  },
+];
+
+## How to use this
+
+1. **Enter your yearly electricity use.** Add up the kWh on 12 months of bills. One month times 12 misses summer and winter swings.
+2. **Pick your state.** The calculator loads NREL's peak sun hours for a major city there. For your exact roof, enter sun hours from PVWatts.
+3. **Set your panel rating.** The big number is the system size. The panel count rounds up to whole panels.
+
+## The formula behind it
+
+1. **Output per kW.** Peak sun hours × 365 × (1 − losses). Losses cover heat, inverter, wiring and dirt.
+2. **System size.** Yearly kWh × the share you want to cover ÷ output per kW.
+3. **Panels.** System watts ÷ panel rating, rounded up. You can't buy part of a panel.
+4. **Roof area.** Panel watts ÷ (1,000 × efficiency) is square meters per panel. Multiply by 10.76 for square feet, then by the panel count.
+
+Worked example, the default inputs: Florida gets 5.63 peak sun hours. 5.63 × 365 × 0.77 is 1,582 kWh per kW a year. 10,500 kWh ÷ 1,582 is 6.64 kW. At 400 watts that's 16.6 panels, so you buy 17. That's 6.8 kW making about 10,760 kWh a year on about 344 square feet of roof.
+
+## Peak sun hours and system size by city
+
+NREL PVWatts results for a 20-degree roof facing due south. The last two columns size a system for 10,500 kWh a year with 400-watt panels.
+
+| City            | Peak sun hours | PVWatts kWh per kW | kW for 10,500 kWh | Panels |
+| --------------- | -------------: | -----------------: | ----------------: | -----: |
+| Phoenix, AZ     |           6.54 |              1,755 |              5.71 |     15 |
+| Los Angeles, CA |           6.08 |              1,677 |              6.14 |     16 |
+| Orlando, FL     |           5.63 |              1,544 |              6.64 |     17 |
+| Dallas, TX      |           5.45 |              1,506 |              6.86 |     18 |
+| Atlanta, GA     |           5.17 |              1,420 |              7.23 |     19 |
+| Boston, MA      |           4.70 |              1,302 |              7.95 |     20 |
+| Chicago, IL     |           4.51 |              1,308 |              8.28 |     21 |
+| Seattle, WA     |           3.95 |              1,088 |              9.46 |     24 |
+
+PVWatts models panel heat, inverter limits and sun angle hour by hour. This tool uses one flat 23% loss, so its output per kW lands a few percent above or below the PVWatts column. Chicago comes out 1,268 here against 1,308 in PVWatts.
+
+Each state figure is one city, and big states vary. For a quote you'll sign, run your address in [PVWatts](https://pvwatts.nlr.gov/) and enter its solar radiation figure as your peak sun hours.
+
+<AdSlot variant="in-content" />
+
+## Cover 100% of your use, or size smaller
+
+Your utility's export rules make this call for you.
+
+**Size to 100%: the good.** Where exports earn the full retail rate, every kWh you make knocks a full-price kWh off your bill. One system covers the whole year, with no second install later.
+
+**Size to 100%: the bad.** Solar peaks at midday. Many homes use more power in the evening. Under net billing, the midday surplus you push to the grid earns an export rate that's usually below retail. California has worked this way since April 15, 2023. More panels also means a bigger loan.
+
+**Size smaller: the good.** A system matched to your daytime use sends little to the grid, so nearly every kWh earns the full rate. Lower price, faster payback. Check it in the [solar payback calculator](/solar-payback-calculator).
+
+**Size smaller: the bad.** You still buy evening power. Adding panels later means a second permit, design and crew visit, and the original panel model may be gone.
+
+If an EV or heat pump is coming, size for the load you'll have, not the load you have today.
+
+## What the 23% losses default assumes
+
+Losses turn rated sunlight into AC power at your meter: panel heat, inverter conversion, wiring, dust and mismatch between panels. The 23% default lands within about 5% of PVWatts for the cities above. It assumes:
+
+- A roof near 20 degrees, facing south.
+- No real shade from trees, chimneys or neighbors.
+- Clean panels and a modern inverter setup.
+
+**Raise losses** if trees shade the roof part of the day, the array faces east or west, or snow sits on the panels for weeks. Better yet, run PVWatts with your tilt and direction.
+
+**Lower losses** only if an installer's shade report backs it up.
+
+Efficiency changes roof area, not output per kW. A 21.3% panel and a 19% panel of the same wattage make the same power. The 19% panel is just bigger.
+
+## Which input to change, by situation
+
+| Your situation           | What to change                                 |
+| ------------------------ | ---------------------------------------------- |
+| EV coming next year      | Add its yearly kWh to your use                 |
+| Switching to a heat pump | Add the new heating load to your use           |
+| Partial shade            | Raise losses, then confirm with a shade report |
+| East or west roof face   | Enter PVWatts sun hours for that direction     |
+| Small roof               | Raise the panel rating; check roof area        |
+| Net billing utility      | Cut the share of use toward your daytime load  |
+
+Yearly use and sun hours move the answer most. Panel rating changes the count, not the system size. Pull 12 or 24 months of usage from your utility account. Just moved in? Ask the utility for the address's prior-year usage.
+
+## Rules that apply in 2026
+
+**No federal credit for 2026 installs.** The 2025 law known as the One Big Beautiful Bill ended the residential clean energy credit, IRC §25D, for expenditures made after December 31, 2025. The IRS counts an expenditure as made when installation is complete. A system you own that's finished in 2026 gets no federal credit, even if you paid in 2025. Through 2025 the credit was 30%.
+
+**Permits and interconnection.** Expect building and electrical permits from your city or county. Your utility must approve an interconnection application before you switch the system on.
+
+**Export rules are set by state.** Your state utility commission decides how exports are credited. California's net billing tariff, adopted in CPUC Decision 22-12-056, credits exports at a rate tied to their grid value, usually below retail.
+
+**Fire code.** Codes require clear roof pathways for firefighters, so panels can't cover the whole roof.
+
+## Numbers to know
+
+From Lawrence Berkeley National Laboratory's August 2026 data update, for home systems installed in 2025:
+
+- **Median installed price: $3.60 per watt** before incentives, down from $4.10 in 2024 after inflation.
+- **Cash purchases: $3.00 per watt.** Loan-financed: $4.50, possibly from loan fees rolled into the price.
+- **Median system size: 7.7 kW**, with most between about 5 and 12 kW.
+- **Median panel efficiency: 21.3%.**
+- **Roof coverage:** panels typically covered 16% to 39% of the roof. The median was 22% on single-story homes and 31% on multi-story homes.
+
+From EIA, the average U.S. residential customer bought about 10,490 kWh in 2025.
+
+## Common mistakes
+
+- **Sizing from one month's bill.** Use all 12. Summer and winter bills can be far apart.
+- **Using daylight hours as sun hours.** A 16-hour June day in Seattle isn't 16 peak sun hours.
+- **Forgetting the rounding.** 16.6 panels is 17 panels.
+- **Ignoring shade.** The 23% default assumes none. Get a shade report before you sign.
+- **Counting on the 30% credit.** It ended for systems installed after 2025.
+- **Oversizing under net billing.** Extra midday power earns the export rate, not retail.

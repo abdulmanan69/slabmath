@@ -1,0 +1,164 @@
+export const meta = {
+  title: 'Concrete Cost per Yard Calculator: Delivered Price',
+  description:
+    'Free concrete cost per yard calculator. Enter yards and a quote to see delivered ready-mix cost with short-load, delivery and pump fees, and a bag comparison.',
+  h1: 'Concrete Cost per Yard Calculator',
+  subhead:
+    'See delivered ready-mix cost, per yard and total, with every fee broken out. It runs in your browser, so nothing leaves your device.',
+};
+
+export const faqs = [
+  {
+    q: 'How much does a yard of concrete cost in 2026?',
+    a: "LawnStarter's September 2026 guide puts most US ready-mix at $120 to $150 a cubic yard, with delivery inside 20 miles included. Metro ranges run from $115 to $140 in Miami up to $150 to $185 in New York City. Short-load, weekend and standby fees come on top, so compare delivered totals, not yard prices.",
+  },
+  {
+    q: 'What is a short-load fee for concrete?',
+    a: "It's a surcharge for ordering less than the plant's minimum, often a full 10-yard truck. LawnStarter reported about $43 a yard in September 2026, and Fixr listed $15 to $17 a yard in January 2025. Some plants bill per yard ordered, some per yard you're short, and some charge one flat fee. Ask which.",
+  },
+  {
+    q: 'How many cubic yards does a concrete truck hold?',
+    a: 'A full load is usually about 10 cubic yards, which is the figure both LawnStarter (2026) and Fixr (2025) use for full-load pricing. Plants run different trucks, so ask yours. If your pour is 12 yards, that means two trucks and two delivery charges, and the second truck has to arrive before the first load sets.',
+  },
+  {
+    q: 'Is it cheaper to buy bags or order ready-mix?',
+    a: "Past about a yard, ready-mix usually wins. A yard takes 45 bags of 80 lb mix, about $293 at $6.50 a bag, while 2026 ready-mix runs $120 to $150 a yard before fees. Under a yard, the short-load fee and delivery charge often make bags cheaper. Put your own quote in the calculator and compare.",
+  },
+  {
+    q: 'How much does a concrete pump cost?',
+    a: "Fixr's January 2025 guide lists a tow-behind pump at $150 to $200 an hour, plus $2 to $10 per cubic yard pumped. Get the pump company's total quote, with setup and travel. You need a pump when the truck can't get its chute within reach of the forms, such as a backyard behind a house with no side access.",
+  },
+  {
+    q: 'Does the price per yard include delivery?',
+    a: "Depends on the plant. LawnStarter's 2026 prices include delivery within 20 miles and add $9.75 a mile past that. Fixr's 2025 figures quote the yard price and delivery separately, at $55 to $65 per 10-yard load plus about $25 for fuel. Ask your plant to list every line on the quote before you compare.",
+  },
+  {
+    q: 'What happens if the concrete truck has to wait?',
+    a: 'You pay for it. Fixr (2025) says plants allow about 7 to 10 minutes of unloading per cubic yard, then bill waiting time at around $75 an hour. LawnStarter (2026) puts truck overtime near $70 an hour. Have forms, base, tools and helpers ready before the truck arrives, and have the chute path cleared.',
+  },
+  {
+    q: 'Should I order extra concrete?',
+    a: 'Yes. Order 5% to 10% over the exact volume, then round up to the next quarter yard. Running short means a second truck, a second delivery charge and likely a second short-load fee, while the first pour starts to set. Extra concrete is cheap by comparison. Keep a form ready for stepping stones to use the leftover.',
+  },
+];
+
+export const sources = [
+  { label: 'LawnStarter, concrete price per yard (updated September 24, 2026)', href: 'https://www.lawnstarter.com/blog/cost/concrete-price-per-yard/' },
+  { label: 'Fixr, concrete delivery cost (updated January 31, 2025)', href: 'https://www.fixr.com/costs/concrete-delivery' },
+  { label: 'QUIKRETE Concrete Mix No. 1101 data sheet: 0.60 cu ft per 80 lb bag, 4,000 psi at 28 days', href: 'https://www.quikrete.com/pdfs/data_sheet-concrete%20mix%201101.pdf' },
+  {
+    label: 'Residential Code of Ohio (IRC-based), Ohio Admin. Code 4101:8-4-01, Table 402.2, minimum concrete strength',
+    href: 'https://www.law.cornell.edu/regulations/ohio/Ohio-Admin-Code-4101-8-4-01',
+  },
+  {
+    label: 'Residential Code of Ohio (IRC-based), Ohio Admin. Code 4101:8-5-01, Section 506.1, 3.5 in minimum slab',
+    href: 'https://www.law.cornell.edu/regulations/ohio/Ohio-Admin-Code-4101-8-5-01',
+  },
+];
+
+## How to use this
+
+1. **Enter the yards you need, waste included.** The slab or footing calculator gives you that number.
+2. **Type in your plant's quote.** That's the price per yard, the short-load minimum and fee, and the delivery charge per truck. Ask how the short-load fee is billed, because plants do it three ways.
+3. **Add a pump if the truck can't reach.** The big number is your delivered total, fees and all.
+
+## The formula behind it
+
+1. **Order size.** Yards needed, rounded up to the next quarter yard.
+2. **Concrete.** Yards ordered times the price per yard.
+3. **Short-load fee.** Under the plant's minimum, add the fee. It's billed per yard ordered, per yard you're short, or as one flat charge.
+4. **Delivery.** Trucks times the per-truck fee. Trucks are yards divided by truck size, rounded up.
+5. **Total.** Add the pump, then divide by yards ordered.
+6. **Bag check.** Yards times 27 cubic feet, divided by 0.60 cubic feet per 80 lb bag, rounded up.
+
+Worked example: 4 yards at $135 is $540. That's under a 10-yard minimum, so a $43-a-yard short load adds $172. One truck adds $60. You pay $772 delivered, or $193 a yard. The same 4 yards in bags is 180 bags of 80 lb mix, $1,170 at $6.50 a bag.
+
+## What a yard costs in 2026
+
+| Metro area    | Price per cubic yard |
+| ------------- | -------------------: |
+| Miami         |            $115–$140 |
+| Houston       |            $118–$130 |
+| Phoenix       |            $120–$155 |
+| Chicago       |            $120–$160 |
+| Los Angeles   |            $125–$150 |
+| Seattle       |            $130–$180 |
+| Atlanta       |            $155–$170 |
+| New York City |            $150–$185 |
+
+These are LawnStarter's September 2026 ranges. Its national range is $120 to $150 a yard, with delivery inside 20 miles built in. Fixr's January 2025 guide splits it differently: $125 to $133 a yard for the concrete, then $55 to $65 per 10-yard load for delivery. That's why the calculator asks for a delivery fee. Set it to 0 if your quote already includes delivery.
+
+The yard price covers a standard mix. Higher strength, air entrainment, fiber, color and set accelerators all add to it, so have the plant price the exact mix you'll order. Then get the short-load rule, delivery charge and free unloading time in writing.
+
+<AdSlot variant="in-content" />
+
+## Short load vs bags: which one
+
+On a small pour, the real choice is a short load of ready-mix or a pile of 80 lb bags.
+
+**Short load: the good.** One truck, one consistent mix, placed in one session. With the fee, 4 yards at the defaults costs $772 delivered, against $1,170 in bags.
+
+**Short load: the bad.** The fee is a big share of a small order. At $43 a yard, it's $172 of that $772. If the plant bills per yard you're short instead, tiny orders get hit hardest: 2 yards against a 10-yard minimum is 8 short yards. The truck also needs a firm path, room to wash out, and a crew ready the minute it arrives.
+
+**Bags: the good.** No minimum, no fee, no truck on the lawn. You pour on your own schedule.
+
+**Bags: the bad.** A yard is 45 bags of 80 lb mix. That's 3,600 lb you lift at least twice. Hand-mixing a yard takes hours, and each batch sets on its own clock.
+
+**Check the minimum before you order 8 or 9 yards.** With a per-yard fee, padding the order can save money. At the defaults, 8 yards with the fee runs $1,484. A full 10 yards runs $1,410, with two spare yards.
+
+## What the defaults assume
+
+The defaults assume $135 a yard, near the middle of LawnStarter's 2026 range. The short load is $43 a yard on every yard ordered under a 10-yard minimum. Delivery is $60 per truck, inside Fixr's $55 to $65 range, with 10 yards per truck. There's no pump, and bags cost $6.50.
+
+Change them when your quote says something different:
+
+- **Delivery built into the yard price.** Set the truck fee to 0.
+- **Fee billed per short yard or flat.** Switch the dropdown.
+- **Smaller trucks or a lower minimum.** Enter your plant's numbers for both.
+- **Weekend, winter or long-distance delivery.** LawnStarter (2026) lists $8 a yard for weekends and holidays, $5 to $7 a yard in winter, and $9.75 a mile past the delivery radius. Add per-yard surcharges to the yard price and mileage to the truck fee.
+
+## Order size by job
+
+| Job                    | Size and depth   | Yards, no waste | Usual route             |
+| ---------------------- | ---------------- | --------------: | ----------------------- |
+| AC pad                 | 4 x 4 ft, 4 in   |            0.20 | Bags                    |
+| Patio                  | 10 x 10 ft, 4 in |            1.23 | Price both              |
+| Shed pad               | 12 x 12 ft, 4 in |            1.78 | Short load              |
+| Two-car garage floor   | 24 x 24 ft, 4 in |            7.11 | Short load, check pad   |
+| Driveway               | 20 x 30 ft, 5 in |            9.26 | Order the full truck    |
+| Shop slab              | 30 x 40 ft, 6 in |           22.22 | Three trucks, scheduled |
+
+These yards are exact. Add 5% to 10% before you price anything. The garage and driveway rows sit close to a 10-yard minimum, which is where padding the order can cost less than the fee. Past one truck, schedule the next arrival before the first one is empty, so you don't get a cold joint between loads.
+
+## Code rules for the mix you order
+
+Residential codes built on the IRC set a minimum 28-day strength by where the concrete goes. Ohio's version, Table 402.2 of its Residential Code as published in November 2026, reads like this:
+
+- **Foundations, basement walls and interior slabs** not exposed to weather: 2,500 psi.
+- **Porches, carport slabs, exterior steps and garage floors:** 2,500, 3,000 or 3,500 psi for negligible, moderate or severe weathering.
+- **Air entrainment:** where the table calls for it, total air content is 5% to 7%.
+
+The same code sets a 3.5-inch minimum for slab-on-ground floors. Your city or county adopts its own edition, so call the building department and order the mix it requires. For comparison, QUIKRETE's standard 80 lb concrete mix is rated 4,000 psi at 28 days on its data sheet.
+
+## Fees to know
+
+| Fee                       | Typical amount                         | Source and date        |
+| ------------------------- | -------------------------------------- | ---------------------- |
+| Weekend or holiday        | $8 per yard                            | LawnStarter, Sept 2026 |
+| Winter surcharge          | $5–$7 per yard                         | LawnStarter, Sept 2026 |
+| Past the delivery radius  | $9.75 per mile                         | LawnStarter, Sept 2026 |
+| Truck overtime            | About $70 per hour                     | LawnStarter, Sept 2026 |
+| Fuel                      | About $25                              | Fixr, Jan 2025         |
+| Waiting past free time    | About $75 per hour                     | Fixr, Jan 2025         |
+| Tow-behind pump           | $150–$200 per hour + $2–$10 per yard   | Fixr, Jan 2025         |
+
+Fixr says plants allow 7 to 10 minutes of unloading per yard before the waiting clock starts. Your local quote beats any national number.
+
+## Common mistakes
+
+- **Comparing yard prices, not delivered totals.** The cheapest yard price can carry the biggest short-load fee.
+- **Not asking how the short-load fee is billed.** Per yard, per short yard and flat can differ by hundreds on the same order.
+- **Ordering exact.** Short by a quarter yard means a second truck and a second fee.
+- **Ordering 8 or 9 yards without pricing 10.** Run both in the table.
+- **Making the truck wait.** Unfinished forms turn into hourly overtime.
+- **Forgetting access.** No firm path for the truck means paying for a pump.

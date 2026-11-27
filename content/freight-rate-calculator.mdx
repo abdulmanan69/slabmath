@@ -1,0 +1,163 @@
+export const meta = {
+  title: 'Freight Rate Calculator: Rate Per Mile and Load Profit',
+  description:
+    'Free freight rate calculator. Add deadhead, fuel surcharge, detention and stops to get revenue per loaded mile, per all-in mile and profit at your cost.',
+  h1: 'Freight Rate Calculator',
+  subhead:
+    'Get revenue per loaded mile, per all-in mile and profit on a load, deadhead included. It runs in your browser.',
+  dataYear: 2026,
+};
+
+export const faqs = [
+  {
+    q: 'How do you calculate a freight rate per mile?',
+    a: 'Add the linehaul, fuel surcharge and accessorials, then divide by loaded miles for the rate per loaded mile. Divide by loaded plus deadhead miles for the all-in rate. With this page’s defaults, $1,795 over 500 loaded miles is $3.59 a mile. Add 75 empty miles and it drops to $3.12 a mile.',
+  },
+  {
+    q: 'What is an all-in rate per mile?',
+    a: 'It’s everything the load pays divided by every mile you drive to do it, empty miles included. It is the honest number to hold against your cost per mile, because the truck burns fuel and wears tires whether it’s loaded or not. A broker’s per-mile number usually counts loaded miles only, so it always looks better.',
+  },
+  {
+    q: 'What is a good rate per mile for trucking?',
+    a: 'Any rate above your own cost per mile on all-in miles, with room for margin. Market averages swing week to week, and they don’t know your truck payment. Run your numbers in the cost per mile calculator first. Then put that number in here, and the profit line tells you whether the load is worth taking.',
+  },
+  {
+    q: 'How do I account for deadhead miles in a rate?',
+    a: 'Add them to the miles you pay for, not the miles you get paid for. Deadhead costs the same per mile as loaded miles. On the default load, 75 empty miles at $2.06 cost $154.50, which comes straight out of profit. When the deadhead is long, ask the broker to cover it or raise the rate.',
+  },
+  {
+    q: 'What accessorial charges can a truck driver bill?',
+    a: 'Whatever the rate confirmation lists. Common ones are detention, layover, extra stops, lumper reimbursement, driver assist, tarping and truck ordered not used. If it isn’t on the rate confirmation, getting paid for it turns into an argument. Ask for the free time, the hourly detention rate and the stop pay in writing before you dispatch.',
+  },
+  {
+    q: 'Should lumper fees count as revenue?',
+    a: 'No. A lumper fee is money you pay out and get back. It goes on the invoice, but it isn’t income you earned. This calculator adds it to the invoice total and leaves it out of revenue per mile and profit. Counting it as revenue makes the load look better than it is.',
+  },
+  {
+    q: 'How much should I charge for detention?',
+    a: 'What your rate confirmation says, and get it agreed before you load. This calculator uses $50 an hour after free time as an example, not a standard. In 2026, the 14-hour duty window keeps running while you sit at the dock. Detention pay has to cover the miles you can’t drive that day, so price it from your cost per mile.',
+  },
+  {
+    q: 'Can I see what the broker was paid for my load?',
+    a: 'You can ask. Under 49 CFR 371.3, brokers keep a record of each transaction for 3 years. It shows their compensation and the freight charges they collected. Each party to the transaction has the right to review that record. Put the request in writing. Knowing the broker’s margin is leverage when you price the next load on that lane.',
+  },
+];
+
+export const sources = [
+  {
+    label: '49 CFR 371.3, records to be kept by brokers: contents, 3-year retention, right to review',
+    href: 'https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-371/subpart-A/section-371.3',
+  },
+  {
+    label: '49 CFR 395.3, maximum driving time for property-carrying vehicles',
+    href: 'https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-395/section-395.3',
+  },
+  {
+    label: '49 CFR 376.12, lease requirements for owner-operators',
+    href: 'https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-376/subpart-B/section-376.12',
+  },
+  {
+    label: 'U.S. Energy Information Administration, Weekly U.S. No 2 Diesel Retail Prices, week of Nov 23, 2026: $5.695 per gallon',
+    href: 'https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EMD_EPD2D_PTE_NUS_DPG&f=W',
+  },
+];
+
+## How to use this
+
+1. **Enter loaded miles and deadhead.** Count the empty run to the shipper and any empty miles after delivery you won’t get paid for.
+2. **Enter the rate.** Use a rate per loaded mile or a flat rate, plus fuel surcharge, stops and detention from the rate confirmation.
+3. **Enter your cost per mile.** The big number is what you keep. Counter or pass if it’s red.
+
+## The formula behind it
+
+1. **Linehaul.** Rate per loaded mile times loaded miles, or the flat rate.
+2. **Fuel.** Surcharge per mile times loaded miles.
+3. **Accessorials.** Extra stops times stop pay, plus detention hours times the hourly rate.
+4. **Revenue.** Linehaul plus fuel plus accessorials. Reimbursements stay out.
+5. **Per mile.** Revenue divided by loaded miles, then by loaded plus deadhead miles.
+6. **Profit.** Revenue minus your cost per mile times all miles.
+
+Worked example with the defaults: 500 loaded miles at $2.50 is $1,250. Fuel at $0.74 a mile adds $370. One extra stop at $75 and 2 hours of detention at $50 add $175. Revenue is $1,795, or $3.59 a loaded mile. With 75 deadhead miles, that’s 575 miles and $3.12 all-in. At $2.06 a mile, the run costs $1,184.50. You keep $610.50.
+
+## How deadhead eats the rate
+
+Same load, same $1,795 of revenue, same $2.06 cost per mile. The only thing that changes is how far you drive empty to get it.
+
+| Deadhead miles | Share empty | Revenue per all-in mile | Cost to run | Profit  |
+| -------------- | ----------: | ----------------------: | ----------: | ------: |
+| 0              |        0.0% |                   $3.59 |   $1,030.00 | $765.00 |
+| 25             |        4.8% |                   $3.42 |   $1,081.50 | $713.50 |
+| 75             |       13.0% |                   $3.12 |   $1,184.50 | $610.50 |
+| 150            |       23.1% |                   $2.76 |   $1,339.00 | $456.00 |
+| 250            |       33.3% |                   $2.39 |   $1,545.00 | $250.00 |
+
+Every 100 empty miles costs $206 at $2.06 a mile, and none of it shows up in the broker’s per-mile number. A load 250 miles away has to pay a lot more than one across town to come out even. When you compare two offers, compare them all-in. Also check where the load drops. A load that ends in a dead market means more deadhead tomorrow.
+
+<AdSlot variant="in-content" />
+
+## Short haul vs long haul: which one
+
+The rate per mile looks best on short hauls and the miles look best on long hauls. Neither number tells the whole story.
+
+**Short haul: the good.** Higher rates per loaded mile, more home time and less exposure to a diesel spike mid-trip. Regional freight lets you build a lane you know.
+
+**Short haul: the bad.** More of your day goes to docks, check-in lines and finding the next load. Deadhead is a bigger share of a short run. Detention hurts more because it eats a bigger slice of the 14-hour window.
+
+**Long haul: the good.** More driving hours per dispatch, fewer docks and an all-in rate closer to the loaded rate. One good long load can carry a week.
+
+**Long haul: the bad.** Lower rate per mile, more days away and more fuel bought at whatever the road charges. The backhaul out of a weak market can wipe out the profit from the trip in.
+
+Compare them by profit per day, not just per mile. Run each load here, then divide the profit by the days it ties up the truck, deadhead and reload time included.
+
+## What the defaults assume
+
+The defaults are one 500-mile load with 75 miles of deadhead. The fuel surcharge is $0.74 a mile, from EIA diesel for the week of November 23, 2026 on a $1.25 base at 6 MPG. Stop pay, detention and the $2.06 cost per mile are examples.
+
+**Change the cost per mile** to your own number from the cost per mile calculator. It should include your pay, so profit means money above your pay.
+
+**Set fuel to 0** when the offer is all-in. The rate already holds the fuel.
+
+**Add factoring.** If you factor, subtract the fee from revenue or raise your cost per mile to cover it.
+
+**Count the empty miles after delivery** if the drop is in a weak market. That deadhead belongs to this load.
+
+## Accessorials by situation
+
+| Accessorial          | What it pays for                         | Get this in writing                 |
+| -------------------- | ---------------------------------------- | ----------------------------------- |
+| Detention            | Waiting past free time at a dock         | Free hours, hourly rate, start time |
+| Layover              | A full day held over for a load          | Daily rate                          |
+| Extra stop           | Each pickup or drop after the first      | Pay per stop                        |
+| Lumper               | Paying a crew to unload                  | Who pays, receipt process           |
+| Truck ordered not used | A cancelled load after you’re dispatched | Flat amount                       |
+| Tarping              | Covering a flatbed load                  | Pay per load                        |
+
+Accessorials are where good loads turn bad and bad loads get saved. None of them are owed unless the rate confirmation lists them. Ask for the free time and the detention rate before you accept. Then document check-in and check-out times every stop, so the bill holds up.
+
+## Rules and requirements in 2026
+
+**Hours of service.** Under 49 CFR 395.3, you get 11 hours of driving inside a 14-hour window that starts when you come on duty after 10 hours off. That window is clock time, so it keeps running at the dock. Three hours of detention can be three hours you can’t drive that day.
+
+**Broker records.** Under 49 CFR 371.3, brokers keep a record of every transaction for 3 years. It includes their compensation, any freight charges they collected and the date they paid the carrier. Each party to the transaction has the right to review it. Use that before you renegotiate a lane.
+
+**Leased owner-operators.** 49 CFR 376.12 requires your lease to state your pay clearly. If you’re paid a percent of gross revenue, the carrier must give you the rated freight bill, and every chargeback must be listed in the lease.
+
+## Numbers to know
+
+- **Diesel:** $5.695 a gallon, the EIA U.S. average for the week of November 23, 2026.
+- **Fuel surcharge at that price:** $0.741 a mile on a $1.25 base at 6 MPG.
+- **Driving limits:** 11 hours of driving inside a 14-hour window after 10 hours off.
+- **Broker records:** kept 3 years under 49 CFR 371.3.
+- **Deadhead cost:** $206 per 100 empty miles at $2.06 a mile.
+- **The default load:** $3.59 a loaded mile, $3.12 all-in, $610.50 profit.
+
+Rates and diesel move every week, and the market average is not your number. Your cost per mile is the only figure that tells you whether to take a load.
+
+## Common mistakes
+
+- **Comparing loaded-mile rates.** Two offers only compare on all-in miles.
+- **Counting the lumper as revenue.** It’s a pass-through.
+- **Taking an all-in rate and adding fuel again.** Set the surcharge to 0 when fuel is inside the rate.
+- **Accepting without detention terms.** No free time on paper means no detention pay.
+- **Ignoring the reload market.** Where the load drops decides tomorrow’s deadhead.
+- **Using a cost per mile without your pay in it.** The profit line will lie to you.

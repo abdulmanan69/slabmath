@@ -1,0 +1,155 @@
+export const meta = {
+  title: 'Umbrella Insurance Calculator: How Much Coverage to Buy',
+  description:
+    'Free umbrella insurance calculator. Size coverage to your net worth, future pay and risks like a pool, teen driver or rental, rounded up to the next $1 million.',
+  h1: 'Umbrella Insurance Calculator',
+  subhead:
+    'Size an umbrella policy to your assets, future pay and household risks, in $1 million steps. It runs in your browser.',
+  dataYear: 2026,
+};
+
+export const faqs = [
+  {
+    q: "How much umbrella insurance do I need?",
+    a: "Enough to cover what a lawsuit could take: your net worth, plus the share of future pay a creditor could garnish, plus a cushion for big risks like a pool or a teen driver. Round up to the next $1 million, because that's how most umbrella policies are sold. With this calculator's defaults, that's a $2,000,000 policy.",
+  },
+  {
+    q: "What does umbrella insurance cover?",
+    a: "It pays liability claims and legal defense costs above the limits of your home, auto and boat policies. The Massachusetts Division of Insurance notes it can also cover claims those policies exclude, such as libel or slander. The NAIC lists bodily injury, property damage and personal injury claims you're held responsible for. It pays only after the underlying policy's limit is used up.",
+  },
+  {
+    q: "What doesn't umbrella insurance cover?",
+    a: "Your own losses. The NAIC says umbrella policies won't pay for damage to your own home or vehicle, and they exclude punitive damages, such as those from a drunk-driving crash. If you work from home or run a side business, check the business exclusion. Read the exclusions page of your quote, because broader coverage can come with its own deductible.",
+  },
+  {
+    q: "What underlying limits do I need for an umbrella policy?",
+    a: "Whatever your umbrella insurer requires. There's no universal figure. Each insurer sets minimum liability limits on your auto and home policies, and they're on the quote. If you let an underlying limit fall short, the Massachusetts Division of Insurance says the umbrella treats the missing amount as a deductible you pay yourself. Enter your insurer's figures in the calculator.",
+  },
+  {
+    q: "Do I need umbrella insurance with a teen driver?",
+    a: "It's one of the strongest reasons to buy one. The Massachusetts Division of Insurance names inexperienced drivers in the home as a reason to consider an umbrella, along with pools, rental property and boats. A serious crash can produce a judgment far above a typical auto limit. The calculator adds a cushion for each risk like this in your household.",
+  },
+  {
+    q: "Can a lawsuit judgment take my future wages?",
+    a: "Yes, within limits. In 2026, federal law caps ordinary wage garnishment at the lesser of 25% of disposable earnings or the amount above 30 times the federal minimum wage, per the U.S. Department of Labor. If your state's law allows less to be taken, the lower amount applies. That's why the calculator counts 25% of your income for the years you choose.",
+  },
+  {
+    q: "Is umbrella insurance required by law?",
+    a: "No. The Massachusetts Division of Insurance says there aren't requirements about who needs one. It's optional coverage you buy to protect assets and income. Some situations make it close to essential, such as a high net worth, rental property or a teen driver, but no state law forces you to carry an umbrella policy.",
+  },
+  {
+    q: "Should I raise my auto limits or buy an umbrella?",
+    a: "Usually both, in that order. Most umbrella insurers require higher auto and home limits before they'll write the policy. The Massachusetts Division of Insurance notes that higher underlying limits lower the umbrella premium, but raising them can cost more than the umbrella savings. Get quotes for both pieces together and compare the total, not each line alone.",
+  },
+];
+
+export const sources = [
+  { label: 'Massachusetts Division of Insurance: personal umbrella and excess liability insurance', href: 'https://www.mass.gov/info-details/personal-umbrella-and-excess-liability-insurance' },
+  { label: 'U.S. Department of Labor, Fact Sheet #30: federal wage garnishment law (CCPA Title III)', href: 'https://www.dol.gov/agencies/whd/fact-sheets/30-cppa' },
+  { label: 'NAIC: what is an umbrella policy', href: 'https://content.naic.org/article/whats-umbrella-policy' },
+];
+
+## How to use this
+
+1. **Enter your net worth and income.** Net worth is everything you own, minus what you owe. Use gross income.
+2. **Answer the risk questions.** Each yes adds a cushion to your exposure.
+3. **Enter your liability limits and what the umbrella insurer requires.** The big number is the umbrella to quote. The notes flag any home or auto limit you need to raise first.
+
+## The formula behind it
+
+1. **Assets at risk.** Your net worth.
+2. **Future pay at risk.** Income times 25% times the years a judgment could follow you. 25% is the federal cap on ordinary wage garnishment.
+3. **Risk cushion.** Each yes times the cushion per risk, $500,000 by default.
+4. **Policy size.** Total exposure, rounded up to the next $1,000,000, with $1,000,000 as the floor.
+
+Worked example with the defaults: $600,000 net worth. $100,000 income × 25% × 10 years adds $250,000. A teen driver and a dog add 2 × $500,000. Total exposure is $1,850,000, so the suggestion is a $2,000,000 umbrella. Your $100,000 home liability limit sits under the insurer's $300,000 requirement, so raise it first.
+
+## Suggested umbrella by net worth and risk
+
+| Net worth | No risk factors | 1 risk factor | 2 risk factors | 3 risk factors |
+| ---: | ---: | ---: | ---: | ---: |
+| $250,000 | $1M | $1M | $2M | $2M |
+| $500,000 | $1M | $2M | $2M | $3M |
+| $1,000,000 | $2M | $2M | $3M | $3M |
+| $2,000,000 | $3M | $3M | $4M | $4M |
+| $4,000,000 | $5M | $5M | $6M | $6M |
+
+Every row assumes $100,000 of income, 10 years of future pay at risk, and a $500,000 cushion per risk factor.
+
+The Massachusetts Division of Insurance says most personal umbrella policies are sold in million-dollar increments. That's why the steps are coarse. Going from $1.1 million of exposure to $2 million of coverage costs one more increment, not a fraction of one.
+
+Notice where the jumps land. A household with $500,000 of net worth and one risk factor already needs $2 million. Assets alone understate the risk, because a judgment can also reach future paychecks.
+
+The umbrella sits on top of your home and auto limits. On an auto claim, your real protection is the auto limit plus the umbrella. The calculator shows that total so you can see the full stack.
+
+<AdSlot variant="in-content" />
+
+## Umbrella vs higher underlying limits: which one
+
+Most people end up with both, but it helps to know what each piece does.
+
+**Umbrella: the good.** One policy adds a large layer over home, auto and boat at once. It pays legal defense costs. It can also cover claims your home policy excludes, like libel or slander, which basic home policies leave out.
+
+**Umbrella: the bad.** It requires you to carry the insurer's minimum underlying limits, which may raise your auto and home premiums. It won't pay for damage to your own property. The NAIC says punitive damages are excluded.
+
+**Higher underlying limits: the good.** They pay first, on the policy you already have, with no extra policy to manage. The Massachusetts Division of Insurance notes that higher underlying limits lower the umbrella premium.
+
+**Higher underlying limits: the bad.** They top out far lower than an umbrella, and each policy covers only its own kind of claim. The same regulator warns the cost of raising underlying limits can exceed the umbrella savings.
+
+Price the whole stack: raised limits plus the umbrella, from the same insurer and from one competitor.
+
+## What the calculator assumes
+
+**All of your net worth is reachable.** State law may shield some assets, such as certain retirement accounts or home equity. An attorney in your state can tell you which.
+
+**25% of income per year.** That's the federal garnishment cap. Your state can set a lower one.
+
+**The years are your call.** Ten is a placeholder for how long a judgment could follow you.
+
+**$500,000 per risk factor is a rule of thumb**, not an insurer figure. Raise it for a pool with a diving board or several teen drivers.
+
+**Required underlying limits come from your quote.** Every insurer sets its own.
+
+## What raises your number
+
+| Situation | Why it adds exposure |
+| --- | --- |
+| Pool, hot tub or trampoline | Guest injuries on your property |
+| Teen or new driver | A serious crash can exceed auto limits |
+| Rental property | Tenant and visitor injury claims |
+| Dog | A bite is a liability claim against you |
+| Boat or watercraft | Guests aboard; it needs its own underlying policy |
+| High income | More future pay a judgment can reach |
+
+The Massachusetts Division of Insurance names rental property, pools, inexperienced drivers and boats with guests as reasons to consider an umbrella. Dogs aren't on that list, but a bite is a liability claim like any other, so the calculator counts one. Answer the application's dog questions accurately. If you own a boat or rental property, expect the insurer to require that policy as underlying coverage as well.
+
+## Rules that apply in 2026
+
+**No law requires an umbrella.** The Massachusetts Division of Insurance says there aren't any requirements about who may need one.
+
+**Underlying insurance is mandatory for the umbrella.** Your auto, home, watercraft or off-road vehicle policies are listed on the umbrella's declarations page. The umbrella responds only after those primary limits are used up.
+
+**Shortfalls become your deductible.** If you drop or reduce a required underlying policy, the umbrella treats the missing limit as a deductible.
+
+**Wages are partly protected.** Federal law caps ordinary garnishment at 25% of disposable earnings, or less if your earnings are low. When state law allows less, the lower amount wins. Child support, tax debts and some bankruptcy orders follow different rules.
+
+This is an estimate, not legal advice.
+
+## Numbers to know
+
+These figures come from a state insurance regulator and the U.S. Department of Labor, checked for 2026. Premiums aren't listed because they vary too much by insurer, state and household to quote one number. Get two quotes.
+
+- **$1,000,000:** the increment most personal umbrella policies are sold in.
+- **$100,000 per claim:** where basic home policies usually cap personal liability, per the Massachusetts Division of Insurance.
+- **25%:** the federal cap on ordinary wage garnishment.
+- **30 times the federal minimum wage:** weekly disposable earnings at or below this can't be garnished for ordinary debts.
+- **$500,000:** this calculator's default cushion per risk factor.
+
+## Common mistakes
+
+- **Sizing to assets only.** Future pay is exposed too.
+- **Letting an underlying policy lapse.** The gap becomes your deductible.
+- **Forgetting a rental or boat.** Each needs underlying coverage the umbrella recognizes.
+- **Assuming it covers your business.** Check the exclusions. Business liability may need its own policy.
+- **Buying the minimum with big risks at home.** A pool or teen driver justifies more.
+- **Comparing umbrella premiums alone.** Price the raised underlying limits too.

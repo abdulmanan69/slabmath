@@ -3,7 +3,8 @@ export const meta = {
   description:
     'Free tile calculator. Enter the floor or wall size, tile size and box coverage to get the tiles and boxes to buy, with 5, 10 or 15% waste added for cuts.',
   h1: 'Tile Calculator',
-  subhead: 'Tiles and boxes for a floor or wall, with waste for cuts. Enter the area, the tile size and the square feet per box.',
+  subhead:
+    'Tiles and boxes for a floor or wall, with waste for cuts. Enter the area, tile size and box coverage. Runs in your browser.',
 };
 
 export const faqs = [
@@ -19,17 +20,144 @@ export const faqs = [
     q: 'Should I keep extra tile after the job?',
     a: 'Yes, keep at least a few tiles, and a full box if you can. Tile color varies between production lots, and the exact tile may be discontinued in a few years. When one cracks, a matching spare turns a messy repair into a 20-minute fix. Write the room and lot number on the box.',
   },
+  {
+    q: 'How do I figure how many boxes of tile to buy?',
+    a: 'Multiply the area by your waste factor, then divide by the square feet printed on the box and round up. A 10 x 10 floor at 10% waste needs 110 square feet. With 10 square feet per box, buy 11 boxes. With 15.5 square feet per box, buy 8. Always use the box label, not the tile count.',
+  },
+  {
+    q: 'What slip rating do I need for a bathroom floor tile?',
+    a: 'Look for the DCOF number. ANSI A137.1 calls for a wet DCOF of 0.42 or higher on tile sold for level interior floors that get walked on wet, like bathrooms and entries. The test method is ANSI A326.3. A higher number grips better. Smaller tiles with more grout lines also add traction underfoot.',
+  },
+  {
+    q: 'Can I tile over regular drywall in a shower?',
+    a: 'No. The 2021 IRC, in Section R702.4.2, requires an approved backer behind wall tile in tub and shower areas. The list includes cement backer board, fiber-cement board, and glass-mat or fiber-reinforced gypsum backer panels, installed to the maker’s instructions. Plain drywall softens when water gets behind the grout, and the tile lets go.',
+  },
+  {
+    q: 'How do I calculate tile for a wall?',
+    a: 'Use the wall width as the length and the tiled height as the width. For a backsplash 10 feet long and 18 inches tall, enter 10 and 1.5. Run each wall on its own if heights differ, then add the boxes. Subtract big openings like windows, but leave small outlets in.',
+  },
+  {
+    q: 'Do I tile under cabinets, toilets and tubs?',
+    a: 'Tile goes under a toilet, so count that area. Base cabinets and built-in tubs usually sit on the subfloor with tile run up to them, so you can measure around them. Freestanding tubs and furniture-style vanities need tile under them. If you might move a cabinet later, tile the whole floor.',
+  },
 ];
 
-## How it works
+export const sources = [
+  { label: 'Daltile, DCOF and slip resistance: ANSI A137.1 wet DCOF of 0.42, ANSI A326.3 test', href: 'https://daltile.com/DCOF' },
+  {
+    label: 'Jaspector, IRC 2021 R702.4.2 backers for tile in tub and shower areas',
+    href: 'https://www.jaspector.com/codes/irc-2021/ch07-wall-covering/shower-tile-backer-board-code/',
+  },
+];
 
-The calculator multiplies length by width, adds your waste factor, and divides by the face size of one tile, rounding up. It does the same with the square feet printed on the box to get a box count.
+## How to use this
 
-Grout joints aren't subtracted. They're thin, so ignoring them makes the count run a little high, which is the safe direction. For a wall, use the wall's width as length and its height as width, and run each wall separately if they differ.
+1. **Enter the floor length and width in feet.** For a wall, enter the width and the tiled height instead.
+2. **Enter the tile size in inches and pick a waste factor.** Use 10% for a standard straight lay and 15% for diagonal or herringbone.
+3. **Enter the square feet per box from the label.** The big number is boxes to buy. The tile count sits below it.
 
-## Tips
+## The formula behind it
 
-- **Check the lot number.** Every box you buy should share it, or shades can differ across the floor.
-- **Measure every room on its own.** Closets and hallways eat cuts. Add them up instead of using one big rectangle.
-- **Dry-lay a row.** Lay tiles out without thinset before you start to find where the cut pieces land.
-- **Buy thinset and grout to match.** The bag tells you the coverage per bag at your trowel size.
+Tile is sold by the box but laid by the piece.
+
+1. **Area.** Length times width, in square feet.
+2. **Waste.** Multiply by 1.10 for 10%.
+3. **Tiles.** Divide by one tile's face size in square feet, which is length times width in inches divided by 144. Round up.
+4. **Boxes.** Divide the same square feet by the coverage printed on the box and round up.
+
+Worked example with the defaults: a 10 x 10 floor is 100 square feet. Add 10% and you're at 110 square feet. A 12 x 12 tile is exactly 1 square foot, so that's 110 tiles. At 10 square feet per box, buy 11 boxes.
+
+The box count is the one to shop by. Boxes hold a set number of tiles, and the square feet printed on the label already accounts for the tile's real size.
+
+## Tiles per 100 square feet
+
+| Tile size     | Per sq ft | With 5% | With 10% | With 15% |
+| ------------- | --------: | ------: | -------: | -------: |
+| 3 x 6 in      |      8.00 |     840 |      880 |      920 |
+| 4 x 4 in      |      9.00 |     945 |      990 |    1,035 |
+| 6 x 24 in     |      1.00 |     105 |      110 |      115 |
+| 12 x 12 in    |      1.00 |     105 |      110 |      115 |
+| 18 x 18 in    |      0.44 |      47 |       49 |       52 |
+| 12 x 24 in    |      0.50 |      53 |       55 |       58 |
+| 24 x 24 in    |      0.25 |      27 |       28 |       29 |
+
+Sizes are nominal. If the real size differs, trust the coverage printed on the box over the name on the tile.
+
+Mosaics and small tiles come on sheets, and you'll buy by the sheet or box, not the piece. The piece count still tells you how much setting work is ahead. A 100 square foot floor in 3 x 6 tile is nearly 900 pieces.
+
+Big tiles cut the count but not the waste. A cut 24 x 24 leaves a big offcut that often won't fit anywhere else. That's why large-format tile leans toward the high end of the waste range.
+
+<AdSlot variant="in-content" />
+
+## Straight lay vs diagonal or herringbone: which one
+
+The pattern changes the look and the order.
+
+**Straight lay: the good.** Tiles run parallel to the walls, so most cuts land in one row along each edge. It's the fastest layout, it uses the least tile, and 10% waste covers most rooms. In a big, open room with few obstacles, 5% can be enough.
+
+**Straight lay: the bad.** It shows every flaw in the room. A wall that's out of square leaves a tapered cut row you can't hide. Long grout lines also make uneven floors and lippage easier to spot.
+
+**Diagonal or herringbone: the good.** Angled lines hide out-of-square walls, because no grout line runs parallel to them. Herringbone, in particular, makes a plain plank tile look custom. Both draw the eye along the room.
+
+**Diagonal or herringbone: the bad.** Every edge piece is an angled cut, and the offcuts rarely fit anywhere else. Plan on 15% waste. Layout takes longer, setting takes longer, and you'll want a wet saw instead of a snap cutter. A first-timer should practice on a dry layout before mixing thinset.
+
+Pick straight for speed and the least tile. Pick diagonal or herringbone when the walls are out of square or the floor is the room's main feature.
+
+## What the defaults assume
+
+**Grout joints aren't subtracted.** They're thin, so the count runs a little high, which is the safe side.
+
+**10% waste.** That's the standard for a straight lay in a normal room. Bathrooms with a toilet, tub and vanity have more cuts, so use 10 to 15%.
+
+**The box label is right.** The default is 10 square feet per box. Many boxes hold more, so read yours. It changes the box count far more than the tile count.
+
+**One rectangle.** For an L-shaped room or a room with a closet, run each rectangle and add the boxes. Closets and hallways eat cuts.
+
+**One surface.** Floors and walls run separately. Add a box for each wall if heights or tiles differ.
+
+## Waste by job
+
+| Job                                  | Waste |
+| ------------------------------------ | ----: |
+| Big, open room, straight lay         |    5% |
+| Standard room, straight lay          |   10% |
+| Bathroom floor with fixtures         |   10% |
+| Diagonal or herringbone              |   15% |
+| Large-format tile, 24 in or bigger   |   15% |
+| Shower walls with a niche            |   15% |
+
+The more obstacles and angles, the more you cut. A toilet flange, a vanity and a tub edge each turn full tiles into scrap.
+
+When two rows of the table apply, take the higher waste. A diagonal floor in a small bathroom is a 15% job. Whatever you pick, buy every box from the same lot.
+
+## Standards and code rules
+
+**Slip resistance.** ANSI A137.1 calls for a wet DCOF of 0.42 or higher on tile recommended for level interior floors that get walked on wet. The test is ANSI A326.3. Check the spec sheet for bathroom, kitchen and entry floors.
+
+**Shower walls.** The 2021 IRC, in Section R702.4.2, requires an approved backer behind wall tile in tub and shower areas, installed to the maker's instructions. The list includes cement backer board, fiber-cement board, and glass-mat or fiber-reinforced gypsum backer panels. Plain drywall isn't on it.
+
+**Local amendments.** Some states and cities add their own shower and bathroom rules. California, for example, sets its own wall-finish height in showers. Ask your building department before you hang board.
+
+## Numbers to know
+
+| Item                                | Number           |
+| ----------------------------------- | ---------------- |
+| 12 x 12 tile                        | 1 sq ft          |
+| Tiles per sq ft                     | 144 ÷ face sq in |
+| Default box coverage                | 10 sq ft         |
+| Minimum wet DCOF, level wet floors  | 0.42             |
+| Standard waste, straight lay        | 10%              |
+| Spare to keep after the job         | 1 box            |
+
+The DCOF figure is from ANSI A137.1 as summarized by Daltile. The rest follows from the math and from the calculator's defaults.
+
+Tile prices run from cheap ceramic to costly stone, and setting materials add to it. Price thinset, grout and backer board along with the tile, and check their coverage per bag at your trowel size.
+
+## Common mistakes
+
+- **Mixing lot numbers.** Shades shift between lots. Check every box.
+- **Ordering exact.** Breakage and bad cuts will put you short mid-job.
+- **Skipping the dry layout.** Lay a row first to see where the cut pieces land.
+- **Tiling over drywall in a shower.** Use an approved backer.
+- **Picking floor tile by looks alone.** Check the DCOF for wet areas.
+- **Tossing the spares.** Keep a labeled box for repairs.

@@ -3,7 +3,8 @@ export const meta = {
   description:
     'Free drywall calculator. Enter room length, width and wall height to get the number of 4x8, 4x10 or 4x12 drywall sheets you need for walls and the ceiling.',
   h1: 'Drywall Calculator',
-  subhead: 'Sheets of drywall for walls and a ceiling, in 4x8, 4x10 or 4x12. Enter the room size and wall height.',
+  subhead:
+    'Sheets of drywall for walls and a ceiling, in 4x8, 4x10 or 4x12, waste included. The math runs in your browser.',
 };
 
 export const faqs = [
@@ -19,17 +20,146 @@ export const faqs = [
     q: 'Do you subtract doors and windows when estimating drywall?',
     a: 'Most pros do not, and neither does this calculator. Sheets get hung right over openings and cut out afterward, so the cutouts become scrap. Leaving openings in covers your waste on a typical room. Subtract only very large openings, like a wide patio door or a picture window, and leave the waste factor at 10%.',
   },
+  {
+    q: 'How many sheets of drywall do I need for a ceiling?',
+    a: 'Measure the floor. A 12 x 12 ceiling is 144 square feet. Add 10% and divide by 32, and you need 5 sheets of 4 x 8. With 4 x 12 sheets it takes 4, with fewer butt joints overhead. Pick the walls-only option and figure the ceiling on its own if it gets a different board.',
+  },
+  {
+    q: 'What thickness of drywall should I use?',
+    a: 'Half-inch is the standard for walls. Ceilings on framing 24 inches apart want sag-resistant 1/2-inch ceiling board or 5/8-inch, so they stay flat. A garage ceiling under a bedroom or other habitable room needs 5/8-inch Type X under the 2021 IRC. Thinner 1/4 and 3/8-inch board is for curves and re-covering old walls.',
+  },
+  {
+    q: 'What drywall goes between a garage and a house?',
+    a: 'The 2021 IRC, in Table R302.6, calls for at least 1/2-inch gypsum board on the garage side of walls shared with the house and attic. If there is a habitable room above the garage, the garage ceiling needs at least 5/8-inch Type X. The framing that holds up that ceiling needs at least 1/2-inch board too.',
+  },
+  {
+    q: 'How far apart should drywall screws be?',
+    a: 'For 1/2-inch board on walls, the 2021 IRC fastening table puts 1 1/4-inch Type W screws 16 inches apart on framing 16 inches on center, and 12 inches apart on framing 24 inches on center. A 5/8-inch Type X garage ceiling under living space takes screws or nails every 6 inches. Follow your board maker if it asks for tighter spacing.',
+  },
+  {
+    q: 'Should drywall be hung horizontally or vertically?',
+    a: 'Horizontally on most walls. Long sheets across the studs mean fewer seams, and the main seam lands at a comfortable height to tape. On a wall 8 feet tall, two 4-foot rows cover it exactly. Hang the ceiling first, so the wall sheets help hold up its edges. Tall walls sometimes go vertical to avoid a third row.',
+  },
 ];
 
-## How it works
+export const sources = [
+  {
+    label: 'MyBuildingPermit.com, Construction Tip Sheet 06, Residential Garage Separation (2021 IRC with Washington amendments, March 2024): Table R302.6, R702.3.5 fastening, R302.5.1 doors',
+    href: 'https://Mybuildingpermit.com/sites/default/files/TS_06_Residential_Garage_Separation_2021_IRC_Final_0.pdf',
+  },
+  {
+    label: 'Jaspector, IRC 2021 R702.4.2 backers for tile in tub and shower areas',
+    href: 'https://www.jaspector.com/codes/irc-2021/ch07-wall-covering/shower-tile-backer-board-code/',
+  },
+];
 
-Wall area is the room's perimeter times the wall height. Add the ceiling if you're covering it. The calculator adds your waste factor and divides by the sheet size you picked, rounding up to whole sheets.
+## How to use this
 
-Openings aren't subtracted. That's on purpose. Drywall goes up in full sheets and gets cut out around doors and windows, so the cutouts cover most of your scrap.
+1. **Enter the room length, width and wall height in feet.** Measure the floor, then the wall from floor to ceiling.
+2. **Choose whether to include the ceiling.** Pick walls only if the ceiling gets a different board or stays as is.
+3. **Pick the sheet size and waste factor.** Leave 10% for a normal room. The big number is sheets to buy. Wall and ceiling square feet sit below it.
 
-## Tips
+## The formula behind it
 
-- **Ceiling first, then walls.** The wall sheets hold up the ceiling edges.
-- **Hang sheets horizontally on walls.** It cuts down on seams and puts them at a comfortable height to tape.
-- **Use 1/2 inch on walls and 5/8 on ceilings** if your joists are 24 inches apart, so the ceiling doesn't sag.
-- **Use moisture-resistant board** in bathrooms and cement board behind tile in wet areas.
+Drywall is sold by the sheet, so the math ends in whole sheets.
+
+1. **Walls.** Two times length plus width, times wall height.
+2. **Ceiling.** If included, length times width.
+3. **Total.** Walls plus ceiling. Openings stay in on purpose.
+4. **Waste.** Multiply by 1.10 for 10%.
+5. **Sheets.** Divide by the sheet's square feet, 32 for 4 x 8, 40 for 4 x 10 or 48 for 4 x 12, and round up.
+
+Worked example with the defaults: a 12 x 12 room with 8-foot walls has 384 square feet of wall and a 144 square foot ceiling, 528 total. Add 10% and it's 580.8 square feet. Divided by 32, that's 18.15, so buy 19 sheets of 4 x 8.
+
+## Sheets by room size
+
+| Room (8 ft walls, with ceiling) | 4 x 8 | 4 x 10 | 4 x 12 | Walls only, 4 x 8 |
+| ------------------------------- | ----: | -----: | -----: | ----------------: |
+| 10 x 10 ft                      |    15 |     12 |     10 |                11 |
+| 12 x 12 ft                      |    19 |     15 |     13 |                14 |
+| 12 x 14 ft                      |    21 |     17 |     14 |                15 |
+| 14 x 16 ft                      |    25 |     20 |     17 |                17 |
+| 16 x 20 ft                      |    31 |     25 |     21 |                20 |
+
+Every row includes 10% waste and leaves openings in. The ceiling is a quarter to a third of the board in these rooms, so don't forget it when you price the job.
+
+Sheet size changes the count more than you'd guess. In a 12 x 12 room, 4 x 12 sheets cut the count from 19 to 13. That's 6 fewer sheets to carry and fewer joints to tape. It doesn't save board, though. The square footage is the same, and longer sheets just come in fewer pieces.
+
+Wall height moves it too. The same 12 x 12 room with 9-foot walls takes 20 sheets of 4 x 8, and with 10-foot walls, 22.
+
+<AdSlot variant="in-content" />
+
+## 4x8 vs 4x12 sheets: which one
+
+The square feet don't change. The labor does.
+
+**4 x 8: the good.** One person can carry, lift and hang a 4 x 8 sheet. It fits in most vehicles, up stairs and through doors. Small rooms, closets and bathrooms have short walls, where long sheets just get cut down anyway.
+
+**4 x 8: the bad.** More sheets means more seams. Each butt joint, where two short ends meet, is harder to tape flat than a tapered edge. On a 12-foot wall you'll have at least one butt joint per row.
+
+**4 x 12: the good.** A 12-foot wall goes up in one piece per row, with no butt joints. Fewer seams means less mud, less sanding and a flatter finish. On ceilings, fewer joints overhead is a big win.
+
+**4 x 12: the bad.** It's heavy and floppy. Hanging one on a ceiling is a two-person job or a job for a rented drywall lift. Long sheets may not make the turn up a stairway or into a basement. A break in a 12-foot sheet wastes more board than a break in an 8.
+
+Use 4 x 12 on long walls and ceilings when you have help. Use 4 x 8 when you work alone, in small rooms, or anywhere a long sheet can't get in. Mixing both in one job is fine.
+
+## What the defaults assume
+
+**Openings aren't subtracted.** Sheets go up over doors and windows and get cut out after. The cutouts cover most of your scrap.
+
+**10% waste.** That covers cuts at corners, outlets and a broken sheet. Use 15% for rooms with many corners, soffits or angled ceilings.
+
+**Flat 8-foot walls.** Change the height for taller walls. Cathedral ceilings and gable walls need their own math.
+
+**One board type.** If walls and ceiling take different board, run them separately.
+
+**Sheet size only.** The calculator doesn't track thickness. A sheet is a sheet whether it's 1/2 or 5/8 inch, but thicker board weighs more and costs more.
+
+## Board by location
+
+| Location                                 | Board                                  |
+| ---------------------------------------- | -------------------------------------- |
+| Interior walls                           | 1/2 in regular                         |
+| Ceilings, framing 24 in on center        | 1/2 in sag-resistant or 5/8 in         |
+| Garage wall shared with the house        | 1/2 in min., garage side               |
+| Garage ceiling under a habitable room    | 5/8 in Type X min.                     |
+| Bathroom walls outside the shower        | Moisture-resistant board               |
+| Tub and shower walls behind tile         | Approved tile backer, not drywall      |
+
+The garage rows come from IRC Table R302.6 and the shower row from IRC R702.4.2. The rest is standard practice.
+
+Run each board type through the calculator on its own. A garage job, for example, may need one count for the house wall and another for the ceiling.
+
+## Code rules for drywall (2021 IRC)
+
+**Garage separation.** Table R302.6 calls for at least 1/2-inch gypsum board on the garage side of walls between the garage and the house or attic. A garage ceiling under a habitable room needs at least 5/8-inch Type X, and the structure holding it up needs at least 1/2-inch.
+
+**Garage doors into the house.** R302.5.1 wants a solid wood or steel door at least 1 3/8 inches thick, or a 20-minute rated door. It must be self-closing and self-latching and can't open into a bedroom.
+
+**Fastening.** Table R702.3.5 sets screw and nail spacing. For 1/2-inch walls, 1 1/4-inch Type W screws go 16 inches apart on 16-inch framing.
+
+**Showers.** R702.4.2 requires an approved backer behind tile in tub and shower areas.
+
+## Numbers to know
+
+| Item                                   | Number        |
+| -------------------------------------- | ------------- |
+| 4 x 8 sheet                            | 32 sq ft      |
+| 4 x 10 sheet                           | 40 sq ft      |
+| 4 x 12 sheet                           | 48 sq ft      |
+| Screw spacing, 1/2 in walls, 16 in OC  | 16 in         |
+| Screw spacing, 1/2 in walls, 24 in OC  | 12 in         |
+| Garage-to-house door thickness         | 1 3/8 in min. |
+
+The fastening and door figures come from the 2021 IRC as summarized in a MyBuildingPermit.com tip sheet. Local amendments can change them, so check with your building department.
+
+Prices vary by thickness, type and region. Price by the sheet for the exact type you need.
+
+## Common mistakes
+
+- **Skipping the ceiling in the count.** It's a quarter to a third of the board in most rooms.
+- **Buying 4 x 12 sheets you can't get inside.** Measure the stairway turn first.
+- **Hanging walls before the ceiling.** The ceiling goes first.
+- **Regular board on a garage ceiling under a bedroom.** Code wants 5/8-inch Type X.
+- **Drywall behind shower tile.** Use an approved backer.
+- **No spare sheet.** One cracked sheet stalls a job. Buy one extra.
