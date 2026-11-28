@@ -26,10 +26,14 @@ Next 14's App Router runtime (React DOM + router) is **87.4 KB gzipped before an
 Every page is far under the 400 KB page-weight budget. Initial JS is ~36 KB over the 60 KB target.
 
 What I did instead:
-- `scripts/postbuild.mjs` measures every page after each build and **fails the build** if a page goes over 400 KB total or 110 KB initial JS. That's a regression gate set just above today's floor, so bloat can't creep in.
-- The gate was 100 KB for the concrete-only site. It went to 110 KB on 2026-11-28 because the family-law pages carry per-state guideline tables of about 14 KB.
-- Heaviest page today: 108.6 KB. Severance pay, child support and alimony share one chunk. Pay and tax pages are about 103 KB, and home pages 98–100 KB.
-- If the gate trips, the first fix is to split `lib/math/legal.ts` and `lib/data/legal-state-links-2026.ts` per tool. That saves about 8 KB on the severance page.
+- `scripts/postbuild.mjs` measures every page after each build and **fails the build** if a page goes over 400 KB total or 100 KB initial JS. That's a regression gate set just above today's floor, so bloat can't creep in.
+- The gate briefly went to 110 KB on 2026-11-28, when one shared legal module put every family-law table on each legal page (108.6 KB). The second 2026-11-28 pass brought it back to 100 KB:
+  - Math and data are now split per tool. Severance, child support and alimony each import their own module, and so does each pay and tax tool. `lib/math/legal.ts` and `lib/math/taxes-and-pay.ts` are re-export barrels for tests only.
+  - State link tables are split the same way: `legal-child-support-links-2026.ts` and `legal-alimony-statutes-2026.ts`.
+  - `ceilSafe`, `ceilTo` and `parseNumber` moved to `lib/num.ts`. Importing them from `lib/concrete.ts` had put the slab math in the chunk every tool page shares. webpack keeps a module's exports if any page uses them.
+  - `next.config.mjs` defines the analytics `NEXT_PUBLIC_*` vars as `''` when unset. An undefined one stays as `process.env.X`, and webpack then ships a `process` polyfill.
+- Heaviest page after the second pass: child support at 98.9 KB. Alimony is 98.6 KB, pay and tax pages are 97 KB or less, and content pages are 85.3 KB.
+- Rule for new tools: a config imports only the math module for its own tool. Never import a cluster barrel from client code.
 - Kept the app's own JS small. The flagship calculator adds ~10 KB over the framework.
 
 If 60 KB is a hard requirement, the options are:

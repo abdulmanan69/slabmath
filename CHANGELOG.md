@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-11-28 — Lighter pages, permanent HTTPS redirect
+
+- **Initial JS max: 108.6 KB down to 98.9 KB gz.** The build gate is back to 100 KB (DECISIONS #2).
+  - The legal and pay/tax math and data are split per tool.
+  - The shared number helpers moved to `lib/num.ts`.
+  - The analytics env vars are always defined, so no `process` polyfill ships.
+- **Redirects:** `http://` now 301s to `https://`. This is Coolify's "permanent redirect" setting on the app (`is_permanent_redirect_enabled`), which is scoped to ToolCrate's routers only.
+
 ## 2026-11-28 — ToolCrate: 9 clusters, 52 tools
 
 The site is rebranded from SlabMath to **ToolCrate** (https://toolcrate.cloud). It grows from 12 concrete and hardscape tools to 52 tools in 9 hubs.

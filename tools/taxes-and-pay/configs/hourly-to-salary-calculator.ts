@@ -1,5 +1,5 @@
 import { fmt, fmtMoney, fmtMoney0, fmtUpTo } from '@/lib/format';
-import { payConversions, type PayPer } from '@/lib/math/taxes-and-pay';
+import { payConversions, type PayPer } from '@/lib/math/pay-convert';
 import type { SimpleConfig } from '../../types';
 
 const n = (v: unknown) => Number(v);

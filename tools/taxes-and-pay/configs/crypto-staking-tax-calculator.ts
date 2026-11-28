@@ -1,14 +1,6 @@
 import { fmtMoney, fmtMoney0, fmtPct, fmtUpTo } from '@/lib/format';
-import {
-  FILING_STATUS_OPTIONS,
-  gainsTax,
-  matchLots,
-  parseIsoDate,
-  rewardsTax,
-  type FilingStatus,
-  type Lot,
-  type Reward,
-} from '@/lib/math/taxes-and-pay';
+import { FILING_STATUS_OPTIONS, type FilingStatus } from '@/lib/math/tax-core';
+import { gainsTax, matchLots, parseIsoDate, rewardsTax, type Lot, type Reward } from '@/lib/math/crypto-tax';
 import type { SimpleConfig } from '../../types';
 
 const n = (v: unknown) => Number(v);

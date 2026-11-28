@@ -12,7 +12,7 @@ import { gzipSync } from 'node:zlib';
 const OUT = 'out';
 const BUDGET = {
   pageKB: 400, // total transfer, spec
-  jsKB: 110, // initial JS, gzipped. Spec asks 60; Next 14 runtime is ~87, the calculator ~8, the heaviest tool data (state family-law tables) ~14. See DECISIONS.md #2.
+  jsKB: 100, // initial JS, gzipped. Spec asks 60; Next 14 runtime is ~87, the calculator ~8, per-tool data up to ~8 (child support). See DECISIONS.md #2.
   jsTargetKB: 60, // reported, not enforced
 };
 

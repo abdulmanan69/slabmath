@@ -3,7 +3,7 @@
  * Panels a person buys round UP. Money is never rounded inside the math; the
  * configs format it for display.
  */
-import { ceilSafe } from '../concrete';
+import { ceilSafe } from '../num';
 
 export const DAYS_PER_YEAR = 365;
 export const SQFT_PER_SQM = 10.7639;

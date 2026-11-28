@@ -5,7 +5,7 @@
  * Generic primitives first; every tool below is built from them.
  * Prices and product specs are dated in comments and checked 2026-11-28.
  */
-import { ceilSafe } from '../concrete';
+import { ceilSafe } from '../num';
 import { fencePostConcrete, type PostSize } from '../tools';
 
 /* ------------------------------------------------------------------ */

@@ -3,7 +3,7 @@
  * single-balance payoff, and federal student loan plan payments (RAP, IBR,
  * Tiered Standard). Pure functions, no dates, no I/O.
  */
-import { ceilTo } from '../concrete';
+import { ceilTo } from '../num';
 
 /** Simulations stop here: 50 years. */
 export const MONTH_CAP = 600;

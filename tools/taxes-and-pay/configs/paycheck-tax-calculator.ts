@@ -1,7 +1,8 @@
 import { fmtMoney, fmtMoney0, fmtPct } from '@/lib/format';
 import { STATE_AGENCY_DIRECTORY, STATE_NAMES, STATE_RULES_2026 } from '@/lib/data/tax-2026-states';
 import { SOCIAL_SECURITY_2026 } from '@/lib/data/tax-2026-federal';
-import { FILING_STATUS_OPTIONS, paycheck, type FilingStatus } from '@/lib/math/taxes-and-pay';
+import { FILING_STATUS_OPTIONS, type FilingStatus } from '@/lib/math/tax-core';
+import { paycheck } from '@/lib/math/paycheck';
 import type { SimpleConfig } from '../../types';
 
 const n = (v: unknown) => Number(v);

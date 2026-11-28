@@ -4,7 +4,7 @@
  * invoice generator prints. Pure and deterministic, so the server render and
  * the client render always agree.
  */
-import { ceilSafe } from '../concrete';
+import { ceilSafe } from '../num';
 
 /* ------------------------------------------------------------------ */
 /* Dates                                                               */

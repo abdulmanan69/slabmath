@@ -3,7 +3,7 @@
  * Pure functions. Inputs are assumed validated by the config (lib/validate.ts);
  * these functions still refuse impossible inputs by throwing RangeError.
  */
-import { ceilTo } from '../concrete';
+import { ceilTo } from '../num';
 
 /** Rates you quote round up to the next cent, so a quote never lands under cost. */
 export const quoteUp = (perMile: number): number => ceilTo(perMile, 0.01);

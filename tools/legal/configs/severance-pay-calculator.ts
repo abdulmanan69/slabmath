@@ -1,5 +1,5 @@
 import { fmt, fmtMoney, fmtMoney0, fmtUpTo } from '@/lib/format';
-import { severance, type PartialYears } from '@/lib/math/legal';
+import { severance, type PartialYears } from '@/lib/math/severance';
 import type { SimpleConfig } from '../../types';
 
 const n = (v: unknown) => Number(v);

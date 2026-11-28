@@ -17,6 +17,13 @@ const nextConfig = {
   pageExtensions: ['ts', 'tsx'],
   reactStrictMode: true,
   poweredByHeader: false,
+  // Always define the optional analytics vars, even as ''. An undefined
+  // NEXT_PUBLIC_* var is left as `process.env.X` in client code, which makes
+  // webpack ship a `process` polyfill on every page.
+  env: {
+    NEXT_PUBLIC_CF_BEACON_TOKEN: process.env.NEXT_PUBLIC_CF_BEACON_TOKEN ?? '',
+    NEXT_PUBLIC_PLAUSIBLE_DOMAIN: process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN ?? '',
+  },
 };
 
 export default withMDX(nextConfig);

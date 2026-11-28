@@ -2,7 +2,7 @@
  * Field validation for the generic calculator. Pure, tested, shared by every
  * config-driven tool. Turns raw input strings into parsed values or field errors.
  */
-import { parseNumber } from './concrete';
+import { parseNumber } from './num';
 import type { FieldDef, NumberField, Parsed, SelectField, TextField } from '../tools/types';
 
 export type RawRow = Record<string, string>;

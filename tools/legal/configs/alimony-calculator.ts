@@ -1,5 +1,5 @@
 import { fmtMoney, fmtMoney0 } from '@/lib/format';
-import { alimony, AL_SUPPORTED, stateName } from '@/lib/math/legal';
+import { alimony, AL_SUPPORTED, stateName } from '@/lib/math/alimony';
 import { STATES } from '@/lib/data/legal-state-links-2026';
 import type { SimpleConfig } from '../../types';
 

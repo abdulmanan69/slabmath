@@ -24,7 +24,9 @@ import {
   type SeveranceInput,
 } from './legal';
 import { CO_TERM_TABLE } from '../data/legal-alimony-2026';
-import { ALIMONY_STATUTES, CHILD_SUPPORT_LINKS, STATES } from '../data/legal-state-links-2026';
+import { STATES } from '../data/legal-state-links-2026';
+import { CHILD_SUPPORT_LINKS } from '../data/legal-child-support-links-2026';
+import { ALIMONY_STATUTES } from '../data/legal-alimony-statutes-2026';
 import { runConfig } from '../validate';
 import severanceConfig from '../../tools/legal/configs/severance-pay-calculator';
 import childSupportConfig from '../../tools/legal/configs/child-support-calculator';

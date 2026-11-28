@@ -1,6 +1,6 @@
 import { fmtMoney, fmtMoney0, fmtUpTo } from '@/lib/format';
 import { AK_OVERTIME_2026, CA_OVERTIME_2026, CO_OVERTIME_2026, NV_OVERTIME_2026, OVERTIME_DEDUCTION_2026 } from '@/lib/data/tax-2026-overtime';
-import { overtimeWeek, type OvertimeState } from '@/lib/math/taxes-and-pay';
+import { overtimeWeek, type OvertimeState } from '@/lib/math/overtime';
 import type { SimpleConfig } from '../../types';
 
 const n = (v: unknown) => Number(v);

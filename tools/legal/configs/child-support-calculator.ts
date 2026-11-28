@@ -1,5 +1,5 @@
 import { fmtMoney, fmtMoney0, fmtPct } from '@/lib/format';
-import { childSupport, CS_SUPPORTED, stateName } from '@/lib/math/legal';
+import { childSupport, CS_SUPPORTED, stateName } from '@/lib/math/child-support';
 import { STATES } from '@/lib/data/legal-state-links-2026';
 import type { SimpleConfig } from '../../types';
 

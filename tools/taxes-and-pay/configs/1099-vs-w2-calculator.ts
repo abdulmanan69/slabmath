@@ -1,6 +1,7 @@
 import { fmt, fmtMoney, fmtMoney0, fmtUpTo } from '@/lib/format';
 import { QBI_2026 } from '@/lib/data/tax-2026-federal';
-import { FILING_STATUS_OPTIONS, contractorRateToMatch, type FilingStatus } from '@/lib/math/taxes-and-pay';
+import { FILING_STATUS_OPTIONS, type FilingStatus } from '@/lib/math/tax-core';
+import { contractorRateToMatch } from '@/lib/math/contractor';
 import type { SimpleConfig } from '../../types';
 
 const n = (v: unknown) => Number(v);

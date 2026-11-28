@@ -3,7 +3,7 @@
  * room, term life need (DIME and income replacement) and umbrella sizing.
  * Pure functions, no DOM, no dates. Government figures come from lib/data.
  */
-import { ceilSafe, ceilTo } from '../concrete';
+import { ceilSafe, ceilTo } from '../num';
 import { HSA_CATCH_UP_2026, HSA_LIMIT_2026 } from '../data/insurance-2026-hsa';
 import { FSA_LIMITS_2026, FSA_RULES_2026 } from '../data/insurance-2026-fsa';
 import { GARNISHMENT_CAP_2026, UMBRELLA_GUIDANCE_2026 } from '../data/insurance-2026-life';

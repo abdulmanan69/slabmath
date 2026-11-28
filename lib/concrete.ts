@@ -3,6 +3,7 @@
  * Every quantity a person orders is rounded UP, never down.
  * See /DECISIONS.md for the judgment calls behind these numbers.
  */
+import { EPSILON, ceilSafe, ceilTo, parseNumber } from './num';
 
 export type Shape = 'rectangle' | 'circle' | 'footing';
 export type BagSize = 80 | 60 | 50;
@@ -32,20 +33,9 @@ export const SHORT_LOAD_MAX_YD = 2;
 /** Extra bags to keep on hand when ordering ready-mix (low corners, touch-ups). */
 export const SPARE_BAGS = 2;
 
-/** Guards float noise like 2.0000000000000004 so it doesn't round up a whole unit. */
-const EPSILON = 1e-9;
-
-export function ceilSafe(value: number): number {
-  // `|| 0` turns Math.ceil(-1e-9) === -0 into a plain 0.
-  return Math.ceil(value - EPSILON) || 0;
-}
-
-/** Round up to the next multiple of `step`. ceilTo(1.30, 0.25) === 1.5 */
-export function ceilTo(value: number, step: number): number {
-  const n = ceilSafe(value / step);
-  // Strip float tails: 6 * 0.25 must print as 1.5, not 1.5000000000000002.
-  return Number((n * step).toFixed(6));
-}
+// ceilSafe, ceilTo and parseNumber live in lib/num.ts (shared by every calculator)
+// and are re-exported here for the slab code and its tests.
+export { ceilSafe, ceilTo, parseNumber };
 
 export function toFeet(feet: number, inches = 0): number {
   return feet + inches / 12;
@@ -338,16 +328,4 @@ export function calculateSlab(input: SlabInput): CalcOutcome {
 /** Money rounds to the cent. Costs are estimates, not orders, so standard rounding. */
 function roundCents(n: number): number {
   return Math.round(n * 100) / 100;
-}
-
-/* ------------------------------------------------------------------ */
-/* Input parsing helpers shared by the UI                              */
-/* ------------------------------------------------------------------ */
-
-/** "1,250.5" -> 1250.5, "" -> fallback, "abc" -> NaN */
-export function parseNumber(raw: string, emptyAs: number = Number.NaN): number {
-  const s = raw.replace(/,/g, '').trim();
-  if (s === '') return emptyAs;
-  if (!/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return Number.NaN;
-  return Number(s);
 }
