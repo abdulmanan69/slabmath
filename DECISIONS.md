@@ -247,8 +247,11 @@ A tool is a registry entry, a config at `tools/<cluster>/configs/<slug>.ts`, and
 - **Paycheck tax** builds in 8 no-wage-tax states and 15 flat-rate states, each verified against 2026 state sources. Every other state uses a rate the user enters, with a link to the state agency directory. That includes Florida and Idaho, whose sites refused connections.
 - **Overtime** implements FLSA plus the four daily-overtime states DOL lists: CA, AK, CO and NV.
 
-### 42. Solar sun-hours for 19 states
-PVWatts values come from live API calls for 19 states, and the public key's rate limit stopped the rest. Other states ask for sun hours and link to PVWatts. To do: fill `lib/data/solar-resource-2020.ts` for the remaining states and DC.
+### 42. Solar sun-hours, filled in batches
+PVWatts values come from live API calls. The public key allows about 10 calls an hour, so they were loaded in batches on 2026-11-28: 19, then 30, then all 49 states and DC.
+- Every row uses the same inputs and the same `tmy-2020` weather vintage.
+- **Alaska is left out.** PSM V3 GOES doesn't cover it, and PVWatts falls back to PSM V4 Polar `tmy-2023`, another vintage. Alaska asks for sun hours and links to PVWatts.
+- **The flat 23% loss stays.** Against PVWatts it runs −3.5% to +7.1%. No single flat loss gets all 50 cities within 5%: the implied derates span 0.719–0.798. 47 cities are within 5%. Birmingham, Little Rock and Charleston WV run 5–7% high, and the copy names them and says to use about 28% losses there. `solar.test.ts` pins that claim.
 
 ### 43. When a .gov site blocked the build machine
 studentaid.gov, hud.gov, codes.iccsafe.org and several state legislatures refused automated fetches. In those cases, figures were verified against the statute or regulation itself (Cornell LII, uscode.house.gov, eCFR) or a Wayback capture of the official URL. Figures that couldn't be verified that way were left out or turned into labeled inputs. Each work stream's report lists them, and data-module `note` fields record the source used.

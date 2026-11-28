@@ -54,7 +54,7 @@ DNS: `toolcrate.cloud` and `www` both have A records pointing to 2.25.105.88. Le
 ## Before AdSense
 
 - [ ] Name real reviewers per hub (DECISIONS #47).
-- [ ] Create `hello@toolcrate.cloud` and forward it to a monitored inbox.
+- [x] Create `hello@toolcrate.cloud` and forward it to a monitored inbox (ImprovMX forwarding).
 - [ ] Have the privacy policy, terms and disclaimer reviewed by a lawyer.
-- [ ] Fill in solar sun-hours for the remaining 31 states and DC (#42).
+- [x] Fill in solar sun-hours: 49 states and DC loaded. Alaska asks for sun hours (#42).
 - [ ] After approval: add ad units to `components/AdSlot.tsx`, add `public/ads.txt`, and turn on Google's consent message.

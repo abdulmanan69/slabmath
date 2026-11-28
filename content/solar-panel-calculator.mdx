@@ -11,11 +11,11 @@ export const meta = {
 export const faqs = [
   {
     q: 'How many solar panels do I need to power a house?',
-    a: 'For the 2025 U.S. average of about 10,500 kWh a year, the 19 state cities loaded here need 15 to 24 panels at 400 watts. Sunny Phoenix needs 15. Seattle needs 24. The count depends on your usage, your sun hours and the panel rating, so enter your own 12 months of bills for a real number.',
+    a: 'For the 2025 U.S. average of about 10,500 kWh a year, the 50 cities loaded here need 15 to 24 panels at 400 watts. Sunny Phoenix needs 15. Seattle needs 24. The count depends on your usage, your sun hours and the panel rating, so enter your own 12 months of bills for a real number.',
   },
   {
     q: 'How many kWh does a 1 kW solar system produce per year?',
-    a: 'It depends on your sun. NREL PVWatts puts 1 kW on a 20-degree south-facing roof at 1,088 kWh a year in Seattle, 1,302 in Boston, 1,544 in Orlando and 1,755 in Phoenix. Those are the low and high ends of the 19 state cities loaded here. Shade, or a roof facing east or west, lowers it.',
+    a: 'It depends on your sun. NREL PVWatts puts 1 kW on a 20-degree south-facing roof at 1,088 kWh a year in Seattle, 1,302 in Boston, 1,544 in Orlando, 1,755 in Phoenix and 1,779 in Albuquerque. Seattle and Albuquerque are the low and high ends of the 50 cities loaded here. Shade, or a roof facing east or west, lowers it.',
   },
   {
     q: 'What size solar system do I need for 1,000 kWh a month?',
@@ -119,7 +119,7 @@ If an EV or heat pump is coming, size for the load you'll have, not the load you
 
 ## What the 23% losses default assumes
 
-Losses turn rated sunlight into AC power at your meter: panel heat, inverter conversion, wiring, dust and mismatch between panels. The 23% default lands within about 5% of PVWatts for the cities above. It assumes:
+Losses turn rated sunlight into AC power at your meter: panel heat, inverter conversion, wiring, dust and mismatch between panels. The 23% default lands within about 5% of PVWatts for the cities above, and for 47 of the 50 cities loaded. In Birmingham, Little Rock and Charleston, West Virginia, it runs 5 to 7% high, so use about 28% there. It assumes:
 
 - A roof near 20 degrees, facing south.
 - No real shade from trees, chimneys or neighbors.

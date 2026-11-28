@@ -17,7 +17,7 @@ export const faqs = [
   },
   {
     q: 'Why does my state ask me to enter sun hours?',
-    a: 'NREL sun-hour figures are loaded for 19 states, each from one major city. For the other states and DC, the tools ask you for peak sun hours instead of guessing. Get them free from NREL’s PVWatts calculator: enter your address, then use the annual solar radiation figure it reports. It is more accurate than any state average anyway.',
+    a: 'NREL sun-hour figures are loaded for 49 states and DC, each from one major city. Only Alaska asks you for peak sun hours, because NREL’s 2020 weather file doesn’t cover it. Get them free from NREL’s PVWatts calculator: enter your address, then use the annual solar radiation figure it reports. It is more accurate than any state average anyway.',
   },
   {
     q: 'Is my information saved or sent anywhere?',
@@ -52,7 +52,7 @@ Once you have a real installer quote, run steps 2 and 3 again with the quote's s
 
 Use it before you talk to an installer, so you know roughly what size to expect.
 
-It divides your yearly kWh by what 1 kW of panels makes in your state, using NREL peak sun hours and a 23% loss for heat, inverter, wiring and dirt. That flat loss lands within about 5% of NREL's PVWatts model for the 19 state cities loaded. The panel count rounds up because you can't buy part of a panel.
+It divides your yearly kWh by what 1 kW of panels makes in your state, using NREL peak sun hours and a 23% loss for heat, inverter, wiring and dirt. That flat loss lands within 5% of NREL's PVWatts model for 47 of the 50 cities loaded. In Birmingham, Little Rock and Charleston, West Virginia, it runs 5 to 7% high, so raise losses to about 28% there. The panel count rounds up because you can't buy part of a panel.
 
 It also shows the panel footprint in square feet. That's panels only. Fire-code walkways, vents and setbacks need more roof. If the footprint is close to your usable roof, raise the panel rating to fit more watts in less space.
 
@@ -85,7 +85,7 @@ State, utility and local incentives still exist in some places. Confirm a progra
 ## Where the numbers come from
 
 - **Electricity rates:** EIA's Electric Power Annual 2025, Table 2.10, released October 2026. Average residential price for all 50 states and DC, for 2025.
-- **Sun hours:** NREL's PVWatts v8 model, now run by the National Laboratory of the Rockies, for one major city in each of 19 states, on a 20-degree south-facing roof.
+- **Sun hours:** NREL's PVWatts v8 model, now run by the National Laboratory of the Rockies, for one major city in each of 49 states and DC, on a 20-degree south-facing roof.
 - **Installed prices, system size, panel efficiency:** Lawrence Berkeley National Laboratory's August 2026 data update, covering systems installed in 2025.
 - **Panel aging:** NREL's review of nearly 2,000 field measurements, median 0.5% a year.
 - **Tax credit:** IRS guidance on Public Law 119-21.

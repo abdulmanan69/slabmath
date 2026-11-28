@@ -65,11 +65,23 @@ describe('building blocks', () => {
     for (const s of STATES) expect(RESIDENTIAL_PRICE_CENTS.value[s.code], s.code).toBeGreaterThan(0);
   });
 
-  it('the default 23% losses stays within 5% of NREL PVWatts output for every loaded city', () => {
+  it('the default 23% losses matches what the copy claims against NREL PVWatts output', () => {
+    // Copy: within 5% for 47 of 50 cities; Birmingham, Little Rock and Charleston WV run 5 to 7% high.
+    const over5: string[] = [];
     for (const [code, s] of Object.entries(sites)) {
-      const ours = kwhPerKwYear(s.psh, DEFAULT_LOSSES_PCT);
-      expect(Math.abs(ours / s.kwhPerKw - 1), `${code} ${s.city}`).toBeLessThan(0.05);
+      const dev = kwhPerKwYear(s.psh, DEFAULT_LOSSES_PCT) / s.kwhPerKw - 1;
+      expect(Math.abs(dev), `${code} ${s.city}`).toBeLessThan(0.075);
+      if (Math.abs(dev) >= 0.05) {
+        expect(dev, `${code} ${s.city} runs high, not low`).toBeGreaterThan(0);
+        over5.push(code);
+      }
     }
+    expect(Object.keys(sites)).toHaveLength(50);
+    expect(over5.sort()).toEqual(['AL', 'AR', 'WV']);
+  });
+
+  it('every state but Alaska is loaded; Alaska asks for sun hours', () => {
+    expect(STATES.filter((s) => !sites[s.code]).map((s) => s.code)).toEqual(['AK']);
   });
 
   it('§25D is off for 2026 installs', () => {

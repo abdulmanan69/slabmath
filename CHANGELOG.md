@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-28 — Solar sun-hours for 49 states and DC
+
+- **NREL PVWatts v8 figures are now loaded for 49 states and DC** (19 before), one major city each, all on the NSRDB PSM V3 `tmy-2020` file. Only Alaska still asks for sun hours, because that file doesn't cover it (DECISIONS #42).
+- **Accuracy copy matches the data.** The flat 23% loss is within 5% of PVWatts for 47 of 50 cities. The solar hub and panel calculator now name the three that run 5–7% high: Birmingham, Little Rock and Charleston WV.
+
 ## 2026-11-28 — Lighter pages, permanent HTTPS redirect
 
 - **Initial JS max: 108.6 KB down to 98.9 KB gz.** The build gate is back to 100 KB (DECISIONS #2).
